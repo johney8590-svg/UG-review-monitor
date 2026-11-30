@@ -727,26 +727,24 @@ function gKpis(){
   $('#gAvgD').innerHTML = dAvg>0?`<span class="up">▲ +${dAvg.toFixed(3)} 今日</span>`
     : dAvg<0?`<span class="down">▼ ${dAvg.toFixed(3)} 今日</span>`:'<span class="warnc">─ 持平</span>';
   $('#gNew').textContent=s.reduce((a,b)=>a+b.newToday,0);
-  const now=Date.now()/1000, seen=r=>r.firstSeen||r.ts||0;
-  $('#gNeg').textContent=STATE.gReviews.filter(r=>r.stars>0&&r.stars<=2&&now-seen(r)<86400).length;
+  const now=Date.now()/1000;
+  $('#gNeg').textContent=(STATE.negEvents||[]).filter(e=>now-e.detectedAt<86400).reduce((a,e)=>a+e.count,0);
   renderNegAlert();
 }
 function renderNegAlert(){
-  const now=Date.now()/1000, seen=r=>r.firstSeen||r.ts||0;
-  const list=STATE.gReviews.filter(r=>r.stars>0&&r.stars<=2&&now-seen(r)<72*3600)
-    .sort((a,b)=>seen(b)-seen(a));
-  const ago=t=>{const h=Math.floor((now-t)/3600);return h<1?'剛剛':h<24?`${h} 小時前`:`${Math.floor(h/24)} 天前`;};
-  $('#negAlertMeta').textContent=`1–2★・72 小時內新抓到 ${list.length} 則`;
-  $('#negAlert').innerHTML=list.length?list.map(r=>`
+  const now=Date.now()/1000, ev=(STATE.negEvents||[]).filter(e=>now-e.detectedAt<72*3600);
+  const ago=t=>{const m=Math.floor((now-t)/60);return m<60?`${Math.max(m,1)} 分鐘前`:m<1440?`${Math.floor(m/60)} 小時前`:`${Math.floor(m/1440)} 天前`;};
+  $('#negAlertMeta').textContent=`1–2★・每小時比對各店星級數量・72 小時內 ${ev.reduce((a,e)=>a+e.count,0)} 則`;
+  $('#negAlert').innerHTML=ev.length?ev.map(e=>`
     <div class="rev neg">
       <div class="rev-top">
-        <span class="stars">${starStr(r.stars)}</span>
-        <span class="rev-store">${r.store}</span>
-        <span class="rev-date">評論：${r.date}・系統抓到：${ago(seen(r))}</span>
+        <span class="stars">${starStr(e.stars)}</span>
+        <span class="rev-store">${e.store}</span>
+        <span class="rev-date">新增 ${e.count} 則・偵測於 ${ago(e.detectedAt)}</span>
         <span class="neg-flag">負評</span>
       </div>
-      <div class="rev-text">${r.text}</div>
-      <div class="rev-author">— ${r.author}</div>
+      <div class="rev-text">${e.text?e.text:'內文需登入 Google 才看得到，請點下方連結查看最新評論。'}</div>
+      ${e.url?`<div class="rev-author"><a href="${e.url}" target="_blank" rel="noopener">在 Google 地圖查看 →</a></div>`:''}
     </div>`).join(''):'<div class="sub">最近 72 小時沒有新的 1–2 星評論。</div>';
 }
 

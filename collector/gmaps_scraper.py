@@ -96,9 +96,15 @@ def _browser_ctx():
 
 
 def scrape_place(query, limit=20, headless=True):
-    """爬單一商家：星等、總評論數、依「最新」排序的前 limit 則評論。"""
-    rating, total, reviews, place_id = None, 0, [], None
-    sorted_newest = False
+    r = scrape_place_full(query, limit)
+    return r["rating"], r["total"], r["reviews"], r["place_id"]
+
+
+def scrape_place_full(query, limit=20):
+    """爬單一商家（未登入的「部分內容」檢視）：
+    星等、總評論數、各星級評論數（用來偵測新 1 星）、看得到的幾則評論。
+    ⚠ Google 未登入只給少量評論、不能排序最新，所以「新負評」靠各星級數量的變化偵測。"""
+    rating, total, reviews, place_id, hist, cid = None, 0, [], None, {}, None
     page = _browser_ctx().new_page()
     page.set_default_timeout(12000)
     try:
@@ -113,9 +119,16 @@ def scrape_place(query, limit=20, headless=True):
                 first.click()
         page.wait_for_selector('button[role="tab"]', timeout=15000)
 
-        m = re.search(r"!1s(0x[0-9a-fA-F]+:0x[0-9a-fA-F]+)", page.url)
+        m = re.search(r"!1s(0x[0-9a-fA-F]+:0x([0-9a-fA-F]+))", page.url)
         if m:
             place_id = m.group(1)
+            cid = str(int(m.group(2), 16))
+
+        # 各星級評論數：aria-label 形如「1 星級、44 則評論」
+        for el in page.query_selector_all('[aria-label*="星級、"]'):
+            mh = re.search(r"(\d)\s*星級、\s*([\d,]+)\s*則", el.get_attribute("aria-label") or "")
+            if mh:
+                hist[int(mh.group(1))] = int(mh.group(2).replace(",", ""))
 
         for sel in ['div.fontDisplayLarge', 'div.F7nice span[aria-hidden="true"]']:
             el = page.query_selector(sel)
@@ -141,18 +154,8 @@ def scrape_place(query, limit=20, headless=True):
             tab.first.click()
         page.wait_for_selector('div.jftiEf', timeout=15000)
 
-        # 排序 → 最新，並確認選單真的出現、真的點到
-        try:
-            page.click('button[aria-label="排序評論"], button[aria-label*="排序"]')
-            page.wait_for_selector('[role="menuitemradio"]', timeout=8000)
-            page.locator('[role="menuitemradio"]', has_text="最新").first.click()
-            page.wait_for_timeout(2200)
-            sorted_newest = True
-        except Exception as e:
-            print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
-
         # 需要更多才捲動（預設約 10 則）
-        for _ in range(4):
+        for _ in range(1):
             if len(page.query_selector_all('div.jftiEf')) >= limit:
                 break
             try:
@@ -193,11 +196,13 @@ def scrape_place(query, limit=20, headless=True):
     finally:
         page.close()
 
-    if sorted_newest:
-        reviews.sort(key=lambda r: r["ts"], reverse=True)
+    reviews.sort(key=lambda r: r["ts"], reverse=True)
+    if hist and not total:
+        total = sum(hist.values())
     if total == 0 and reviews:
         total = len(reviews)
-    return rating, total, reviews, place_id or query
+    return {"rating": rating, "total": total, "reviews": reviews,
+            "place_id": place_id or query, "hist": hist, "cid": cid}
 
 
 if __name__ == "__main__":

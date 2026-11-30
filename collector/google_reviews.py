@@ -164,11 +164,11 @@ def _rel_date(ts):
 
 def _scrape_one(query):
     try:
-        from gmaps_scraper import scrape_place
+        from gmaps_scraper import scrape_place_full
     except ImportError:
-        from collector.gmaps_scraper import scrape_place
+        from collector.gmaps_scraper import scrape_place_full
     try:
-        return query, scrape_place(query, limit=20)
+        return query, scrape_place_full(query, limit=20)
     except Exception as e:
         return query, RuntimeError(str(e))
 
@@ -199,6 +199,7 @@ def collect_google():
 
     all_stores = _load_stores()
     prefetched = _prefetch_scraper(all_stores)
+    hists = {}
     for i, s in enumerate(all_stores, 1):
         name = s["name"]
         query = s.get("place_id") or s.get("query") or name  # place_id 最精準，其次搜尋詞
@@ -208,7 +209,8 @@ def collect_google():
                 res = prefetched[query]
                 if isinstance(res, Exception):
                     raise res
-                rating, count, reviews, pid = res
+                rating, count, reviews, pid = res["rating"], res["total"], res["reviews"], res["place_id"]
+                hists[name] = {"hist": res.get("hist") or {}, "cid": res.get("cid")}
             else:
                 rating, count, reviews, pid = fetch_reviews(query)
         except Exception as e:
@@ -251,7 +253,7 @@ def collect_google():
 
     # 評論預設最新在前
     reviews_out.sort(key=lambda r: r.get("ts", 0), reverse=True)
-    return {"stores": stores_out, "gReviews": reviews_out}
+    return {"stores": stores_out, "gReviews": reviews_out, "_hists": hists}
 
 
 def _collect_reviews():
@@ -306,6 +308,41 @@ def _merge_reviews(old, new, keep_days=90):
     return out
 
 
+HIST_STATE = ROOT / "docs" / "data" / "star_hist.json"
+
+
+def _detect_neg_events(hists, old_events, reviews, keep_days=14):
+    """比對各店「各星級評論數」與上一次執行，1–2 星數量增加 → 產生新負評事件。
+    Google 未登入看不到最新評論內文，但星級數量看得到，所以這是免費又即時的偵測方式。"""
+    now = int(datetime.datetime.now().timestamp())
+    prev = json.loads(HIST_STATE.read_text(encoding="utf-8")) if HIST_STATE.exists() else {}
+    events = [e for e in old_events if now - e.get("detectedAt", 0) < keep_days * 86400]
+    state = dict(prev)
+    for store, h in hists.items():
+        cur = {str(k): v for k, v in (h.get("hist") or {}).items()}
+        if not cur:
+            continue  # 這次沒抓到星級分布，保留上一次的基準
+        base = (prev.get(store) or {}).get("hist") or {}
+        if base:
+            for star in ("1", "2"):
+                d = cur.get(star, 0) - base.get(star, 0)
+                if 0 < d <= 20:  # 一小時暴增 20 則以上多半是抓取誤差，忽略
+                    # 嘗試配對看得到的評論內文（同店、同星、最近 7 天）
+                    match = next((r for r in reviews if r["store"] == store and str(r["stars"]) == star
+                                  and now - (r.get("ts") or 0) < 7 * 86400), None)
+                    events.append({
+                        "store": store, "stars": int(star), "count": d, "detectedAt": now,
+                        "url": f"https://www.google.com/maps?cid={h['cid']}" if h.get("cid") else "",
+                        "text": (match or {}).get("text", ""), "author": (match or {}).get("author", ""),
+                        "total": cur.get(star, 0),
+                    })
+                    print(f"🚨 {store} 新增 {d} 則 {star}★", flush=True)
+        state[store] = {"hist": cur, "cid": h.get("cid"), "at": now}
+    HIST_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    events.sort(key=lambda e: e["detectedAt"], reverse=True)
+    return events
+
+
 def merge_into_dashboard():
     """獨立執行：把 google 段併進現有 dashboard.json。"""
     dash_path = ROOT / "docs" / "data" / "dashboard.json"
@@ -313,6 +350,8 @@ def merge_into_dashboard():
     old_reviews = dash.get("gReviews") or []
     dash.update(_collect_reviews())
     dash["gReviews"] = _merge_reviews(old_reviews, dash.get("gReviews") or [])
+    hists = dash.pop("_hists", None) or {}
+    dash["negEvents"] = _detect_neg_events(hists, dash.get("negEvents") or [], dash["gReviews"])
     dash["today"] = datetime.datetime.now().strftime("%Y年%m月%d日")
     dash_path.write_text(json.dumps(dash, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"已更新 {dash_path}")
