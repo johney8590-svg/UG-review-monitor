@@ -187,6 +187,13 @@ def _prefetch_scraper(stores):
             out[q] = res
             if n % 10 == 0:
                 print(f"  …已完成 {n}/{len(queries)}", flush=True)
+    ok = [r for r in out.values() if isinstance(r, dict)]
+    li = sum(1 for r in ok if r.get("logged_in"))
+    if os.environ.get("GMAPS_COOKIES"):
+        if li:
+            print(f"✅ 以爬蟲帳號登入：{li}/{len(ok)} 店為登入狀態（可抓最新評論）", flush=True)
+        else:
+            print("❌ 有設定 GMAPS_COOKIES 但沒有登入成功（cookies 可能過期），本次以未登入模式抓取", flush=True)
     return out
 
 

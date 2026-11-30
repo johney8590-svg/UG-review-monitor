@@ -35,6 +35,7 @@ jobs:
         env:
           # 目前只用免費爬蟲（不需任何金鑰）。之後若改用 GBP / Places，把對應 secret 加回這裡即可。
           SCRAPE_WORKERS: "6"
+          GMAPS_COOKIES: ${{ secrets.GMAPS_COOKIES }}   # 爬蟲專用帳號 pinglunyong2 的登入 cookies
         run: python collector/google_reviews.py
 
       - name: 抓輿情聲量（新聞／趨勢／PTT，免金鑰）

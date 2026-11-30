@@ -70,6 +70,38 @@ def _stars_from_label(label):
 _PW = {}  # 每個行程重用同一個瀏覽器，省去每店重開 chromium
 
 
+_SAMESITE = {"no_restriction": "None", "none": "None", "lax": "Lax", "strict": "Strict"}
+
+
+def _load_login_cookies():
+    """從環境變數 GMAPS_COOKIES 讀爬蟲專用 Google 帳號的登入 cookies。
+    支援 Cookie-Editor 匯出的 JSON 陣列，或 Playwright storage_state（{"cookies":[...]}）。"""
+    import json, os
+    raw = os.environ.get("GMAPS_COOKIES", "").strip()
+    if not raw:
+        return []
+    data = json.loads(raw)
+    if isinstance(data, dict):
+        data = data.get("cookies", [])
+    out = []
+    for c in data:
+        dom = c.get("domain") or ""
+        if "google." not in dom:
+            continue
+        ck = {"name": c["name"], "value": c["value"], "domain": dom, "path": c.get("path") or "/",
+              "secure": bool(c.get("secure")), "httpOnly": bool(c.get("httpOnly"))}
+        exp = c.get("expirationDate", c.get("expires"))
+        if exp and exp > 0:
+            ck["expires"] = int(exp)
+        ss = _SAMESITE.get(str(c.get("sameSite", "")).lower())
+        if ss:
+            ck["sameSite"] = ss
+            if ss == "None":
+                ck["secure"] = True
+        out.append(ck)
+    return out
+
+
 def _browser_ctx():
     if "ctx" not in _PW:
         from playwright.sync_api import sync_playwright
@@ -88,6 +120,13 @@ def _browser_ctx():
             {"name": "CONSENT", "value": "YES+", "domain": ".google.com", "path": "/"},
             {"name": "SOCS", "value": "CAESHAgBEhJnd3NfMjAyNDA", "domain": ".google.com", "path": "/"},
         ])
+        login = _load_login_cookies()
+        if login:
+            try:
+                ctx.add_cookies(login)
+                _PW["has_login"] = True
+            except Exception as e:
+                print(f"⚠ 登入 cookies 格式有誤，改用未登入模式：{str(e)[:120]}", flush=True)
         # 不載入圖片/字型，加快速度
         ctx.route("**/*", lambda r: r.abort()
                   if r.request.resource_type in ("image", "font", "media") else r.continue_())
@@ -124,6 +163,10 @@ def scrape_place_full(query, limit=20):
             place_id = m.group(1)
             cid = str(int(m.group(2), 16))
 
+        # 未登入時右上角有「登入」連結（ServiceLogin）；有登入就沒有
+        logged_in = bool(_PW.get("has_login")) and page.query_selector('a[href*="ServiceLogin"]') is None
+        _PW["logged_in"] = logged_in
+
         # 各星級評論數：aria-label 形如「1 星級、44 則評論」
         for el in page.query_selector_all('[aria-label*="星級、"]'):
             mh = re.search(r"(\d)\s*星級、\s*([\d,]+)\s*則", el.get_attribute("aria-label") or "")
@@ -154,8 +197,18 @@ def scrape_place_full(query, limit=20):
             tab.first.click()
         page.wait_for_selector('div.jftiEf', timeout=15000)
 
-        # 需要更多才捲動（預設約 10 則）
-        for _ in range(1):
+        # 有登入才能「依最新排序」與載入更多評論
+        if logged_in:
+            try:
+                page.click('button[aria-label="排序評論"], button[aria-label*="排序"]')
+                page.wait_for_selector('[role="menuitemradio"]', timeout=8000)
+                page.locator('[role="menuitemradio"]', has_text="最新").first.click()
+                page.wait_for_timeout(2200)
+            except Exception as e:
+                print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
+
+        # 需要更多才捲動（未登入時 Google 只給約 5 則，捲了也沒用）
+        for _ in range(3 if logged_in else 0):
             if len(page.query_selector_all('div.jftiEf')) >= limit:
                 break
             try:
@@ -202,7 +255,8 @@ def scrape_place_full(query, limit=20):
     if total == 0 and reviews:
         total = len(reviews)
     return {"rating": rating, "total": total, "reviews": reviews,
-            "place_id": place_id or query, "hist": hist, "cid": cid}
+            "place_id": place_id or query, "hist": hist, "cid": cid,
+            "logged_in": bool(_PW.get("logged_in"))}
 
 
 if __name__ == "__main__":
