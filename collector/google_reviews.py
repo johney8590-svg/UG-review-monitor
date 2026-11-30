@@ -112,15 +112,30 @@ def fetch_reviews(query, limit=50):
       - 有設 OUTSCRAPER_API_KEY   → 走 Outscraper（付費、含完整評論內文）
       - 都沒設                    → 走免費無金鑰的 Playwright 爬蟲（gmaps_scraper，較脆弱）
     """
-    if os.environ.get("GOOGLE_MAPS_API_KEY"):
-        return _fetch_places_api(query, limit)
-    if os.environ.get("OUTSCRAPER_API_KEY"):
-        return _fetch_outscraper(query, limit)
+    errors = []
+    if os.environ.get("GOOGLE_MAPS_API_KEY") and not _DEAD.get("places"):
+        try:
+            return _fetch_places_api(query, limit)
+        except Exception as e:
+            errors.append(e)
+            if " 403" in str(e) or " 400" in str(e):  # 金鑰/權限問題 → 本次後續店家都不再試
+                _DEAD["places"] = True
+                print(f"    ⚠ Places API 無法使用，改用下一個來源：{str(e)[:120]}", flush=True)
+    if os.environ.get("OUTSCRAPER_API_KEY") and not _DEAD.get("outscraper"):
+        try:
+            return _fetch_outscraper(query, limit)
+        except Exception as e:
+            errors.append(e)
+            if " 401" in str(e) or " 402" in str(e) or " 403" in str(e):
+                _DEAD["outscraper"] = True
     try:
         from gmaps_scraper import scrape_place        # 以 script 方式跑（collector/ 在 sys.path）
     except ImportError:
         from collector.gmaps_scraper import scrape_place
     return scrape_place(query, limit=min(limit, 20))
+
+
+_DEAD = {}  # 本次執行中已確認失效的來源
 
 
 def _today():
@@ -194,6 +209,8 @@ def collect_google():
                 "author": r["author"], "text": r["text"], "ts": r["ts"],
             })
 
+    if not snapshot:
+        raise RuntimeError("所有門市都抓取失敗，保留上一次資料不覆寫")
     _write_snapshot(today, snapshot)
 
     # 評論預設最新在前

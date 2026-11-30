@@ -30,6 +30,7 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: 抓 Google 商家評論
+        continue-on-error: true   # 評論來源全掛時，仍繼續抓輿情並 commit
         env:
           # 優先序：GBP（Business Profile API，抓每一則含最新1星）
           #   → GOOGLE_MAPS_API_KEY（Places，評論數準但每店限5則）
