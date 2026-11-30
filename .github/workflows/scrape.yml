@@ -2,7 +2,7 @@ name: scrape
 
 on:
   schedule:
-    - cron: "17 0 * * *"     # 每天 08:17（台灣時間）；免費爬蟲一天一次
+    - cron: "17 * * * *"     # 每小時第 17 分
   workflow_dispatch: {}       # 允許手動觸發（gh workflow run 需要這行）
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 45        # 免費爬蟲卡住時不要堵住後面的排程
+    timeout-minutes: 50        # 免費爬蟲卡住時不要堵住後面的排程
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +34,7 @@ jobs:
         continue-on-error: true   # 評論來源全掛時，仍繼續抓輿情並 commit
         env:
           # 目前只用免費爬蟲（不需任何金鑰）。之後若改用 GBP / Places，把對應 secret 加回這裡即可。
-          SCRAPE_WORKERS: "4"
+          SCRAPE_WORKERS: "6"
         run: python collector/google_reviews.py
 
       - name: 抓輿情聲量（新聞／趨勢／PTT，免金鑰）

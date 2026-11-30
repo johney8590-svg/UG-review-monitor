@@ -370,8 +370,13 @@
       <div class="kpi"><div class="label">監測門市</div><div class="val num" id="gStoreCount">—</div><div class="delta">UG ⬩⬩店</div></div>
       <div class="kpi"><div class="label">平均星等</div><div class="val num" id="gAvg">—</div><div class="delta" id="gAvgD"></div></div>
       <div class="kpi"><div class="label">今日新增評論</div><div class="val num" id="gNew">—</div><div class="delta">全門市合計</div></div>
-      <div class="kpi"><div class="label">今日新增負評</div><div class="val num down" id="gNeg">—</div><div class="delta">≤ 2★</div></div>
+      <div class="kpi"><div class="label">24 小時新負評</div><div class="val num down" id="gNeg">—</div><div class="delta">≤ 2★・依首次抓到時間</div></div>
     </div>
+
+    <section id="negAlertSec">
+      <div class="sec-head"><h2>新負評警示<span class="hint" id="negAlertMeta">1–2★・依系統首次抓到時間・72 小時內</span></h2></div>
+      <div class="card" id="negAlert"></div>
+    </section>
 
     <section>
       <div class="sec-head"><h2>各門市星等與每日變化<span class="hint">點按鈕排序</span></h2></div>
@@ -722,7 +727,27 @@ function gKpis(){
   $('#gAvgD').innerHTML = dAvg>0?`<span class="up">▲ +${dAvg.toFixed(3)} 今日</span>`
     : dAvg<0?`<span class="down">▼ ${dAvg.toFixed(3)} 今日</span>`:'<span class="warnc">─ 持平</span>';
   $('#gNew').textContent=s.reduce((a,b)=>a+b.newToday,0);
-  $('#gNeg').textContent=STATE.gReviews.filter(r=>r.stars<=2 && r.date==='今天').length;
+  const now=Date.now()/1000, seen=r=>r.firstSeen||r.ts||0;
+  $('#gNeg').textContent=STATE.gReviews.filter(r=>r.stars>0&&r.stars<=2&&now-seen(r)<86400).length;
+  renderNegAlert();
+}
+function renderNegAlert(){
+  const now=Date.now()/1000, seen=r=>r.firstSeen||r.ts||0;
+  const list=STATE.gReviews.filter(r=>r.stars>0&&r.stars<=2&&now-seen(r)<72*3600)
+    .sort((a,b)=>seen(b)-seen(a));
+  const ago=t=>{const h=Math.floor((now-t)/3600);return h<1?'剛剛':h<24?`${h} 小時前`:`${Math.floor(h/24)} 天前`;};
+  $('#negAlertMeta').textContent=`1–2★・72 小時內新抓到 ${list.length} 則`;
+  $('#negAlert').innerHTML=list.length?list.map(r=>`
+    <div class="rev neg">
+      <div class="rev-top">
+        <span class="stars">${starStr(r.stars)}</span>
+        <span class="rev-store">${r.store}</span>
+        <span class="rev-date">評論：${r.date}・系統抓到：${ago(seen(r))}</span>
+        <span class="neg-flag">負評</span>
+      </div>
+      <div class="rev-text">${r.text}</div>
+      <div class="rev-author">— ${r.author}</div>
+    </div>`).join(''):'<div class="sub">最近 72 小時沒有新的 1–2 星評論。</div>';
 }
 
 const storeSorts=[{k:'rating',label:'依星等'},{k:'reviews',label:'依評論數'},{k:'dRating',label:'依今日變化'},{k:'neg',label:'依負評數'}];
@@ -772,8 +797,7 @@ function renderReviews(){
   let list=[...STATE.gReviews];
   if(starF==='neg') list=list.filter(r=>r.stars<=2);
   else if(starF!=='all') list=list.filter(r=>r.stars===starF);
-  const dord={'今天':0,'昨天':1,'2 天前':2,'3 天前':3,'4 天前':4};
-  if(revSort==='newest') list.sort((a,b)=>(dord[a.date]??9)-(dord[b.date]??9));
+  if(revSort==='newest') list.sort((a,b)=>(b.ts||0)-(a.ts||0)||(b.firstSeen||0)-(a.firstSeen||0));
   else if(revSort==='low') list.sort((a,b)=>a.stars-b.stars);
   else list.sort((a,b)=>b.stars-a.stars);
   $('#reviewFeed').innerHTML = list.length? list.map(r=>`

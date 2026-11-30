@@ -67,152 +67,134 @@ def _stars_from_label(label):
     return int(round(float(m.group(1)))) if m else 0
 
 
-def scrape_place(query, limit=20, headless=True):
-    """爬單一商家。query 可為店名+地址或 place_id。"""
-    from playwright.sync_api import sync_playwright
+_PW = {}  # 每個行程重用同一個瀏覽器，省去每店重開 chromium
 
-    rating, total, reviews, place_id = None, 0, [], None
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless, args=[
+def _browser_ctx():
+    if "ctx" not in _PW:
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        browser = pw.chromium.launch(headless=True, args=[
             "--no-sandbox", "--disable-blink-features=AutomationControlled",
         ])
         ctx = browser.new_context(
-            locale="zh-TW",
-            timezone_id="Asia/Taipei",
+            locale="zh-TW", timezone_id="Asia/Taipei",
             user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                         "AppleWebKit/537.36 (KHTML, like Gecko) "
-                        "Chrome/124.0.0.0 Safari/537.36"),
+                        "Chrome/131.0.0.0 Safari/537.36"),
             viewport={"width": 1280, "height": 1600},
         )
-        # 略過歐盟同意牆
         ctx.add_cookies([
             {"name": "CONSENT", "value": "YES+", "domain": ".google.com", "path": "/"},
             {"name": "SOCS", "value": "CAESHAgBEhJnd3NfMjAyNDA", "domain": ".google.com", "path": "/"},
         ])
-        page = ctx.new_page()
-        page.set_default_timeout(15000)
+        # 不載入圖片/字型，加快速度
+        ctx.route("**/*", lambda r: r.abort()
+                  if r.request.resource_type in ("image", "font", "media") else r.continue_())
+        _PW.update(pw=pw, browser=browser, ctx=ctx)
+    return _PW["ctx"]
 
-        try:
-            url = ("https://www.google.com/maps/search/"
-                   + urllib.parse.quote(query) + "?hl=zh-TW&gl=TW")
-            page.goto(url, wait_until="domcontentloaded")
-            page.wait_for_timeout(3500)
 
-            # 若落在搜尋結果清單，點第一筆進入商家頁
-            try:
-                feed = page.query_selector('div[role="feed"]')
-                if feed:
-                    first = page.query_selector('div[role="feed"] a[href*="/maps/place/"]')
-                    if first:
-                        first.click()
-                        page.wait_for_timeout(3000)
-            except Exception:
-                pass
+def scrape_place(query, limit=20, headless=True):
+    """爬單一商家：星等、總評論數、依「最新」排序的前 limit 則評論。"""
+    rating, total, reviews, place_id = None, 0, [], None
+    sorted_newest = False
+    page = _browser_ctx().new_page()
+    page.set_default_timeout(12000)
+    try:
+        url = ("https://www.google.com/maps/search/"
+               + urllib.parse.quote(query) + "?hl=zh-TW&gl=TW")
+        page.goto(url, wait_until="domcontentloaded")
+        # 等商家頁或搜尋清單其一出現
+        page.wait_for_selector('h1, div[role="feed"]', timeout=15000)
+        if page.query_selector('div[role="feed"]') and not page.query_selector('button[role="tab"]'):
+            first = page.query_selector('div[role="feed"] a[href*="/maps/place/"]')
+            if first:
+                first.click()
+        page.wait_for_selector('button[role="tab"]', timeout=15000)
 
-            # place_id：從網址抓 data id（!1s0x...:0x...）
-            try:
-                m = re.search(r"!1s(0x[0-9a-fA-F]+:0x[0-9a-fA-F]+)", page.url)
-                if m:
-                    place_id = m.group(1)
-            except Exception:
-                pass
+        m = re.search(r"!1s(0x[0-9a-fA-F]+:0x[0-9a-fA-F]+)", page.url)
+        if m:
+            place_id = m.group(1)
 
-            # 平均星等
-            for sel in ['div.fontDisplayLarge', 'div.F7nice span[aria-hidden="true"]']:
-                el = page.query_selector(sel)
-                if el:
-                    txt = (el.inner_text() or "").strip()
-                    mm = re.search(r"\d+(?:\.\d+)?", txt)
-                    if mm:
-                        rating = float(mm.group(0))
-                        break
-
-            # 總評論數
-            body = page.inner_text("body")
-            mt = re.search(r"([\d,]+)\s*(?:則評論|則 Google 評論|reviews)", body)
+        for sel in ['div.fontDisplayLarge', 'div.F7nice span[aria-hidden="true"]']:
+            el = page.query_selector(sel)
+            if el:
+                mm = re.search(r"\d+(?:\.\d+)?", el.inner_text() or "")
+                if mm:
+                    rating = float(mm.group(0))
+                    break
+        # 總評論數：F7nice 區塊裡的「(1,234)」或 aria-label「1,234 則評論」
+        for el in page.query_selector_all('div.F7nice span[aria-label], button[aria-label*="則評論"]'):
+            mt = re.search(r"([\d,]+)\s*則評論", el.get_attribute("aria-label") or "")
+            if mt:
+                total = int(mt.group(1).replace(",", ""))
+                break
+        if not total:
+            mt = re.search(r"\(([\d,]+)\)", (page.query_selector('div.F7nice') or page).inner_text())
             if mt:
                 total = int(mt.group(1).replace(",", ""))
 
-            # 切到「評論」分頁
-            for name in ["評論", "Reviews"]:
-                tab = page.query_selector(f'button[role="tab"]:has-text("{name}")') \
-                    or page.query_selector(f'button:has-text("{name}")')
-                if tab:
-                    try:
-                        tab.click()
-                        page.wait_for_timeout(2500)
-                        break
-                    except Exception:
-                        pass
+        # 「評論」分頁（用 innerText 完全等於「評論」，避免點到別的 tab）
+        tab = page.locator('button[role="tab"]', has_text=re.compile(r"^\s*評論\s*$"))
+        if tab.count():
+            tab.first.click()
+        page.wait_for_selector('div.jftiEf', timeout=15000)
 
-            # 排序：最新
+        # 排序 → 最新，並確認選單真的出現、真的點到
+        try:
+            page.click('button[aria-label="排序評論"], button[aria-label*="排序"]')
+            page.wait_for_selector('[role="menuitemradio"]', timeout=8000)
+            page.locator('[role="menuitemradio"]', has_text="最新").first.click()
+            page.wait_for_timeout(2200)
+            sorted_newest = True
+        except Exception as e:
+            print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
+
+        # 需要更多才捲動（預設約 10 則）
+        for _ in range(4):
+            if len(page.query_selector_all('div.jftiEf')) >= limit:
+                break
             try:
-                sort_btn = page.query_selector('button[aria-label*="排序"]') \
-                    or page.query_selector('button:has-text("排序")')
-                if sort_btn:
-                    sort_btn.click()
-                    page.wait_for_timeout(1200)
-                    newest = page.query_selector('div[role="menuitemradio"]:has-text("最新")') \
-                        or page.query_selector('div[role="menuitem"]:has-text("最新")')
-                    if newest:
-                        newest.click()
-                        page.wait_for_timeout(2500)
+                page.eval_on_selector('div.jftiEf', "el => { let p = el.parentElement;"
+                                      " while (p && p.scrollHeight <= p.clientHeight) p = p.parentElement;"
+                                      " if (p) p.scrollTo(0, p.scrollHeight); }")
+            except Exception:
+                page.mouse.wheel(0, 4000)
+            page.wait_for_timeout(1500)
+
+        for more in page.query_selector_all('button.w8nwRe, button[aria-label*="顯示更多"]'):
+            try:
+                more.click(timeout=1500)
             except Exception:
                 pass
 
-            # 找可捲動的評論面板並往下捲，載入更多卡片
-            scroll_sel = 'div.m6QErb.DxyBCb.kA9KIf.dS8AEf'
-            for _ in range(8):
-                cards = page.query_selector_all('div.jftiEf, div[data-review-id]')
-                if len(cards) >= limit:
-                    break
-                try:
-                    page.eval_on_selector(
-                        scroll_sel,
-                        "el => el.scrollTo(0, el.scrollHeight)")
-                except Exception:
-                    page.mouse.wheel(0, 4000)
-                page.wait_for_timeout(1800)
+        seen = set()
+        # 只選外層 div.jftiEf（內層 div 也有 data-review-id，會造成重複）
+        for c in page.query_selector_all('div.jftiEf'):
+            rid = c.get_attribute("data-review-id")
+            author_el = c.query_selector('.d4r55')
+            author = (author_el.inner_text().strip() if author_el else "") or "匿名"
+            star_el = c.query_selector('span.kvMYJc, [role="img"][aria-label*="星"]')
+            stars = _stars_from_label(star_el.get_attribute("aria-label")) if star_el else 0
+            text_el = c.query_selector('span.wiI7pd')
+            text = text_el.inner_text().strip() if text_el else ""
+            date_el = c.query_selector('span.rsqaWe, .xRkPPb')
+            ts = _rel_to_ts(date_el.inner_text()) if date_el else 0
+            key = rid or (author, stars, text[:60])
+            if key in seen:
+                continue
+            seen.add(key)
+            reviews.append({"stars": stars, "text": text, "author": author, "ts": ts, "id": rid})
+            if len(reviews) >= limit:
+                break
+    except Exception as e:
+        print(f"  ⚠️ 抓「{query}」失敗：{str(e)[:120]}", flush=True)
+    finally:
+        page.close()
 
-            # 展開「全文」按鈕
-            for more in page.query_selector_all('button:has-text("全文"), button[aria-label*="顯示更多"]'):
-                try:
-                    more.click()
-                    page.wait_for_timeout(80)
-                except Exception:
-                    pass
-
-            cards = page.query_selector_all('div.jftiEf, div[data-review-id]')
-            seen = set()
-            for c in cards[:limit * 2]:
-                try:
-                    author_el = c.query_selector('div.d4r55, .d4r55')
-                    author = (author_el.inner_text().strip() if author_el else "匿名") or "匿名"
-
-                    star_el = c.query_selector('span.kvMYJc, [aria-label*="顆星"], [role="img"][aria-label*="星"]')
-                    stars = _stars_from_label(star_el.get_attribute("aria-label")) if star_el else 0
-
-                    text_el = c.query_selector('span.wiI7pd, .wiI7pd')
-                    text = (text_el.inner_text().strip() if text_el else "")
-
-                    date_el = c.query_selector('span.rsqaWe, .rsqaWe, .xRkPPb')
-                    ts = _rel_to_ts(date_el.inner_text()) if date_el else 0
-
-                    key = (author, stars, text[:60])
-                    if key in seen:          # 外層/內層 div 都會被選到，去重
-                        continue
-                    seen.add(key)
-                    reviews.append({"stars": stars, "text": text, "author": author, "ts": ts})
-                except Exception:
-                    continue
-
-        except Exception as e:
-            print(f"  ⚠️ 抓「{query}」失敗：{e}")
-        finally:
-            ctx.close()
-            browser.close()
-
+    if sorted_newest:
+        reviews.sort(key=lambda r: r["ts"], reverse=True)
     if total == 0 and reviews:
         total = len(reviews)
     return rating, total, reviews, place_id or query
@@ -221,7 +203,7 @@ def scrape_place(query, limit=20, headless=True):
 if __name__ == "__main__":
     import sys
     q = sys.argv[1] if len(sys.argv) > 1 else "UG信義永吉店 台北市信義區"
-    r, n, revs, pid = scrape_place(q, limit=10, headless=True)
+    r, n, revs, pid = scrape_place(q, limit=10)
     print(f"rating={r} total={n} place_id={pid} 抓到 {len(revs)} 則")
     for x in revs[:5]:
         print(" ", x["stars"], "★", x["author"], "|", x["text"][:40])

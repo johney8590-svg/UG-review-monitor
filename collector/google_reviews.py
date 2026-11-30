@@ -242,6 +242,7 @@ def collect_google():
             reviews_out.append({
                 "store": name, "stars": r["stars"], "date": _rel_date(r["ts"]),
                 "author": r["author"], "text": r["text"], "ts": r["ts"],
+                "id": r.get("id"),
             })
 
     if not snapshot:
@@ -268,11 +269,50 @@ def _collect_reviews():
     return collect_google()
 
 
+def _tkey(r):
+    return f'{r.get("store")}|{r.get("author")}|{(r.get("text") or "")[:60]}'
+
+
+def _merge_reviews(old, new, keep_days=90):
+    """累積保留評論（去重：Google review id 或 店+作者+內文），並記錄 firstSeen（第一次被抓到的時間）。
+    新的 1 星不會因為被後面的評論擠下去就從儀表板消失。"""
+    now = int(datetime.datetime.now().timestamp())
+    merged, by_id, by_txt = [], {}, {}
+
+    def put(r, first_seen):
+        prev = (by_id.get(r.get("id")) if r.get("id") else None) or by_txt.get(_tkey(r))
+        if prev is not None:
+            r["firstSeen"] = min(prev.get("firstSeen", first_seen), first_seen)
+            r["ts"] = r.get("ts") or prev.get("ts")
+            r["id"] = r.get("id") or prev.get("id")
+            merged[merged.index(prev)] = r
+        else:
+            r["firstSeen"] = first_seen
+            merged.append(r)
+        if r.get("id"):
+            by_id[r["id"]] = r
+        by_txt[_tkey(r)] = r
+
+    for r in old:
+        put(r, r.get("firstSeen") or r.get("ts") or now)
+    for r in new:
+        put(r, now)
+
+    cutoff = now - keep_days * 86400
+    out = [r for r in merged if max(r.get("ts") or 0, r["firstSeen"]) >= cutoff]
+    for r in out:
+        r["date"] = _rel_date(r.get("ts") or r["firstSeen"])
+    out.sort(key=lambda r: (r.get("ts") or 0, r["firstSeen"]), reverse=True)
+    return out
+
+
 def merge_into_dashboard():
     """獨立執行：把 google 段併進現有 dashboard.json。"""
     dash_path = ROOT / "docs" / "data" / "dashboard.json"
     dash = json.loads(dash_path.read_text(encoding="utf-8")) if dash_path.exists() else {}
+    old_reviews = dash.get("gReviews") or []
     dash.update(_collect_reviews())
+    dash["gReviews"] = _merge_reviews(old_reviews, dash.get("gReviews") or [])
     dash["today"] = datetime.datetime.now().strftime("%Y年%m月%d日")
     dash_path.write_text(json.dumps(dash, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"已更新 {dash_path}")
