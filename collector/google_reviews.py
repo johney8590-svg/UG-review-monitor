@@ -162,6 +162,34 @@ def _rel_date(ts):
     return {0: "今天", 1: "昨天"}.get(days, f"{days} 天前")
 
 
+def _scrape_one(query):
+    try:
+        from gmaps_scraper import scrape_place
+    except ImportError:
+        from collector.gmaps_scraper import scrape_place
+    try:
+        return query, scrape_place(query, limit=20)
+    except Exception as e:
+        return query, RuntimeError(str(e))
+
+
+def _prefetch_scraper(stores):
+    """沒有任何金鑰時（免費爬蟲），用多個行程同時抓，69 店從 ~50 分鐘縮到 ~12 分鐘。"""
+    if os.environ.get("GOOGLE_MAPS_API_KEY") or os.environ.get("OUTSCRAPER_API_KEY"):
+        return {}
+    from concurrent.futures import ProcessPoolExecutor
+    queries = [s.get("place_id") or s.get("query") or s["name"] for s in stores]
+    workers = int(os.environ.get("SCRAPE_WORKERS", "4"))
+    print(f"▶ 免費爬蟲：{len(queries)} 店，{workers} 個同時抓", flush=True)
+    out = {}
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for n, (q, res) in enumerate(ex.map(_scrape_one, queries), 1):
+            out[q] = res
+            if n % 10 == 0:
+                print(f"  …已完成 {n}/{len(queries)}", flush=True)
+    return out
+
+
 def collect_google():
     today = _today()
     yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
@@ -170,12 +198,19 @@ def collect_google():
     stores_out, reviews_out, snapshot = [], [], {}
 
     all_stores = _load_stores()
+    prefetched = _prefetch_scraper(all_stores)
     for i, s in enumerate(all_stores, 1):
         name = s["name"]
         query = s.get("place_id") or s.get("query") or name  # place_id 最精準，其次搜尋詞
         print(f"[{i}/{len(all_stores)}] 抓取 {name} …", flush=True)
         try:
-            rating, count, reviews, pid = fetch_reviews(query)
+            if query in prefetched:
+                res = prefetched[query]
+                if isinstance(res, Exception):
+                    raise res
+                rating, count, reviews, pid = res
+            else:
+                rating, count, reviews, pid = fetch_reviews(query)
         except Exception as e:
             print(f"    ⚠️ {name} 失敗，跳過：{e}", flush=True)
             continue

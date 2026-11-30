@@ -2,7 +2,7 @@ name: scrape
 
 on:
   schedule:
-    - cron: "17 * * * *"     # 每小時第 17 分（避開整點排隊延遲）
+    - cron: "17 0 * * *"     # 每天 08:17（台灣時間）；免費爬蟲一天一次
   workflow_dispatch: {}       # 允許手動觸發（gh workflow run 需要這行）
 
 permissions:
@@ -33,14 +33,8 @@ jobs:
       - name: 抓 Google 商家評論
         continue-on-error: true   # 評論來源全掛時，仍繼續抓輿情並 commit
         env:
-          # 優先序：GBP（Business Profile API，抓每一則含最新1星）
-          #   → GOOGLE_MAPS_API_KEY（Places，評論數準但每店限5則）
-          #   → OUTSCRAPER_API_KEY（付費）→ 都沒設則免費 Playwright 爬蟲
-          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
-          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
-          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
-          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
-          OUTSCRAPER_API_KEY: ${{ secrets.OUTSCRAPER_API_KEY }}
+          # 目前只用免費爬蟲（不需任何金鑰）。之後若改用 GBP / Places，把對應 secret 加回這裡即可。
+          SCRAPE_WORKERS: "4"
         run: python collector/google_reviews.py
 
       - name: 抓輿情聲量（新聞／趨勢／PTT，免金鑰）

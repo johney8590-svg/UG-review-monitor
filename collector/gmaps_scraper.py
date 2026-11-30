@@ -91,7 +91,7 @@ def scrape_place(query, limit=20, headless=True):
             {"name": "SOCS", "value": "CAESHAgBEhJnd3NfMjAyNDA", "domain": ".google.com", "path": "/"},
         ])
         page = ctx.new_page()
-        page.set_default_timeout(25000)
+        page.set_default_timeout(15000)
 
         try:
             url = ("https://www.google.com/maps/search/"
