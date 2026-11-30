@@ -10,7 +10,7 @@ UG 門市 Google 商家評論抓取（Outscraper）
 
 整合方式：在你現有的 collect.py 結尾呼叫 collect_google()，把回傳的兩段塞進 dashboard.json。
 """
-import os, json, datetime, pathlib
+import os, json, datetime, pathlib, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SNAP_DIR = ROOT / "docs" / "data" / "snapshots"
@@ -332,7 +332,8 @@ def _detect_neg_events(hists, old_events, reviews, keep_days=14):
                                   and now - (r.get("ts") or 0) < 7 * 86400), None)
                     events.append({
                         "store": store, "stars": int(star), "count": d, "detectedAt": now,
-                        "url": f"https://www.google.com/maps?cid={h['cid']}" if h.get("cid") else "",
+                        "url": (f"https://www.google.com/maps?cid={h['cid']}" if h.get("cid") else
+                                "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(store)),
                         "text": (match or {}).get("text", ""), "author": (match or {}).get("author", ""),
                         "total": cur.get(star, 0),
                     })
