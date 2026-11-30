@@ -399,7 +399,7 @@
       </div>
       <div class="card" style="padding:0;overflow-x:auto">
         <table class="gtable">
-          <thead><tr><th>#</th><th>門市</th><th>區域</th><th>類型</th><th>星等</th><th>期間負評</th><th>1★ / 2★</th><th>累計負評占比</th><th>主要問題</th></tr></thead>
+          <thead><tr><th>#</th><th>門市</th><th>區域</th><th>類型</th><th>星等</th><th>期間負評</th><th>1★ / 2★</th><th>累計負評占比</th><th>主要問題</th><th>最近一則負評</th></tr></thead>
           <tbody id="negRankBody"></tbody>
         </table>
       </div>
@@ -854,7 +854,10 @@ function negData(){
       h1:h['1']||0,h2:h['2']||0,ratio:tot?n12/tot:0,n:0,n1:0,n2:0,cats:{},last:0};
   });
   det.forEach(r=>{const b=by[r.store];if(!b)return;b.n++;r.stars===1?b.n1++:b.n2++;
-    r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);b.last=Math.max(b.last,r.ts||0);});
+    r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);});
+  // 最近一則負評：不受期間限制，從所有抓到的評論裡找
+  (STATE.gReviews||[]).forEach(r=>{const b=by[r.store];if(!b||!(r.stars>0&&r.stars<=2))return;
+    const t=r.ts||r.firstSeen||0; if(t>b.last){b.last=t;b.lastStars=r.stars;b.lastText=r.text||'';}});
   const rank=Object.values(by).map(b=>({...b,top:Object.entries(b.cats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,n])=>`${c}(${n})`).join('、')}))
     .sort((a,b)=>b.n-a.n||b.ratio-a.ratio);
   return {det,rank};
@@ -869,13 +872,14 @@ function renderNegFilters(){
 }
 function renderNegRank(){
   const {rank}=negData();
-  $('#negRankBody').innerHTML=rank.slice(0,20).map((b,i)=>`<tr>
+  $('#negRankBody').innerHTML=rank.map((b,i)=>`<tr>
     <td class="num">${i+1}</td><td class="st">${b.store}</td><td>${b.zone}</td><td>${b.type}</td>
     <td class="rt">${b.rating!=null?b.rating.toFixed(1):'—'}</td>
     <td class="num" style="color:var(--down);font-weight:600">${b.n}</td>
     <td class="num">${b.n1} / ${b.n2}</td>
     <td class="num">${(b.ratio*100).toFixed(1)}%</td>
-    <td>${b.top||'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="sub">沒有資料</td></tr>';
+    <td>${b.top||'—'}</td>
+    <td class="sub">${b.last?new Date(b.last*1000).toLocaleDateString('zh-TW')+'・'+b.lastStars+'★':'尚未抓到'}</td></tr>`).join('')||'<tr><td colspan="10" class="sub">沒有資料</td></tr>';
 }
 function exportNeg(){
   if(typeof XLSX==='undefined'){alert('Excel 元件還在載入，請過幾秒再按一次。');return;}
@@ -883,7 +887,8 @@ function exportNeg(){
   const d=t=>t?new Date(t*1000).toLocaleDateString('zh-TW'):'';
   const s1=rank.map((b,i)=>({'排名':i+1,'區域':b.zone,'類型':b.type,'門市':b.store,'Google星等':b.rating,
     '累計評論數':b.reviews,'累計1★':b.h1,'累計2★':b.h2,'累計負評占比':+(b.ratio*100).toFixed(1),
-    [`近${negP}天負評`]:b.n,[`近${negP}天1★`]:b.n1,[`近${negP}天2★`]:b.n2,'主要問題':b.top,'最近一則負評':d(b.last)}));
+    [`近${negP}天負評`]:b.n,[`近${negP}天1★`]:b.n1,[`近${negP}天2★`]:b.n2,'主要問題':b.top,'最近一則負評日期':b.last?d(b.last):'系統尚未抓到負評',
+    '最近一則負評星等':b.lastStars||'','最近一則負評內容':b.lastText||''}));
   const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':d(r.ts),
     '問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author}));
   const zones=[...new Set(det.map(r=>r.zone))];
@@ -893,7 +898,7 @@ function exportNeg(){
   const wb=XLSX.utils.book_new();
   const add=(rows,name,widths)=>{const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'說明':'這個條件下沒有負評'}]);
     if(widths) ws['!cols']=widths.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,ws,name);};
-  add(s1,'門市負評彙總',[6,10,6,18,10,10,8,8,12,10,9,9,36,12]);
+  add(s1,'門市負評彙總',[6,10,6,18,10,10,8,8,12,10,9,9,36,16,10,60]);
   add(s2,'負評明細',[10,6,18,6,12,18,80,14]);
   add(s3,'問題分類統計',[16,8,...zones.map(()=>12)]);
   const tag=[negZ==='all'?'':negZ,negT==='all'?'':negT].filter(Boolean).join('_');
