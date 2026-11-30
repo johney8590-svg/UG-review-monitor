@@ -390,6 +390,23 @@
     </section>
 
     <section>
+      <div class="sec-head"><h2>負評輔導分析<span class="hint">依門市彙整 1–2★ · 匯出 Excel 給督導輔導</span></h2></div>
+      <div class="filter-bar">
+        <div class="fgroup" id="negPeriod"></div>
+        <div class="fgroup" id="negZone"></div>
+        <div class="fgroup" id="negType"></div>
+        <button class="btn" id="negExportBtn" style="margin-left:auto">⬇ 匯出負評 Excel</button>
+      </div>
+      <div class="card" style="padding:0;overflow-x:auto">
+        <table class="gtable">
+          <thead><tr><th>#</th><th>門市</th><th>區域</th><th>類型</th><th>星等</th><th>期間負評</th><th>1★ / 2★</th><th>累計負評占比</th><th>主要問題</th></tr></thead>
+          <tbody id="negRankBody"></tbody>
+        </table>
+      </div>
+      <div class="sub" style="margin-top:6px">「期間負評」＝系統抓到、評論日期在期間內的 1–2★；「累計負評占比」＝Google 上該店全部 1–2★ ÷ 全部評論數。</div>
+    </section>
+
+    <section>
       <div class="sec-head"><h2>評論動態<span class="hint">篩星級 · 排序 · 看負評</span></h2></div>
       <div class="filter-bar">
         <div class="fgroup" id="starFilter"></div>
@@ -411,6 +428,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 // 內建種子＝離線後備；正式資料由 data/dashboard.json 覆蓋（見檔尾 init()）
 const SEED = {
@@ -810,7 +828,79 @@ function renderReviews(){
       <div class="rev-author">— ${r.author}</div>
     </div>`).join('') : '<div class="sub">這個條件下沒有評論。</div>';
 }
-function initGoogle(){ gKpis(); renderStoreSort(); renderStores(); renderFilters(); renderReviews(); }
+/* ───────── 負評輔導分析 ───────── */
+const NEG_CATS=[
+  ['服務態度',/態度|不耐|擺臉|臉色|口氣|兇|不理|聊天|禮貌|敷衍|冷漠|服務差|服務很差|白眼|嗆/],
+  ['出餐錯誤',/做錯|弄錯|給錯|拿錯|漏|少給|沒給|少了|錯誤|不對|搞錯/],
+  ['等待效率',/等了|等很久|久|慢|效率|排隊|拖|分鐘/],
+  ['飲品品質',/難喝|好水|太水|很水|偏水|淡|太甜|不甜|苦|酸|味道|品質|冰塊|珍珠|口感|不好喝|茶味|奶味|走味/],
+  ['衛生安全',/衛生|蟲|頭髮|異物|髒|拉肚子|腹瀉|異味|過期|發霉|塑膠/],
+  ['電話/線上/外送',/電話|忙線|線上|點餐系統|系統|外送|uber|foodpanda|熊貓|app|APP|預訂|訂單/i],
+  ['價格/活動',/價格|貴|活動|優惠|買一送一|卷|券|點數|會員|集點/],
+];
+const negCats=t=>{const c=NEG_CATS.filter(([,re])=>re.test(t||'')).map(([n])=>n);return c.length?c:['其他'];};
+let negP=30, negZ='all', negT='all';
+function negData(){
+  const now=Date.now()/1000, since=now-negP*86400;
+  const sInfo={}; (STATE.stores||[]).forEach(s=>sInfo[s.name]=s);
+  const okStore=n=>{const s=sInfo[n]||{};return (negZ==='all'||s.zone===negZ)&&(negT==='all'||s.type===negT);};
+  const det=(STATE.gReviews||[]).filter(r=>r.stars>0&&r.stars<=2&&(r.ts||r.firstSeen||0)>=since&&okStore(r.store))
+    .map(r=>({...r,cats:negCats(r.text),zone:(sInfo[r.store]||{}).zone||'',type:(sInfo[r.store]||{}).type||''}))
+    .sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const by={};
+  (STATE.stores||[]).filter(s=>okStore(s.name)).forEach(s=>{
+    const h=s.hist||{}, tot=Object.values(h).reduce((a,b)=>a+b,0)||s.reviews||0, n12=(h['1']||0)+(h['2']||0);
+    by[s.name]={store:s.name,zone:s.zone||'',type:s.type||'',rating:s.rating,reviews:s.reviews,
+      h1:h['1']||0,h2:h['2']||0,ratio:tot?n12/tot:0,n:0,n1:0,n2:0,cats:{},last:0};
+  });
+  det.forEach(r=>{const b=by[r.store];if(!b)return;b.n++;r.stars===1?b.n1++:b.n2++;
+    r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);b.last=Math.max(b.last,r.ts||0);});
+  const rank=Object.values(by).map(b=>({...b,top:Object.entries(b.cats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,n])=>`${c}(${n})`).join('、')}))
+    .sort((a,b)=>b.n-a.n||b.ratio-a.ratio);
+  return {det,rank};
+}
+function renderNegFilters(){
+  const mk=(id,opts,cur,set)=>{$(id).innerHTML=opts.map(([v,l])=>`<button class="fbtn ${v===cur?'active':''}" data-v="${v}">${l}</button>`).join('');
+    document.querySelectorAll(id+' .fbtn').forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v);renderNegFilters();renderNegRank();}));};
+  mk('#negPeriod',[['7','近 7 天'],['30','近 30 天'],['90','近 90 天']],String(negP),v=>negP=+v);
+  const zones=[...new Set((STATE.stores||[]).map(s=>s.zone).filter(Boolean))];
+  mk('#negZone',[['all','全部區域'],...zones.map(z=>[z,z])],negZ,v=>negZ=v);
+  mk('#negType',[['all','直營＋加盟'],['直營','直營'],['加盟','加盟']],negT,v=>negT=v);
+}
+function renderNegRank(){
+  const {rank}=negData();
+  $('#negRankBody').innerHTML=rank.slice(0,20).map((b,i)=>`<tr>
+    <td class="num">${i+1}</td><td class="st">${b.store}</td><td>${b.zone}</td><td>${b.type}</td>
+    <td class="rt">${b.rating!=null?b.rating.toFixed(1):'—'}</td>
+    <td class="num" style="color:var(--down);font-weight:600">${b.n}</td>
+    <td class="num">${b.n1} / ${b.n2}</td>
+    <td class="num">${(b.ratio*100).toFixed(1)}%</td>
+    <td>${b.top||'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="sub">沒有資料</td></tr>';
+}
+function exportNeg(){
+  if(typeof XLSX==='undefined'){alert('Excel 元件還在載入，請過幾秒再按一次。');return;}
+  const {det,rank}=negData();
+  const d=t=>t?new Date(t*1000).toLocaleDateString('zh-TW'):'';
+  const s1=rank.map((b,i)=>({'排名':i+1,'區域':b.zone,'類型':b.type,'門市':b.store,'Google星等':b.rating,
+    '累計評論數':b.reviews,'累計1★':b.h1,'累計2★':b.h2,'累計負評占比':+(b.ratio*100).toFixed(1),
+    [`近${negP}天負評`]:b.n,[`近${negP}天1★`]:b.n1,[`近${negP}天2★`]:b.n2,'主要問題':b.top,'最近一則負評':d(b.last)}));
+  const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':d(r.ts),
+    '問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author}));
+  const zones=[...new Set(det.map(r=>r.zone))];
+  const s3=[...NEG_CATS.map(c=>c[0]),'其他'].map(c=>{const row={'問題分類':c,'合計':0};
+    zones.forEach(z=>{const n=det.filter(r=>r.zone===z&&r.cats.includes(c)).length;row[z]=n;row['合計']+=n;});return row;})
+    .sort((a,b)=>b['合計']-a['合計']);
+  const wb=XLSX.utils.book_new();
+  const add=(rows,name,widths)=>{const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'說明':'這個條件下沒有負評'}]);
+    if(widths) ws['!cols']=widths.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,ws,name);};
+  add(s1,'門市負評彙總',[6,10,6,18,10,10,8,8,12,10,9,9,36,12]);
+  add(s2,'負評明細',[10,6,18,6,12,18,80,14]);
+  add(s3,'問題分類統計',[16,8,...zones.map(()=>12)]);
+  const tag=[negZ==='all'?'':negZ,negT==='all'?'':negT].filter(Boolean).join('_');
+  XLSX.writeFile(wb,`UG負評輔導_近${negP}天${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
+}
+function initGoogle(){ gKpis(); renderStoreSort(); renderStores(); renderNegFilters(); renderNegRank(); renderFilters(); renderReviews(); }
+document.getElementById('negExportBtn').addEventListener('click', exportNeg);
 
 /* ───────── 一鍵匯出簡報（PPTX，純前端、用 dashboard.json 資料） ───────── */
 function exportPPTX(){

@@ -243,9 +243,12 @@ def collect_google():
         new_today = max(count - prev_reviews, 0) if prev_reviews else 0
         neg_count = sum(1 for r in reviews if 0 < r["stars"] <= NEG_THRESHOLD)
 
+        h = (hists.get(name) or {}).get("hist") or {}
         stores_out.append({
             "name": name, "rating": rating, "reviews": count,
             "dRating": d_rating, "newToday": new_today, "neg": neg_count,
+            "zone": s.get("zone", ""), "type": s.get("type", ""),
+            "hist": {str(k): v for k, v in h.items()},   # 各星級累計評論數（輔導分析用）
         })
 
         for r in reviews:

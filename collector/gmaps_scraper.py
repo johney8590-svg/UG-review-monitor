@@ -199,13 +199,18 @@ def scrape_place_full(query, limit=20):
 
         # 有登入才能「依最新排序」與載入更多評論
         if logged_in:
-            try:
-                page.click('button[aria-label="排序評論"], button[aria-label*="排序"]')
-                page.wait_for_selector('[role="menuitemradio"]', timeout=8000)
-                page.locator('[role="menuitemradio"]', has_text="最新").first.click()
-                page.wait_for_timeout(2200)
-            except Exception as e:
-                print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
+            for attempt in range(2):   # 偶爾選單慢出現，重試一次
+                try:
+                    page.click('button[aria-label="排序評論"], button[aria-label*="排序"]')
+                    page.wait_for_selector('[role="menuitemradio"]', timeout=8000)
+                    page.locator('[role="menuitemradio"]', has_text="最新").first.click()
+                    page.wait_for_timeout(2200)
+                    break
+                except Exception as e:
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(1500)
+                    if attempt:
+                        print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
 
         # 需要更多才捲動（未登入時 Google 只給約 5 則，捲了也沒用）
         for _ in range(3 if logged_in else 0):
