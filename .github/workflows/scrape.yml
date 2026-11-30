@@ -2,11 +2,16 @@ name: scrape
 
 on:
   schedule:
-    - cron: "0 1 * * *"      # 每天 09:00（台灣時間 = UTC 01:00）
+    - cron: "17 * * * *"     # 每小時第 17 分（避開整點排隊延遲）
   workflow_dispatch: {}       # 允許手動觸發（gh workflow run 需要這行）
 
 permissions:
   contents: write             # 讓排程能把 dashboard.json commit 回 repo
+  actions: write              # 讓排程能自我重新啟用（防 60 天無活動被停用）
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -50,5 +55,12 @@ jobs:
           git config user.name  "ug-bot"
           git config user.email "ug-bot@users.noreply.github.com"
           git add docs/data/
-          git commit -m "chore: 更新評論資料 $(date +%F)" || echo "無變更"
+          git commit -m "chore: 更新評論資料 $(TZ=Asia/Taipei date '+%F %H:%M')" || echo "無變更"
+          git pull --rebase -X theirs || true
           git push
+
+      - name: 保持排程啟用（避免 GitHub 60 天無活動自動停用）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scrape.yml/enable" || true

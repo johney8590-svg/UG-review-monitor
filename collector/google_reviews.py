@@ -209,7 +209,10 @@ def _collect_reviews():
             from gbp_reviews import collect_gbp
         except ImportError:
             from collector.gbp_reviews import collect_gbp
-        return collect_gbp()
+        try:
+            return collect_gbp()
+        except Exception as e:  # token 過期/被撤銷時不要整個排程掛掉
+            print(f"⚠ GBP 失敗，改用備援來源：{e}", flush=True)
     return collect_google()
 
 
