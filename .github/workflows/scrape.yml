@@ -16,6 +16,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 45        # 免費爬蟲卡住時不要堵住後面的排程
     steps:
       - uses: actions/checkout@v4
 
