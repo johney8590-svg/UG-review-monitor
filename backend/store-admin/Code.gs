@@ -63,7 +63,9 @@ function doPost(e) {
         if (!name || !query) continue;
         if (seen[name]) continue;          // 去重（同名只留一筆）
         seen[name] = 1;
-        clean.push({ name: name, query: query });
+        var row = { name: name, query: query };
+        ['address', 'zone', 'type', 'openDate'].forEach(function (k) { if (s[k]) row[k] = String(s[k]).trim(); });
+        clean.push(row);   // 保留門市資料表帶來的欄位，不要在存檔時被洗掉
       }
       if (!clean.length) return json({ ok: false, error: '至少要有一筆有效門市' });
 

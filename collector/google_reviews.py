@@ -21,7 +21,10 @@ NEG_THRESHOLD = 2  # ★ <= 2 視為負評
 def _load_stores():
     """讀白名單門市：[{name, place_id}]"""
     with open(STORES_CFG, encoding="utf-8") as f:
-        return json.load(f)["stores"]
+        stores = json.load(f)["stores"]
+    today = datetime.date.today().isoformat()
+    # 尚未開幕的店（openDate 在未來）先不抓，開幕當天自動加入
+    return [s for s in stores if not s.get("openDate") or s["openDate"] <= today]
 
 
 def _fetch_outscraper(query, limit):
