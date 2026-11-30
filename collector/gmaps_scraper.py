@@ -184,7 +184,8 @@ def scrape_place(query, limit=20, headless=True):
                     pass
 
             cards = page.query_selector_all('div.jftiEf, div[data-review-id]')
-            for c in cards[:limit]:
+            seen = set()
+            for c in cards[:limit * 2]:
                 try:
                     author_el = c.query_selector('div.d4r55, .d4r55')
                     author = (author_el.inner_text().strip() if author_el else "匿名") or "匿名"
@@ -198,6 +199,10 @@ def scrape_place(query, limit=20, headless=True):
                     date_el = c.query_selector('span.rsqaWe, .rsqaWe, .xRkPPb')
                     ts = _rel_to_ts(date_el.inner_text()) if date_el else 0
 
+                    key = (author, stars, text[:60])
+                    if key in seen:          # 外層/內層 div 都會被選到，去重
+                        continue
+                    seen.add(key)
                     reviews.append({"stars": stars, "text": text, "author": author, "ts": ts})
                 except Exception:
                     continue
