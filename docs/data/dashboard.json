@@ -2,6 +2,19 @@
   "today": "2026年11月30日",
   "brands": [
     {
+      "name": "可不可",
+      "self": false,
+      "score": 72,
+      "d": 0,
+      "news": 100,
+      "trends": 21,
+      "reviews": 0,
+      "social": 100,
+      "pos": null,
+      "neg": null,
+      "estimated": true
+    },
+    {
       "name": "迷客夏",
       "self": false,
       "score": 69,
@@ -15,43 +28,30 @@
       "estimated": true
     },
     {
-      "name": "可不可",
-      "self": false,
-      "score": 67,
-      "d": 0,
-      "news": 93,
-      "trends": 21,
-      "reviews": 0,
-      "social": 89,
-      "pos": null,
-      "neg": null,
-      "estimated": true
-    },
-    {
       "name": "50嵐",
       "self": false,
-      "score": 63,
+      "score": 66,
       "d": 0,
       "news": 100,
       "trends": 33,
       "reviews": 0,
-      "social": 44,
+      "social": 56,
       "pos": null,
       "neg": null,
       "estimated": true
     },
     {
-      "name": "一沐日",
-      "self": false,
-      "score": 62,
+      "name": "UG 聯發",
+      "self": true,
+      "score": 64,
       "d": 0,
       "news": 100,
-      "trends": 7,
+      "trends": 10,
       "reviews": 0,
-      "social": 78,
-      "pos": null,
-      "neg": null,
-      "estimated": true
+      "social": 83,
+      "pos": 62,
+      "neg": 30,
+      "estimated": false
     },
     {
       "name": "清心",
@@ -67,17 +67,17 @@
       "estimated": true
     },
     {
-      "name": "UG 聯發",
-      "self": true,
+      "name": "一沐日",
+      "self": false,
       "score": 60,
       "d": 0,
-      "news": 78,
-      "trends": 10,
+      "news": 100,
+      "trends": 7,
       "reviews": 0,
-      "social": 100,
-      "pos": 67,
-      "neg": 23,
-      "estimated": false
+      "social": 72,
+      "pos": null,
+      "neg": null,
+      "estimated": true
     }
   ],
   "keywords": {
@@ -106,37 +106,52 @@
     {
       "lv": "y",
       "txt": "自家「UG 聯發」新聞出現優惠詞「新品」：從 UG 茶飲跨足火鍋！聯發國際推新品牌 搶攻客單500元以上鍋物市場 - 經濟日報",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
+    },
+    {
+      "lv": "y",
+      "txt": "自家「UG 聯發」新聞出現優惠詞「買一送一」：奶茶買一送一｜UG TEA｜最新優惠 - 食尚玩家",
+      "at": "11/30 07:52"
+    },
+    {
+      "lv": "y",
+      "txt": "自家「UG 聯發」新聞出現優惠詞「買一送一」：UG買一送一｜UG TEA｜最新優惠 - 食尚玩家",
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏「11元娜杯紅茶」！雙11「線上買11送11」 冬季新品「太妃序曲」開賣、「法芙娜可可」回歸 - UDN",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
+    },
+    {
+      "lv": "r",
+      "txt": "競品「迷客夏」新聞出現優惠詞「聯名」：1大秋冬新飲品推薦！可不可×BEAMS聯名必收，五桐號「哈密瓜」香甜登場 - 造咖",
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏冬季「太妃序曲」新品登場！10款必喝推薦懶人包，法芙娜可可回歸、靜岡焙焙鮮奶激推 - Niusnews 妞新聞",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏冬季新品「太妃序曲」11月11日香甜上市 雙11限定「買11贈11」！ - 工商時報",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏買11送11寄杯喝！抹茶、焙茶、娜杯太妃、可可9大新品，未開賣就爆紅|美食 - WalkerLand 窩客島",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏「太妃序曲」後天上市　買新品免費加料、11元加購紅茶 - ETtoday旅遊雲",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
     },
     {
       "lv": "r",
       "txt": "競品「迷客夏」新聞出現優惠詞「新品」：迷客夏冬季新品「太妃序曲」上市！日本抹茶、焙茶及法芙娜可可同步登場，再推雙11優惠 - BEAUTY美人圈",
-      "at": "11/30 07:08"
+      "at": "11/30 07:52"
     }
   ],
   "watchlist": [
@@ -156,6 +171,11 @@
       "meta": "ELLE · 清心 · 今天"
     },
     {
+      "title": "討論牆| 可不可新品我要喝！可不可「洛檸熟成」6/20期間限定開賣，消暑系「洛神檸檬紅茶」飲料控先沖可不可開喝。 - LINE TODAY",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZLWxKUk01eXZXUmdRVE1pQy1rMklNS3lVN1VRcFcwc1lkUDhmUlBSRHFuSTBveFhZN1UtUHdWOEQ2RFNvN0dsT0tfaG43VmdsMW04Q0NRazZuc1hBQzYzbXpjRi0?oc=5",
+      "meta": "LINE TODAY · 可不可 · 昨天"
+    },
+    {
       "title": "2026冬季焙茶、抹茶手搖飲推薦！可不可焙茶烏龍回歸、日出茶太推三倍濃抹茶，10杯手搖飲這樣點 - GirlStyle 女生日常",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONGIyX1h2MTBzY2pSUDRmTEpJbW1FbUlzUVJsOTRESmkyQWRXM0F0eVIxMkhlZ0gxcXZWWUo3M2l5V1ZGYmpLaVRkQm5Gd1dNUGstU1ZuMTFER3J6MTcyZjFYc0pKZ0I2Zm9qcXJCRkRYRXpjVHZnNExvSnR4aUZzWW5iakI1OTI0RmNUamlVX2hFRl9YU0JFQWo3U1Y5ekZYdktwcWRRQkI?oc=5",
       "meta": "GirlStyle 女生日常 · 可不可 · 3 天前"
@@ -164,11 +184,6 @@
       "title": "可不可「BEAMS DESIGN聯名周邊商品」11/24今天開賣，3款焙茶新飲品、7款聯名周邊一次看！ - Cosmopolitan",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObVFyenRnbGxiT1lXYXVZcmFBMnpGdURURE1nWi1SMUlqajBBS3hXTTgyVkNSSUpLXzhHbjJ2dVdpUzhZUWVIb1VoRzhpVzJzZHpaSmNacUMtSEpnQ191ME9qZW9fa1Q4emtVZ3FDcHYtY0dzcHJmYkY2X2xNa3B0VS14VEswdG54ZGcwVUxET1FEQQ?oc=5",
       "meta": "Cosmopolitan · 可不可 · 3 天前"
-    },
-    {
-      "title": "他手搖飲喝到「釘書機」！監視器畫面曝全網看傻 清心福全致歉了 - UDN",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hM2VJODQwdHJJaTF2aTBRY2tiMXZXRTkteU1xcXhpTUlNV3R2dWxtZDZnTkJKUWlzWW5HV0lfZlVpeVBvdmNlZ1RUaW83VlpR0gFWQVVfeXFMTTh1eE1MejFYZDR6VUN5WEhNMnJIMGdLeFliZmt0YVB4bDNCMVZxMndCYW9VRjJ5aW1oVGVaQlA1NEh0R2l5UUpGMjFQdzhELUlWcjB5UWc?oc=5",
-      "meta": "UDN · 清心 · 3 天前"
     }
   ],
   "voc_clusters": [
@@ -213,14 +228,8 @@
   "trace": [
     {
       "t": "3 天前",
-      "x": "清心｜他手搖飲喝到「釘書機」！監視器畫面曝全網看傻 清心福全致歉了 - UDN",
-      "tag": "origin",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hM2VJODQwdHJJaTF2aTBRY2tiMXZXRTkteU1xcXhpTUlNV3R2dWxtZDZnTkJKUWlzWW5HV0lfZlVpeVBvdmNlZ1RUaW83VlpR0gFWQVVfeXFMTTh1eE1MejFYZDR6VUN5WEhNMnJIMGdLeFliZmt0YVB4bDNCMVZxMndCYW9VRjJ5aW1oVGVaQlA1NEh0R2l5UUpGMjFQdzhELUlWcjB5UWc?oc=5"
-    },
-    {
-      "t": "3 天前",
       "x": "可不可｜可不可「BEAMS DESIGN聯名周邊商品」11/24今天開賣，3款焙茶新飲品、7款聯名周邊一次看！ - Cosmopolitan",
-      "tag": "amp",
+      "tag": "origin",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObVFyenRnbGxiT1lXYXVZcmFBMnpGdURURE1nWi1SMUlqajBBS3hXTTgyVkNSSUpLXzhHbjJ2dVdpUzhZUWVIb1VoRzhpVzJzZHpaSmNacUMtSEpnQ191ME9qZW9fa1Q4emtVZ3FDcHYtY0dzcHJmYkY2X2xNa3B0VS14VEswdG54ZGcwVUxET1FEQQ?oc=5"
     },
     {
@@ -228,6 +237,12 @@
       "x": "可不可｜2026冬季焙茶、抹茶手搖飲推薦！可不可焙茶烏龍回歸、日出茶太推三倍濃抹茶，10杯手搖飲這樣點 - GirlStyle 女生日常",
       "tag": "amp",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONGIyX1h2MTBzY2pSUDRmTEpJbW1FbUlzUVJsOTRESmkyQWRXM0F0eVIxMkhlZ0gxcXZWWUo3M2l5V1ZGYmpLaVRkQm5Gd1dNUGstU1ZuMTFER3J6MTcyZjFYc0pKZ0I2Zm9qcXJCRkRYRXpjVHZnNExvSnR4aUZzWW5iakI1OTI0RmNUamlVX2hFRl9YU0JFQWo3U1Y5ekZYdktwcWRRQkI?oc=5"
+    },
+    {
+      "t": "昨天",
+      "x": "可不可｜討論牆| 可不可新品我要喝！可不可「洛檸熟成」6/20期間限定開賣，消暑系「洛神檸檬紅茶」飲料控先沖可不可開喝。 - LINE TODAY",
+      "tag": "amp",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZLWxKUk01eXZXUmdRVE1pQy1rMklNS3lVN1VRcFcwc1lkUDhmUlBSRHFuSTBveFhZN1UtUHdWOEQ2RFNvN0dsT0tfaG43VmdsMW04Q0NRazZuc1hBQzYzbXpjRi0?oc=5"
     },
     {
       "t": "今天",
@@ -252,31 +267,39 @@
     {
       "name": "UG信義永吉店",
       "rating": 4.3,
-      "reviews": 37,
+      "reviews": 727,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
     },
     {
       "name": "UG信義虎林店",
       "rating": 4.4,
-      "reviews": 33,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
-      "name": "UG新店民權店",
-      "rating": 4.3,
-      "reviews": 715,
+      "reviews": 543,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
+      "name": "UG遠東GARDEN CITY大巨蛋店",
+      "rating": 3.9,
+      "reviews": 628,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG新店民權店",
+      "rating": 4.3,
+      "reviews": 468,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
       "name": "UG嘉義文化店",
       "rating": 4.3,
-      "reviews": 76,
+      "reviews": 675,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -284,31 +307,31 @@
     {
       "name": "UG高雄巨蛋店",
       "rating": 3.6,
-      "reviews": 761,
+      "reviews": 880,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG台中逢甲店",
       "rating": 4.0,
-      "reviews": 12,
+      "reviews": 605,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG台中勤美店",
+      "rating": 4.2,
+      "reviews": 1000,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
-      "name": "UG台中勤美店",
-      "rating": 4.2,
-      "reviews": 581,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
       "name": "UG台南民生店",
       "rating": 4.1,
-      "reviews": 52,
+      "reviews": 693,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -316,7 +339,7 @@
     {
       "name": "UG中壢新生店",
       "rating": 3.7,
-      "reviews": 481,
+      "reviews": 405,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -324,31 +347,31 @@
     {
       "name": "UG台北西湖店",
       "rating": 3.9,
-      "reviews": 705,
+      "reviews": 285,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG新竹清大店",
       "rating": 3.7,
-      "reviews": 829,
+      "reviews": 329,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG斗六中山店",
       "rating": 4.3,
-      "reviews": 1995,
+      "reviews": 267,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG中壢中原店",
       "rating": 4.3,
-      "reviews": 909,
+      "reviews": 243,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -356,39 +379,39 @@
     {
       "name": "UG蘆洲光華店",
       "rating": 4.0,
-      "reviews": 453,
+      "reviews": 240,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 4
+      "neg": 2
     },
     {
       "name": "UG中和南勢角店",
       "rating": 3.9,
-      "reviews": 6,
+      "reviews": 230,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG信義通化店",
       "rating": 4.4,
-      "reviews": 1583,
+      "reviews": 232,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG新莊幸福店",
+      "rating": 4.2,
+      "reviews": 466,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
-      "name": "UG新莊幸福店",
-      "rating": 4.2,
-      "reviews": 347,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
       "name": "UG板橋中正店",
       "rating": 4.4,
-      "reviews": 194,
+      "reviews": 718,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -396,55 +419,55 @@
     {
       "name": "UG台中大里店",
       "rating": 4.4,
-      "reviews": 140,
+      "reviews": 490,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
     },
     {
       "name": "UG汐止中興店",
       "rating": 4.0,
-      "reviews": 8,
+      "reviews": 107,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
     },
     {
       "name": "UG新竹民生店",
       "rating": 4.4,
-      "reviews": 13,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
-      "name": "UG桃園南崁店",
-      "rating": 3.2,
-      "reviews": 51,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 6
-    },
-    {
-      "name": "UG台北大安店",
-      "rating": 4.4,
-      "reviews": 1152,
+      "reviews": 542,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
-      "name": "UG台北萬芳店",
-      "rating": 4.1,
-      "reviews": 10,
+      "name": "UG桃園南崁店",
+      "rating": 3.2,
+      "reviews": 141,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
+    },
+    {
+      "name": "UG台北大安店",
+      "rating": 4.4,
+      "reviews": 187,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG台北萬芳店",
+      "rating": 4.1,
+      "reviews": 187,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 3
     },
     {
       "name": "UG三重正義店",
       "rating": 4.1,
-      "reviews": 3010,
+      "reviews": 167,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -452,39 +475,39 @@
     {
       "name": "UG台中東山店",
       "rating": 4.1,
-      "reviews": 29,
+      "reviews": 302,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 4
+      "neg": 2
     },
     {
       "name": "UG高雄美麗島店",
       "rating": 4.3,
-      "reviews": 524,
+      "reviews": 365,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG桃園中正店",
       "rating": 3.2,
-      "reviews": 72,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
-      "name": "UG台中北平店",
-      "rating": 4.3,
-      "reviews": 291,
+      "reviews": 270,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
+      "name": "UG台中北平店",
+      "rating": 4.3,
+      "reviews": 400,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
       "name": "UG中山大直店",
       "rating": 4.0,
-      "reviews": 3183,
+      "reviews": 57,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -492,47 +515,47 @@
     {
       "name": "UG彰化彰基店",
       "rating": 4.1,
-      "reviews": 53,
+      "reviews": 370,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 4
+      "neg": 2
     },
     {
       "name": "UG永和永安市場店",
       "rating": 4.4,
-      "reviews": 22,
+      "reviews": 269,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 2
+    },
+    {
+      "name": "UG竹北博愛店",
+      "rating": 4.0,
+      "reviews": 189,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG彰化員林店",
+      "rating": 4.0,
+      "reviews": 124,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG台北石牌店",
+      "rating": 3.4,
+      "reviews": 56,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 4
     },
     {
-      "name": "UG竹北博愛店",
-      "rating": 4.0,
-      "reviews": 1608,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 2
-    },
-    {
-      "name": "UG彰化員林店",
-      "rating": 4.0,
-      "reviews": 816,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 2
-    },
-    {
-      "name": "UG台北石牌店",
-      "rating": 3.4,
-      "reviews": 2,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 8
-    },
-    {
       "name": "UG苗栗頭份店",
       "rating": 4.2,
-      "reviews": 34,
+      "reviews": 216,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -540,7 +563,7 @@
     {
       "name": "UG桃園藝文店",
       "rating": 4.1,
-      "reviews": 2494,
+      "reviews": 120,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -548,7 +571,7 @@
     {
       "name": "UG高雄瑞隆店",
       "rating": 4.2,
-      "reviews": 12,
+      "reviews": 220,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -556,15 +579,15 @@
     {
       "name": "UG台中東海店",
       "rating": 4.4,
-      "reviews": 923,
+      "reviews": 82,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG南投復興店",
       "rating": 4.2,
-      "reviews": 515,
+      "reviews": 109,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -572,31 +595,31 @@
     {
       "name": "UG北投光明店",
       "rating": 4.1,
-      "reviews": 524,
+      "reviews": 52,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
+      "name": "UG台中黎明店",
+      "rating": 4.1,
+      "reviews": 104,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
-      "name": "UG台中黎明店",
-      "rating": 4.1,
-      "reviews": 983,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
       "name": "UG新竹金山店",
       "rating": 2.7,
-      "reviews": 22,
+      "reviews": 59,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
     },
     {
       "name": "UG台中豐原店",
       "rating": 3.8,
-      "reviews": 191,
+      "reviews": 193,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -604,15 +627,15 @@
     {
       "name": "UG基隆廟口店",
       "rating": 3.9,
-      "reviews": 1467,
+      "reviews": 144,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 4
+      "neg": 2
     },
     {
       "name": "UG台南永康店",
       "rating": 4.1,
-      "reviews": 349,
+      "reviews": 99,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -620,39 +643,39 @@
     {
       "name": "UG台中中科店",
       "rating": 4.0,
-      "reviews": 34,
+      "reviews": 164,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 6
+      "neg": 3
     },
     {
       "name": "UG楊梅大成店",
       "rating": 4.0,
-      "reviews": 1,
+      "reviews": 105,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG竹北勝利店",
       "rating": 4.0,
-      "reviews": 4,
+      "reviews": 183,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG台南東寧店",
       "rating": 4.3,
-      "reviews": 141,
+      "reviews": 93,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG台中太平店",
       "rating": 4.1,
-      "reviews": 3,
+      "reviews": 74,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -660,23 +683,23 @@
     {
       "name": "UG內壢忠孝店",
       "rating": 4.1,
-      "reviews": 2494,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
-      "name": "UG台中大甲店",
-      "rating": 4.1,
-      "reviews": 1213,
+      "reviews": 74,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
+      "name": "UG台中大甲店",
+      "rating": 4.1,
+      "reviews": 87,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
       "name": "UG虎尾林森店",
       "rating": 4.8,
-      "reviews": 16,
+      "reviews": 251,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -684,7 +707,7 @@
     {
       "name": "UG樹林中山店",
       "rating": 4.1,
-      "reviews": 330,
+      "reviews": 73,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -692,15 +715,15 @@
     {
       "name": "UG新竹新豐店",
       "rating": 4.0,
-      "reviews": 997,
+      "reviews": 111,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG桃園龍潭店",
       "rating": 4.1,
-      "reviews": 682,
+      "reviews": 58,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -708,7 +731,7 @@
     {
       "name": "UG花蓮中山店",
       "rating": 4.5,
-      "reviews": 151,
+      "reviews": 96,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -716,39 +739,39 @@
     {
       "name": "UG高雄鳳山店",
       "rating": 3.6,
-      "reviews": 58,
+      "reviews": 45,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG台中沙鹿店",
       "rating": 3.7,
-      "reviews": 332,
+      "reviews": 69,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 4
+      "neg": 2
     },
     {
       "name": "UG站前南陽店",
       "rating": 4.1,
-      "reviews": 592,
+      "reviews": 1472,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG羅東民權店",
       "rating": 4.6,
-      "reviews": 1108,
+      "reviews": 868,
       "dRating": 0.0,
       "newToday": 0,
-      "neg": 2
+      "neg": 1
     },
     {
       "name": "UG林口長庚店",
       "rating": 4.2,
-      "reviews": 33,
+      "reviews": 724,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -756,23 +779,23 @@
     {
       "name": "UG士林捷運店",
       "rating": 3.6,
-      "reviews": 443,
-      "dRating": 0.0,
-      "newToday": 0,
-      "neg": 4
-    },
-    {
-      "name": "UG中山南西店",
-      "rating": 4.4,
-      "reviews": 10,
+      "reviews": 374,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 2
     },
     {
+      "name": "UG中山南西店",
+      "rating": 4.4,
+      "reviews": 256,
+      "dRating": 0.0,
+      "newToday": 0,
+      "neg": 1
+    },
+    {
       "name": "UG宜蘭礁溪店",
       "rating": 4.8,
-      "reviews": 192,
+      "reviews": 288,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -780,7 +803,7 @@
     {
       "name": "UG忠孝敦化店",
       "rating": 4.1,
-      "reviews": 2907,
+      "reviews": 909,
       "dRating": 0.0,
       "newToday": 0,
       "neg": 0
@@ -793,15 +816,9 @@
       "date": "2 天前",
       "author": "Rita Kuo",
       "text": "服務人員態度很好👍👍👍\nUG好喝，值得推薦👍👍👍 …",
-      "ts": 1795848361
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 5,
-      "date": "2 天前",
-      "author": "Rita Kuo",
-      "text": "服務人員態度很好👍👍👍\nUG好喝，值得推薦👍👍👍 …",
-      "ts": 1795848361
+      "ts": 1795852083,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2swMGNuRTJYMDFzYVdaVk1uTm5ZemhCV1ZSaWJWRRAB",
+      "firstSeen": 1795848361
     },
     {
       "store": "UG信義虎林店",
@@ -809,15 +826,9 @@
       "date": "5 天前",
       "author": "Hathaway Charlotte",
       "text": "我點「凝綠厚抹鮮奶」，店員卻做成「茉窖極抹鮮奶茶」，且沒核對飲品是否正確。\n\n線上點餐系統連續好幾天都無法使用，若系統能使用，可避免這種做錯的狀況。 …",
-      "ts": 1795588716
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 1,
-      "date": "5 天前",
-      "author": "Hathaway Charlotte",
-      "text": "我點「凝綠厚抹鮮奶」，店員卻做成「茉窖極抹鮮奶茶」，且沒核對飲品是否正確。\n\n線上點餐系統連續好幾天都無法使用，若系統能使用，可避免這種做錯的狀況。 …",
-      "ts": 1795588716
+      "ts": 1795592808,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25NMldEZFJhRk5JWW5wd04xSnVVMEZxVkY5UGNtYxAB",
+      "firstSeen": 1795588716
     },
     {
       "store": "UG中山南西店",
@@ -825,15 +836,9 @@
       "date": "6 天前",
       "author": "Jenny Ch",
       "text": "差評 難喝 ！點了鮮奶茶好淡，沒茶味沒奶味，還排隊等了十幾分鐘，喝到最後真想摔杯。超時失望的。",
-      "ts": 1795504034
-    },
-    {
-      "store": "UG中山南西店",
-      "stars": 1,
-      "date": "6 天前",
-      "author": "Jenny Ch",
-      "text": "差評 難喝 ！點了鮮奶茶好淡，沒茶味沒奶味，還排隊等了十幾分鐘，喝到最後真想摔杯。超時失望的。",
-      "ts": 1795504033
+      "ts": 1795506675,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21KVU1UQlFNSE00TVVJMWEwcGtXbVoxZVZGc05FRRAB",
+      "firstSeen": 1795504033
     },
     {
       "store": "UG桃園藝文店",
@@ -841,15 +846,9 @@
       "date": "6 天前",
       "author": "Tiffany Chiu",
       "text": "每次去態度都不錯，點外送的態度也都很好\n不會東西丟了就跑 也不會少給吸管袋子^_^\n應該是藝文特區手搖店員素質最好的top3\n而且都很好看",
-      "ts": 1795503296
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "6 天前",
-      "author": "Tiffany Chiu",
-      "text": "每次去態度都不錯，點外送的態度也都很好\n不會東西丟了就跑 也不會少給吸管袋子^_^\n應該是藝文特區手搖店員素質最好的top3\n而且都很好看",
-      "ts": 1795503296
+      "ts": 1795506565,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21OYVVGcHdSV0U0Ums5MlUwNWtTRFpzTkdaR2VXYxAB",
+      "firstSeen": 1795503296
     },
     {
       "store": "UG忠孝敦化店",
@@ -857,15 +856,9 @@
       "date": "7 天前",
       "author": "何娃娃",
       "text": "純屬於我個人喜歡喝服務我覺得還好偏冷漠，如果沒喝過的朋友也可以試試看。",
-      "ts": 1795417680
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 3,
-      "date": "7 天前",
-      "author": "何娃娃",
-      "text": "純屬於我個人喜歡喝服務我覺得還好偏冷漠，如果沒喝過的朋友也可以試試看。",
-      "ts": 1795417680
+      "ts": 1795420284,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25oMFVrczVibVpHV2tsQ2VHNTNWVWg1UTJSd2RGRRAB",
+      "firstSeen": 1795417680
     },
     {
       "store": "UG中山南西店",
@@ -873,15 +866,9 @@
       "date": "7 天前",
       "author": "郭立朋",
       "text": "這裡的店員很親切有耐心，店內空間很大不擠",
-      "ts": 1795417634
-    },
-    {
-      "store": "UG中山南西店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "郭立朋",
-      "text": "這裡的店員很親切有耐心，店內空間很大不擠",
-      "ts": 1795417634
+      "ts": 1795420275,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xBM2RXcFNVR1U0U0hWQ2NIQjBla2RTYkhBME1WRRAB",
+      "firstSeen": 1795417634
     },
     {
       "store": "UG中山南西店",
@@ -889,15 +876,9 @@
       "date": "7 天前",
       "author": "Leo",
       "text": "這裡的店員很親切又有耐心，店內空間大不擠",
-      "ts": 1795417634
-    },
-    {
-      "store": "UG中山南西店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "Leo",
-      "text": "這裡的店員很親切又有耐心，店內空間大不擠",
-      "ts": 1795417634
+      "ts": 1795420275,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xNME0xTlJVM1pFZEdRNVMySmpZM2hsYTFoRWEyYxAB",
+      "firstSeen": 1795417634
     },
     {
       "store": "UG林口長庚店",
@@ -905,15 +886,9 @@
       "date": "7 天前",
       "author": "Han Lin",
       "text": "不是這間店的問題\n能不能拜託一下品牌出新品的時候名字不要取那麼晦澀複雜尤其在uber eat上架的時候。\n已經不止一次因為名稱混亂點錯飲料了 …",
-      "ts": 1795417582
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "Han Lin",
-      "text": "不是這間店的問題\n能不能拜託一下品牌出新品的時候名字不要取那麼晦澀複雜尤其在uber eat上架的時候。\n已經不止一次因為名稱混亂點錯飲料了 …",
-      "ts": 1795417582
+      "ts": 1795420271,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT213ellrRkNNbWN5V1ZJMWRHZzBXVEU0Y2xKemIxRRAB",
+      "firstSeen": 1795417582
     },
     {
       "store": "UG站前南陽店",
@@ -921,15 +896,9 @@
       "date": "7 天前",
       "author": "Siao-Xuan Chen",
       "text": "飲料未完成就給客人了(◐‿◑)﻿？\n\n🥤茉花紅烏龍/雲頂$95 …",
-      "ts": 1795417520
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 3,
-      "date": "7 天前",
-      "author": "Siao-Xuan Chen",
-      "text": "飲料未完成就給客人了(◐‿◑)﻿？\n\n🥤茉花紅烏龍/雲頂$95 …",
-      "ts": 1795417520
+      "ts": 1795420260,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21JeGNqbGhla05wYTNnNE5rTjVjVmh6Y1doM1dFRRAB",
+      "firstSeen": 1795417520
     },
     {
       "store": "UG站前南陽店",
@@ -937,15 +906,9 @@
       "date": "7 天前",
       "author": "Chloe",
       "text": "每家分店品質都還蠻穩定的\n很不錯",
-      "ts": 1795417520
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "Chloe",
-      "text": "每家分店品質都還蠻穩定的\n很不錯",
-      "ts": 1795417520
+      "ts": 1795420260,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2paaFZGQTVSMWxhTTNKMldWZ3dUMGhKVFZOdFlYYxAB",
+      "firstSeen": 1795417520
     },
     {
       "store": "UG高雄鳳山店",
@@ -953,15 +916,9 @@
       "date": "7 天前",
       "author": "益州劉",
       "text": "我們點外送的就不是客人嗎\n自家店來客就可以先插隊\n有夠差勁，這種做生意態度真的很爛",
-      "ts": 1795417469
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "益州劉",
-      "text": "我們點外送的就不是客人嗎\n自家店來客就可以先插隊\n有夠差勁，這種做生意態度真的很爛",
-      "ts": 1795417469
+      "ts": 1795420249,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSaWVsUkZZblEwTW14R2RVZDRPVFpKWVc5bFRIYxAB",
+      "firstSeen": 1795417469
     },
     {
       "store": "UG虎尾林森店",
@@ -969,15 +926,9 @@
       "date": "7 天前",
       "author": "許弘霖",
       "text": "環境優美，飲料🥤好喝特別，價格實惠，超推薦👍 …",
-      "ts": 1795417335
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "許弘霖",
-      "text": "環境優美，飲料🥤好喝特別，價格實惠，超推薦👍 …",
-      "ts": 1795417335
+      "ts": 1795420231,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21JNVRHUnBTSFk0Tm5ab1NtMUthVkkyWlZGNVIzYxAB",
+      "firstSeen": 1795417335
     },
     {
       "store": "UG虎尾林森店",
@@ -985,15 +936,9 @@
       "date": "7 天前",
       "author": "許巧",
       "text": "店員態度超棒👍超推❤️ …",
-      "ts": 1795417335
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "許巧",
-      "text": "店員態度超棒👍超推❤️ …",
-      "ts": 1795417335
+      "ts": 1795420231,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xRMlRuazVTbW95U0ROS1JtZEtTV2xxUTJaelZsRRAB",
+      "firstSeen": 1795417335
     },
     {
       "store": "UG內壢忠孝店",
@@ -1001,15 +946,9 @@
       "date": "7 天前",
       "author": "Jay Chen",
       "text": "看到不少鄉親\n評價態度差我就放心了！\n使用入會禮怎麼了？是多不屑？ …",
-      "ts": 1795417271
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "Jay Chen",
-      "text": "看到不少鄉親\n評價態度差我就放心了！\n使用入會禮怎麼了？是多不屑？ …",
-      "ts": 1795417271
+      "ts": 1795420223,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xNdFJuVjRWV2R0ZUVOaWVrY3RSMEpCZVhaSGVFRRAB",
+      "firstSeen": 1795417271
     },
     {
       "store": "UG台中太平店",
@@ -1017,15 +956,9 @@
       "date": "7 天前",
       "author": "黃昱秦",
       "text": "看到一間新開的連鎖飲料店 大排長龍想說去喝看看 非常好喝 老闆娘很漂亮溫柔 員工服務態度都很好 飲料也非常好喝 激推",
-      "ts": 1795417236
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "黃昱秦",
-      "text": "看到一間新開的連鎖飲料店 大排長龍想說去喝看看 非常好喝 老闆娘很漂亮溫柔 員工服務態度都很好 飲料也非常好喝 激推",
-      "ts": 1795417236
+      "ts": 1795420218,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pKa1VqSmlibWR0TFRSYVp6VklOa05XUlU5bVJHYxAB",
+      "firstSeen": 1795417236
     },
     {
       "store": "UG台南東寧店",
@@ -1033,15 +966,9 @@
       "date": "7 天前",
       "author": "黃毓真",
       "text": "買三次就遇到兩次一樣的問題。 …",
-      "ts": 1795417227
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "黃毓真",
-      "text": "買三次就遇到兩次一樣的問題。 …",
-      "ts": 1795417227
+      "ts": 1795420214,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25WNlFuZzRRV2h0Tm5aalZuTXpSV3BRTUhwVU9IYxAB",
+      "firstSeen": 1795417227
     },
     {
       "store": "UG楊梅大成店",
@@ -1049,15 +976,9 @@
       "date": "7 天前",
       "author": "Joanne",
       "text": "這邊也要去冰補滿+15嗎？拿到飲料搖晃後就覺得很空，打開一看，第一次遇到手搖飲裝的這麼不滿杯，而且買兩杯一樣的，都沒有滿😅\n如果不是有優惠券，不會想特別去買… …",
-      "ts": 1795417158
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "Joanne",
-      "text": "這邊也要去冰補滿+15嗎？拿到飲料搖晃後就覺得很空，打開一看，第一次遇到手搖飲裝的這麼不滿杯，而且買兩杯一樣的，都沒有滿😅\n如果不是有優惠券，不會想特別去買… …",
-      "ts": 1795417158
+      "ts": 1795420208,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tKU2FVeENPRUZpZHkxdmVYTnJWemRCWkdONVIyYxAB",
+      "firstSeen": 1795417158
     },
     {
       "store": "UG基隆廟口店",
@@ -1065,15 +986,9 @@
       "date": "7 天前",
       "author": "叉奇",
       "text": "很常點這間的飲料\n櫃檯只有兩個人\n一個人在幫忙點餐 …",
-      "ts": 1795417080
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 2,
-      "date": "7 天前",
-      "author": "叉奇",
-      "text": "很常點這間的飲料\n櫃檯只有兩個人\n一個人在幫忙點餐 …",
-      "ts": 1795417080
+      "ts": 1795420193,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21GTVFWZG1XV3BOTURKNWJpMWxhRkZRWjNVeVYxRRAB",
+      "firstSeen": 1795417080
     },
     {
       "store": "UG基隆廟口店",
@@ -1081,15 +996,9 @@
       "date": "7 天前",
       "author": "alice",
       "text": "前幾天晚上去買了2杯奶茶，等待過程中竟然聽到一位瘦高年輕店員，大聲說著三字經，旁邊一位微肉店員不知回覆她什麼，那瘦高店員再回了一句幾X，很愛喝UG的鐵觀音奶茶確實好喝，只是員工素質有待加強",
-      "ts": 1795417080
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "alice",
-      "text": "前幾天晚上去買了2杯奶茶，等待過程中竟然聽到一位瘦高年輕店員，大聲說著三字經，旁邊一位微肉店員不知回覆她什麼，那瘦高店員再回了一句幾X，很愛喝UG的鐵觀音奶茶確實好喝，只是員工素質有待加強",
-      "ts": 1795417080
+      "ts": 1795420193,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2swdExVMW5Xbk5UWVdoQ2N6VnZhRGN3VWpaSlltYxAB",
+      "firstSeen": 1795417080
     },
     {
       "store": "UG新竹金山店",
@@ -1097,15 +1006,9 @@
       "date": "7 天前",
       "author": "Peterson Chang",
       "text": "服務員的服務態度很好，即使很忙還是很友善。飲料沒話說，很好喝，白桃烏龍鮮奶茶，跟三*15茉奶茶都很好喝，會再回購。",
-      "ts": 1795417015
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "Peterson Chang",
-      "text": "服務員的服務態度很好，即使很忙還是很友善。飲料沒話說，很好喝，白桃烏龍鮮奶茶，跟三*15茉奶茶都很好喝，會再回購。",
-      "ts": 1795417015
+      "ts": 1795420185,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25SUWNtdG5Rblp1ZUc1WVFVNWpOVTgxTVZvdFZWRRAB",
+      "firstSeen": 1795417015
     },
     {
       "store": "UG台中黎明店",
@@ -1113,15 +1016,9 @@
       "date": "7 天前",
       "author": "洪育府 漫畫家",
       "text": "台中黎明路上的UG，走的是年輕、簡約的手搖飲風格，店面設計乾淨俐落，跟一般傳統飲料店有點不一樣。\n\n現在台灣手搖飲品牌真的非常多，要讓人留下印象，除了包裝設計，茶本身好不好喝才是重點。 …",
-      "ts": 1795417010
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "洪育府 漫畫家",
-      "text": "台中黎明路上的UG，走的是年輕、簡約的手搖飲風格，店面設計乾淨俐落，跟一般傳統飲料店有點不一樣。\n\n現在台灣手搖飲品牌真的非常多，要讓人留下印象，除了包裝設計，茶本身好不好喝才是重點。 …",
-      "ts": 1795417010
+      "ts": 1795420183,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25oNWRGY3dWek5FYTNwVFJUSldhVnB6Vm5OWWFtYxAB",
+      "firstSeen": 1795417010
     },
     {
       "store": "UG桃園藝文店",
@@ -1129,15 +1026,9 @@
       "date": "7 天前",
       "author": "李依洳",
       "text": "超推蜜桃紅烏龍一分糖 讚",
-      "ts": 1795416896
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "李依洳",
-      "text": "超推蜜桃紅烏龍一分糖 讚",
-      "ts": 1795416896
+      "ts": 1795420165,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tsRFIydzBWbmR6VDJ4UVVuWXpPVGhtYkdaVVZrRRAB",
+      "firstSeen": 1795416896
     },
     {
       "store": "UG桃園中正店",
@@ -1145,15 +1036,9 @@
       "date": "7 天前",
       "author": "凡凡",
       "text": "餐點：跟霸王茶姬比，還是UG比較好喝呀，而且價格還是UG比較便宜，而且吸管都一樣，但還是喜歡UG\n服務：員工很不錯，只是客人太多了，感覺的出來，員工很辛苦又累😅\n氣氛：環境很普普 …",
-      "ts": 1795416651
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "凡凡",
-      "text": "餐點：跟霸王茶姬比，還是UG比較好喝呀，而且價格還是UG比較便宜，而且吸管都一樣，但還是喜歡UG\n服務：員工很不錯，只是客人太多了，感覺的出來，員工很辛苦又累😅\n氣氛：環境很普普 …",
-      "ts": 1795416651
+      "ts": 1795420124,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tSb1RWbFNNME5oUlhKZmNrWmpRMG8xWlVwd1kwRRAB",
+      "firstSeen": 1795416651
     },
     {
       "store": "UG高雄美麗島店",
@@ -1161,15 +1046,9 @@
       "date": "7 天前",
       "author": "Barry Cheng",
       "text": "店員態度和服務都非常好，差評純粹給產品。\n\n飲料非常苦澀，喝起來就是廉價的鋁箔包茉莉綠茶的味道，喝沒幾口就倒掉了難以下嚥，真心覺得浪費錢。",
-      "ts": 1795416621
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "Barry Cheng",
-      "text": "店員態度和服務都非常好，差評純粹給產品。\n\n飲料非常苦澀，喝起來就是廉價的鋁箔包茉莉綠茶的味道，喝沒幾口就倒掉了難以下嚥，真心覺得浪費錢。",
-      "ts": 1795416621
+      "ts": 1795420120,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pOMmVGQjNVak5TYjNRd1ZscFpOM0U1YkVWTVRtYxAB",
+      "firstSeen": 1795416621
     },
     {
       "store": "UG台北萬芳店",
@@ -1177,15 +1056,9 @@
       "date": "7 天前",
       "author": "張蜜玲",
       "text": "還愛喝UG 但我今天買杯子下面好像有破掉一直漏",
-      "ts": 1795416507
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 4,
-      "date": "7 天前",
-      "author": "張蜜玲",
-      "text": "還愛喝UG 但我今天買杯子下面好像有破掉一直漏",
-      "ts": 1795416507
+      "ts": 1795420105,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tFeVdUSkNPRmRUZWkxNmNUWjZibmRyZVVwcGNtYxAB",
+      "firstSeen": 1795416507
     },
     {
       "store": "UG新竹民生店",
@@ -1193,15 +1066,9 @@
       "date": "7 天前",
       "author": "K",
       "text": "客人點飲料外送破10杯以上，不叫支援外送，叫別人轉單，明明可以很簡單的事情你拖客人喝飲料時間",
-      "ts": 1795416469
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 1,
-      "date": "7 天前",
-      "author": "K",
-      "text": "客人點飲料外送破10杯以上，不叫支援外送，叫別人轉單，明明可以很簡單的事情你拖客人喝飲料時間",
-      "ts": 1795416469
+      "ts": 1795420094,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25aclF6UTFWRk5zYVhsQk1XUkpaWGx3WkRWb2JtYxAB",
+      "firstSeen": 1795416469
     },
     {
       "store": "UG新莊幸福店",
@@ -1209,15 +1076,9 @@
       "date": "7 天前",
       "author": "Vic",
       "text": "11/19下午2點 3個女生有夠貼心，客人外送訂20杯飲料，不給袋子也不拆單，客人忘記買袋子，就不會替公司營運著想？？\n20杯為了要等佛心司機幫你送？是要讓客人等多久？\n袋子錢才4元就是不爽買，店員不看杯數體諒給袋子 還不拆單？？\n請到這種員工 公司真的倒楣",
-      "ts": 1795416356
-    },
-    {
-      "store": "UG新莊幸福店",
-      "stars": 2,
-      "date": "7 天前",
-      "author": "Vic",
-      "text": "11/19下午2點 3個女生有夠貼心，客人外送訂20杯飲料，不給袋子也不拆單，客人忘記買袋子，就不會替公司營運著想？？\n20杯為了要等佛心司機幫你送？是要讓客人等多久？\n袋子錢才4元就是不爽買，店員不看杯數體諒給袋子 還不拆單？？\n請到這種員工 公司真的倒楣",
-      "ts": 1795416356
+      "ts": 1795420069,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21odFFYaDBkbk53UmpWbU5ERjJhbmhIVldGS1EwRRAB",
+      "firstSeen": 1795416356
     },
     {
       "store": "UG信義通化店",
@@ -1225,31 +1086,9 @@
       "date": "7 天前",
       "author": "蔡大大",
       "text": "不得不說UG的品質與好喝度硬是高出別人一截，價格也對應，但每次喝第一口的明顯感受，是很真實強烈的。",
-      "ts": 1795416325
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 5,
-      "date": "7 天前",
-      "author": "蔡大大",
-      "text": "不得不說UG的品質與好喝度硬是高出別人一截，價格也對應，但每次喝第一口的明顯感受，是很真實強烈的。",
-      "ts": 1795416325
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 3,
-      "date": "7 天前",
-      "author": "來點生活",
-      "text": "2026/11/18\n朝聖一下之前大排長龍的UG\n打電話訂餐的時候 …",
-      "ts": 1795416000
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 3,
-      "date": "7 天前",
-      "author": "來點生活",
-      "text": "2026/11/18\n朝聖一下之前大排長龍的UG\n打電話訂餐的時候 …",
-      "ts": 1795416000
+      "ts": 1795420067,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWQ2JXWnFibEpQZVVwaVVraFFUM0ZsVjJSWVQwRRAB",
+      "firstSeen": 1795416325
     },
     {
       "store": "UG新店民權店",
@@ -1257,15 +1096,19 @@
       "date": "7 天前",
       "author": "Jia Tong Liu",
       "text": "11/20號下午14:00左右\n櫃檯點餐女員工態度不好\n第一次購買 詢問問題態度非常不耐煩\n不會再去了！反正不缺客人",
-      "ts": 1795415932
+      "ts": 1795420010,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s5aVRqUmhjamhXVlVsamFGTmxja2hxUjBzMk5XYxAB",
+      "firstSeen": 1795415932
     },
     {
-      "store": "UG新店民權店",
-      "stars": 1,
+      "store": "UG嘉義文化店",
+      "stars": 3,
       "date": "7 天前",
-      "author": "Jia Tong Liu",
-      "text": "11/20號下午14:00左右\n櫃檯點餐女員工態度不好\n第一次購買 詢問問題態度非常不耐煩\n不會再去了！反正不缺客人",
-      "ts": 1795415932
+      "author": "來點生活",
+      "text": "2026/11/18\n朝聖一下之前大排長龍的UG\n打電話訂餐的時候 …",
+      "ts": 1795420009,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT20xQ1prSm1UMVJTU1VnM2JHbzBTRlZuV1VGUmFrRRAB",
+      "firstSeen": 1795416000
     },
     {
       "store": "UG桃園龍潭店",
@@ -1273,15 +1116,9 @@
       "date": "14 天前",
       "author": "詹小噯",
       "text": "路過看到招牌很漂亮，順手買了一杯好喝",
-      "ts": 1794812634
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "14 天前",
-      "author": "詹小噯",
-      "text": "路過看到招牌很漂亮，順手買了一杯好喝",
-      "ts": 1794812634
+      "ts": 1794815443,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25OQlRIVmxaWGR2TlRsVVZraFRUMGx2YlVseWVtYxAB",
+      "firstSeen": 1794812634
     },
     {
       "store": "UG竹北勝利店",
@@ -1289,15 +1126,9 @@
       "date": "14 天前",
       "author": "Shirley Ma",
       "text": "上次第一次購買，男員工點餐口吻溫和，推薦加會員什麼的都很有耐心，全程感受都很棒，也覺得飲料很好喝。\n今天去回購，一位較年輕的女店員，只是點個餐，態度不知道在跩什麼，我點餐也沒猶豫，看好就點，無論付款還是報會員刷載具，過程中也沒讓她等到，後面也沒客人在等，真的不知道在不耐煩什麼...感受超級差！雖然飲料好喝，但點餐過程很不愉快，讓人拿到飲料後心情還是很差！",
-      "ts": 1794812439
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 3,
-      "date": "14 天前",
-      "author": "Shirley Ma",
-      "text": "上次第一次購買，男員工點餐口吻溫和，推薦加會員什麼的都很有耐心，全程感受都很棒，也覺得飲料很好喝。\n今天去回購，一位較年輕的女店員，只是點個餐，態度不知道在跩什麼，我點餐也沒猶豫，看好就點，無論付款還是報會員刷載具，過程中也沒讓她等到，後面也沒客人在等，真的不知道在不耐煩什麼...感受超級差！雖然飲料好喝，但點餐過程很不愉快，讓人拿到飲料後心情還是很差！",
-      "ts": 1794812439
+      "ts": 1794815416,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tWVGFtNUVTalZIYnpVelptUnVTM05WUjJoS1psRRAB",
+      "firstSeen": 1794812439
     },
     {
       "store": "UG楊梅大成店",
@@ -1305,15 +1136,9 @@
       "date": "14 天前",
       "author": "April Cat",
       "text": "20261111\n今天第一次消費的感想（青檸桂蜜/十五茉（綠茶口味）：\n1.菜單：很多新造詞實在看不懂，例如十五茉、窨 …",
-      "ts": 1794812358
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 4,
-      "date": "14 天前",
-      "author": "April Cat",
-      "text": "20261111\n今天第一次消費的感想（青檸桂蜜/十五茉（綠茶口味）：\n1.菜單：很多新造詞實在看不懂，例如十五茉、窨 …",
-      "ts": 1794812358
+      "ts": 1794815408,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pRMk1HSjNUbm94VFUxVk5UazVTRXRpTWtKbFdWRRAB",
+      "firstSeen": 1794812358
     },
     {
       "store": "UG楊梅大成店",
@@ -1321,15 +1146,9 @@
       "date": "14 天前",
       "author": "Agnes Chiang",
       "text": "琥珀鐵觀音奶茶，製作很快～",
-      "ts": 1794812358
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 5,
-      "date": "14 天前",
-      "author": "Agnes Chiang",
-      "text": "琥珀鐵觀音奶茶，製作很快～",
-      "ts": 1794812358
+      "ts": 1794815408,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21WVlpYVkZTVEZTVkRKVFFVOTFZMWhXYlhSM2ExRRAB",
+      "firstSeen": 1794812358
     },
     {
       "store": "UG台中中科店",
@@ -1337,15 +1156,9 @@
       "date": "14 天前",
       "author": "S Y L",
       "text": "11/15禮拜天下午2、3點左右在POS機點餐的男店員態度很差，好像來買飲料欠你的一樣。",
-      "ts": 1794812313
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 1,
-      "date": "14 天前",
-      "author": "S Y L",
-      "text": "11/15禮拜天下午2、3點左右在POS機點餐的男店員態度很差，好像來買飲料欠你的一樣。",
-      "ts": 1794812313
+      "ts": 1794815397,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t4bFZVbFljRmRIUmpKMU5WTnplSGswTW5WbGVYYxAB",
+      "firstSeen": 1794812313
     },
     {
       "store": "UG新竹金山店",
@@ -1353,15 +1166,9 @@
       "date": "14 天前",
       "author": "小小",
       "text": "男店員飲料好了不給吸管 整杯飲料都是水珠告知才要擦 態度還超差\n是要下班了所以隨便搞嗎\n最基本的教育訓練到底有沒有",
-      "ts": 1794812215
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 1,
-      "date": "14 天前",
-      "author": "小小",
-      "text": "男店員飲料好了不給吸管 整杯飲料都是水珠告知才要擦 態度還超差\n是要下班了所以隨便搞嗎\n最基本的教育訓練到底有沒有",
-      "ts": 1794812215
+      "ts": 1794815385,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21GVloyMXNiMkZ1Y1hCWWFHRmhNVVZFV2t0SVNXYxAB",
+      "firstSeen": 1794812215
     },
     {
       "store": "UG彰化員林店",
@@ -1369,15 +1176,9 @@
       "date": "14 天前",
       "author": "蕭Yun",
       "text": "昨天晚上到貴店消費四杯飲品，店員請我們開app或許有折價券可以用，其中一張是純茶買一送一就一起帶了總共是六杯。過沒多久叫號取餐，當下自備袋子也沒確認餐點拿了就走上車才發現少了買一送一的那組又調頭回去拿，點餐也明確告知微糖微冰卻是做無糖去冰？員工訓練有待加強！",
-      "ts": 1794812000
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 2,
-      "date": "14 天前",
-      "author": "蕭Yun",
-      "text": "昨天晚上到貴店消費四杯飲品，店員請我們開app或許有折價券可以用，其中一張是純茶買一送一就一起帶了總共是六杯。過沒多久叫號取餐，當下自備袋子也沒確認餐點拿了就走上車才發現少了買一送一的那組又調頭回去拿，點餐也明確告知微糖微冰卻是做無糖去冰？員工訓練有待加強！",
-      "ts": 1794812000
+      "ts": 1794815349,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21Wd05GbFJkVGxZUVdOZk9XWjVSMFIwYTI1NFJtYxAB",
+      "firstSeen": 1794812000
     },
     {
       "store": "UG台中北平店",
@@ -1385,15 +1186,9 @@
       "date": "14 天前",
       "author": "劉先生",
       "text": "滿兒時回憶的層次茶香！慕名而來果然沒失望\n一直聽說這間店很有名，今天終於有機會慕名而來、親自喝到了！一入口就讓人相當驚喜，他們家的綠茶茶香非常濃郁迷人，那股清香帶有一種懷舊感，喝起來很像小時候記憶中的經典好味道。 …",
-      "ts": 1794811881
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 5,
-      "date": "14 天前",
-      "author": "劉先生",
-      "text": "滿兒時回憶的層次茶香！慕名而來果然沒失望\n一直聽說這間店很有名，今天終於有機會慕名而來、親自喝到了！一入口就讓人相當驚喜，他們家的綠茶茶香非常濃郁迷人，那股清香帶有一種懷舊感，喝起來很像小時候記憶中的經典好味道。 …",
-      "ts": 1794811881
+      "ts": 1794815330,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tadU16bFRZakZPZHpreFVGcE1iRWhPTFV4a1FrRRAB",
+      "firstSeen": 1794811881
     },
     {
       "store": "UG高雄美麗島店",
@@ -1401,15 +1196,9 @@
       "date": "14 天前",
       "author": "sakal C",
       "text": "桂花輕烏龍\n\n桂花香氣足 …",
-      "ts": 1794811821
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 5,
-      "date": "14 天前",
-      "author": "sakal C",
-      "text": "桂花輕烏龍\n\n桂花香氣足 …",
-      "ts": 1794811821
+      "ts": 1794815320,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xrMlkzcGxlVlo1UnpCU0xVdHZWelZYWVZWZk1YYxAB",
+      "firstSeen": 1794811821
     },
     {
       "store": "UG台北萬芳店",
@@ -1417,15 +1206,9 @@
       "date": "14 天前",
       "author": "李彼得",
       "text": "UG台北萬芳店\n這樣的品質😱\n我可以拿去換一個嗎？😭 …",
-      "ts": 1794811707
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 1,
-      "date": "14 天前",
-      "author": "李彼得",
-      "text": "UG台北萬芳店\n這樣的品質😱\n我可以拿去換一個嗎？😭 …",
-      "ts": 1794811707
+      "ts": 1794815305,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25aWVRHVm1Oa05MVkVsMWFWbG1aM1U0TldGeFlrRRAB",
+      "firstSeen": 1794811707
     },
     {
       "store": "UG信義虎林店",
@@ -1433,15 +1216,9 @@
       "date": "14 天前",
       "author": "Fun Fun",
       "text": "稍貴但蠻好喝，加入會員有折抵券。",
-      "ts": 1794811116
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 4,
-      "date": "14 天前",
-      "author": "Fun Fun",
-      "text": "稍貴但蠻好喝，加入會員有折抵券。",
-      "ts": 1794811116
+      "ts": 1794815208,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSSllXMWZOM2x0V1Rkc1VYRkpSalZ0UTJsdmFXYxAB",
+      "firstSeen": 1794811116
     },
     {
       "store": "UG忠孝敦化店",
@@ -1449,15 +1226,9 @@
       "date": "21 天前",
       "author": "Lilith",
       "text": "當月壽星加入Ocard會員：\n🧋UG ：指定飲品買１送１ …",
-      "ts": 1794208080
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 5,
-      "date": "21 天前",
-      "author": "Lilith",
-      "text": "當月壽星加入Ocard會員：\n🧋UG ：指定飲品買１送１ …",
-      "ts": 1794208080
+      "ts": 1794210684,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21WV01XWnVZbmhoU0dZNVYzSXRORjlTVkRSMmExRRAB",
+      "firstSeen": 1794208080
     },
     {
       "store": "UG樹林中山店",
@@ -1465,15 +1236,9 @@
       "date": "21 天前",
       "author": "Chloe",
       "text": "喜歡他們的茉香奶茶，每家店的品質都還蠻穩定",
-      "ts": 1794207738
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "21 天前",
-      "author": "Chloe",
-      "text": "喜歡他們的茉香奶茶，每家店的品質都還蠻穩定",
-      "ts": 1794207738
+      "ts": 1794210637,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25CQmMxRkZhRXBIV1hOSmEyZDRVRVpCTmxSNVJVRRAB",
+      "firstSeen": 1794207738
     },
     {
       "store": "UG新竹民生店",
@@ -1481,31 +1246,19 @@
       "date": "21 天前",
       "author": "壹佰萬",
       "text": "11/9 早上用Line點餐訂了UG,到現場去取餐我只是要把三品吸管換成一般吸管，店員以為我要多拿吸管，用了不是很好的口氣說不能多拿吸管喔，我說沒有我只是換吸管，我是覺得蠻好笑的啦，吸管也是要精打細算就對了？去別家店也不會這樣，這家從此不會再光顧，感謝。",
-      "ts": 1794206869
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 1,
-      "date": "21 天前",
-      "author": "壹佰萬",
-      "text": "11/9 早上用Line點餐訂了UG,到現場去取餐我只是要把三品吸管換成一般吸管，店員以為我要多拿吸管，用了不是很好的口氣說不能多拿吸管喔，我說沒有我只是換吸管，我是覺得蠻好笑的啦，吸管也是要精打細算就對了？去別家店也不會這樣，這家從此不會再光顧，感謝。",
-      "ts": 1794206869
+      "ts": 1794210494,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT214eWFXZFZOMnN4TUZaaVRrZG5USGhoTTFOWFoxRRAB",
+      "firstSeen": 1794206869
     },
     {
       "store": "UG中壢中原店",
       "stars": 5,
       "date": "21 天前",
       "author": "許宇潔",
-      "text": "1/11正常甜=還是很清淡\n11/2整體效率終於變快了\n結帳後， …",
-      "ts": 1794206662
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "21 天前",
-      "author": "許宇潔",
-      "text": "1/11正常甜=還是很清淡\n11/2整體效率終於變快了\n結帳後， …",
-      "ts": 1794206662
+      "text": "1/11正常甜=還是很清淡\n11/2整體效率終於變快了\n結帳後，\n一定要自行核對帳單內容是否正確????\n常常做錯，正常冰難喝又苦，\n不重視品質，固定客一定會變少。\n\n蠻好喝的，有些人一次買30-40杯，\n後面排隊的，就必須等很久更久了，\n買到要趕快喝，才好喝，\n10:00現場買，就不會等那麼久。\n哈蜜瓜奶茶$75中杯好喝\n米香玉露菁UG奶茶大杯$70",
+      "ts": 1794210465,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT214VWNqQXpSakV5ZG5Sbk1FTnJWV2RCVVRKcE5FRRAB",
+      "firstSeen": 1796025084
     },
     {
       "store": "UG信義虎林店",
@@ -1513,15 +1266,19 @@
       "date": "21 天前",
       "author": "dana chang",
       "text": "虎林點製作的飲料真的比別家分店淡蠻多的，買N次了都一樣",
-      "ts": 1794206316
+      "ts": 1794210408,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT210MlpIWTBMV2xNYjNGbmNsaDNSRmR4VUZKdVUwRRAB",
+      "firstSeen": 1794206316
     },
     {
-      "store": "UG信義虎林店",
-      "stars": 3,
+      "store": "UG中壢中原店",
+      "stars": 5,
       "date": "21 天前",
-      "author": "dana chang",
-      "text": "虎林點製作的飲料真的比別家分店淡蠻多的，買N次了都一樣",
-      "ts": 1794206316
+      "author": "許宇潔",
+      "text": "1/11正常甜=還是很清淡\n11/2整體效率終於變快了\n結帳後， …",
+      "ts": 1794206662,
+      "firstSeen": 1794206662,
+      "id": null
     },
     {
       "store": "UG宜蘭礁溪店",
@@ -1529,15 +1286,9 @@
       "date": "28 天前",
       "author": "Chen Ricky",
       "text": "2026/10/31\nug 三窨十五茉 鮮奶茶\n還是一樣很不錯 …",
-      "ts": 1793603246
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "28 天前",
-      "author": "Chen Ricky",
-      "text": "2026/10/31\nug 三窨十五茉 鮮奶茶\n還是一樣很不錯 …",
-      "ts": 1793603246
+      "ts": 1793605882,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25ObU1XSTFlRzg0TURoWmFrSTJkVGsxUVhSb1QyYxAB",
+      "firstSeen": 1793603246
     },
     {
       "store": "UG中山南西店",
@@ -1545,15 +1296,9 @@
       "date": "28 天前",
       "author": "娃娃",
       "text": "店面很有質感，飲料好喝，推薦",
-      "ts": 1793603234
-    },
-    {
-      "store": "UG中山南西店",
-      "stars": 5,
-      "date": "28 天前",
-      "author": "娃娃",
-      "text": "店面很有質感，飲料好喝，推薦",
-      "ts": 1793603234
+      "ts": 1793605875,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s5a1VGaEtlRVpwYm5CemMzb3dSM0ZJUVVGeU0wRRAB",
+      "firstSeen": 1793603234
     },
     {
       "store": "UG台中大甲店",
@@ -1561,15 +1306,9 @@
       "date": "28 天前",
       "author": "鴻爸與陳阿鴻的粉",
       "text": "店員態度非常冷，飲料做好就推在旁邊，也沒有要叫你拿的意思，在附近競爭力極低！",
-      "ts": 1793602941
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 1,
-      "date": "28 天前",
-      "author": "鴻爸與陳阿鴻的粉",
-      "text": "店員態度非常冷，飲料做好就推在旁邊，也沒有要叫你拿的意思，在附近競爭力極低！",
-      "ts": 1793602940
+      "ts": 1793605824,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25WcFpGaFhMVGxQVlRWSmVrUnJVMk5EYVZwb2NFRRAB",
+      "firstSeen": 1793602940
     },
     {
       "store": "UG台中豐原店",
@@ -1577,15 +1316,9 @@
       "date": "28 天前",
       "author": "貪吃牛",
       "text": "這家很氣派但茶味有點淡，可以第一次喝UG調味茶～",
-      "ts": 1793602644
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 5,
-      "date": "28 天前",
-      "author": "貪吃牛",
-      "text": "這家很氣派但茶味有點淡，可以第一次喝UG調味茶～",
-      "ts": 1793602644
+      "ts": 1793605789,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT20xeExYQnpPSEIzTWw5RlFuQlFjMVYyTlVKMFdWRRAB",
+      "firstSeen": 1793602644
     },
     {
       "store": "UG南投復興店",
@@ -1593,15 +1326,9 @@
       "date": "28 天前",
       "author": "Hondabad",
       "text": "我很喜歡你們的茶飲，但這個白色杯蓋搜集好多已經丟好幾輪了，丟得有點罪惡感，稍微有影響我回購的動力。\n其實你們的飲料有封膜就不用再用杯蓋了⋯\n建議有龜毛的客人索取茶進行提供囉！",
-      "ts": 1793602552
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 4,
-      "date": "28 天前",
-      "author": "Hondabad",
-      "text": "我很喜歡你們的茶飲，但這個白色杯蓋搜集好多已經丟好幾輪了，丟得有點罪惡感，稍微有影響我回購的動力。\n其實你們的飲料有封膜就不用再用杯蓋了⋯\n建議有龜毛的客人索取茶進行提供囉！",
-      "ts": 1793602552
+      "ts": 1793605772,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tKYWNHVjRhVXhaVW5kU1ExRkVZVUpFYnpCeFRYYxAB",
+      "firstSeen": 1793602552
     },
     {
       "store": "UG板橋中正店",
@@ -1609,15 +1336,9 @@
       "date": "28 天前",
       "author": "Loretta Liu",
       "text": "一早開店人就蠻多排隊 點了白桃烏龍檸檬冰奶，本想檸檬的酸和奶不曉得會不會分離\n沒想味道意外融和 只是酸味不明顯",
-      "ts": 1793601961
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 4,
-      "date": "28 天前",
-      "author": "Loretta Liu",
-      "text": "一早開店人就蠻多排隊 點了白桃烏龍檸檬冰奶，本想檸檬的酸和奶不曉得會不會分離\n沒想味道意外融和 只是酸味不明顯",
-      "ts": 1793601961
+      "ts": 1793605683,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tobk5sUkVkVXN6WkdJMGVWbFpTMUJNU1dkYVgyYxAB",
+      "firstSeen": 1793601961
     },
     {
       "store": "UG蘆洲光華店",
@@ -1625,15 +1346,9 @@
       "date": "28 天前",
       "author": "Leo.Lin,鹿哥",
       "text": "天氣炎熱選UG飲品作為下午茶\n包裝到品項有霸王茶姬的影子\n保溫袋給錯成塑膠袋退款迅速 …",
-      "ts": 1793601857
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 4,
-      "date": "28 天前",
-      "author": "Leo.Lin,鹿哥",
-      "text": "天氣炎熱選UG飲品作為下午茶\n包裝到品項有霸王茶姬的影子\n保溫袋給錯成塑膠袋退款迅速 …",
-      "ts": 1793601857
+      "ts": 1793605663,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25oMFF6WTVOalF4Vmtac2VtNUNSVUUxTnpkTVlVRRAB",
+      "firstSeen": 1793601857
     },
     {
       "store": "UG宜蘭礁溪店",
@@ -1641,15 +1356,9 @@
       "date": "30 天前",
       "author": "江葳",
       "text": "超好喝的飲料 服務又好",
-      "ts": 1793430446
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "江葳",
-      "text": "超好喝的飲料 服務又好",
-      "ts": 1793430446
+      "ts": 1793433082,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pKSmVVSlVSSEZSVTE5ck0wcDFNRmxOUnpSb1VFRRAB",
+      "firstSeen": 1793430446
     },
     {
       "store": "UG中山南西店",
@@ -1657,15 +1366,9 @@
       "date": "30 天前",
       "author": "Yi_Chennn",
       "text": "櫃檯服務員很親切，看得出來是真的很尊重也很喜歡這份工作，讓人也很愉快。",
-      "ts": 1793430434
-    },
-    {
-      "store": "UG中山南西店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Yi_Chennn",
-      "text": "櫃檯服務員很親切，看得出來是真的很尊重也很喜歡這份工作，讓人也很愉快。",
-      "ts": 1793430434
+      "ts": 1793433075,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT201d09FMUhjelU1YVdZMVlrUmZWV2hFY0ZVNWMxRRAB",
+      "firstSeen": 1793430434
     },
     {
       "store": "UG羅東民權店",
@@ -1673,15 +1376,9 @@
       "date": "30 天前",
       "author": "豊籈",
       "text": "飲料好喝，服務人員親切，可先線上點餐非常方便！",
-      "ts": 1793430332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "豊籈",
-      "text": "飲料好喝，服務人員親切，可先線上點餐非常方便！",
-      "ts": 1793430332
+      "ts": 1793433066,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25odVlXMTNZbWRmT0RGQmFWZHFPSGRrV2pGTlExRRAB",
+      "firstSeen": 1793430332
     },
     {
       "store": "UG站前南陽店",
@@ -1689,15 +1386,9 @@
       "date": "30 天前",
       "author": "sakal C",
       "text": "喜歡整家店的裝璜風格\n舒服 …",
-      "ts": 1793430320
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "sakal C",
-      "text": "喜歡整家店的裝璜風格\n舒服 …",
-      "ts": 1793430320
+      "ts": 1793433060,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xwNWNFTlZiMDVSUzBFMU5XMUNUbE5UV1VKbWJFRRAB",
+      "firstSeen": 1793430320
     },
     {
       "store": "UG台中沙鹿店",
@@ -1705,15 +1396,9 @@
       "date": "30 天前",
       "author": "苡薰",
       "text": "第一次買就遇到櫃檯人員態度不是很好，重復我點的飲料剛好在廣播取餐聲音被蓋過去，還問我餐點對嗎？我跟櫃檯人員說聲音被蓋過去聽不清楚，還一臉不耐煩的臉重復飲料，我不會想去第二次了",
-      "ts": 1793430313
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 2,
-      "date": "30 天前",
-      "author": "苡薰",
-      "text": "第一次買就遇到櫃檯人員態度不是很好，重復我點的飲料剛好在廣播取餐聲音被蓋過去，還問我餐點對嗎？我跟櫃檯人員說聲音被蓋過去聽不清楚，還一臉不耐煩的臉重復飲料，我不會想去第二次了",
-      "ts": 1793430313
+      "ts": 1793433057,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2sxeU16bExSMmxQVmpJMFZsbHVjVlI1Vld0SU1sRRAB",
+      "firstSeen": 1793430313
     },
     {
       "store": "UG台中沙鹿店",
@@ -1721,31 +1406,9 @@
       "date": "30 天前",
       "author": "王亞瑟",
       "text": "剛剛第一次購買，櫃檯小姐無服務熱忱面無表情，茶還不錯",
-      "ts": 1793430312
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "王亞瑟",
-      "text": "剛剛第一次購買，櫃檯小姐無服務熱忱面無表情，茶還不錯",
-      "ts": 1793430312
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Emma",
-      "text": "三窨十五茉奶茶無糖去冰真的很好喝🥹 …",
-      "ts": 1793430141
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Emma",
-      "text": "三窨十五茉奶茶無糖去冰真的很好喝🥹 …",
-      "ts": 1793430141
+      "ts": 1793433057,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tweFVrTkJSRUZmU1ZFeGNYSnZOMVZ2ZUZSdGFWRRAB",
+      "firstSeen": 1793430312
     },
     {
       "store": "UG樹林中山店",
@@ -1753,15 +1416,19 @@
       "date": "30 天前",
       "author": "W 10",
       "text": "飲料好喝，有點小貴",
-      "ts": 1793430138
+      "ts": 1793433037,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT20xeVltSmpNM2QzV0hSd1IxaGZVV0pxTVdKWk1IYxAB",
+      "firstSeen": 1793430138
     },
     {
-      "store": "UG樹林中山店",
-      "stars": 4,
+      "store": "UG台中大甲店",
+      "stars": 5,
       "date": "30 天前",
-      "author": "W 10",
-      "text": "飲料好喝，有點小貴",
-      "ts": 1793430138
+      "author": "Emma",
+      "text": "三窨十五茉奶茶無糖去冰真的很好喝🥹 …",
+      "ts": 1793433024,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21zME9EZFRja0Z6WnpaTWVUVXlSRGszWWpSSE1FRRAB",
+      "firstSeen": 1793430141
     },
     {
       "store": "UG內壢忠孝店",
@@ -1769,31 +1436,9 @@
       "date": "30 天前",
       "author": "23 1",
       "text": "環境有待加強 一進店就看到櫃檯地板有死掉的大蟑螂屍體 跟店員反應 懶洋洋的拿著掃把出來掃  服務態度也不是說很好 短髮女生   上班中 途在旁邊都沒事就是手機 拿出來刷\n做飲料其他2個同事在做。",
-      "ts": 1793430071
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 3,
-      "date": "30 天前",
-      "author": "23 1",
-      "text": "環境有待加強 一進店就看到櫃檯地板有死掉的大蟑螂屍體 跟店員反應 懶洋洋的拿著掃把出來掃  服務態度也不是說很好 短髮女生   上班中 途在旁邊都沒事就是手機 拿出來刷\n做飲料其他2個同事在做。",
-      "ts": 1793430071
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Ame haru",
-      "text": "打電話 聚會點餐\n照著餐點念 全品項 桂花輕烏龍\n念完 問是不是純茶 …",
-      "ts": 1793430039
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Ame haru",
-      "text": "打電話 聚會點餐\n照著餐點念 全品項 桂花輕烏龍\n念完 問是不是純茶 …",
-      "ts": 1793430039
+      "ts": 1793433023,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xSV1prMTFiemRuWVRFdGMxOWtZMHhmWWxOTVZHYxAB",
+      "firstSeen": 1793430071
     },
     {
       "store": "UG台中太平店",
@@ -1801,15 +1446,19 @@
       "date": "30 天前",
       "author": "寶哥",
       "text": "點了純茶類.都不錯喝.店員很親切。",
-      "ts": 1793430036
+      "ts": 1793433018,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21Oa1VHUnpVRFJWYldSc2QxTnBTbmxJZUU1dk4wRRAB",
+      "firstSeen": 1793430036
     },
     {
-      "store": "UG台中太平店",
-      "stars": 5,
+      "store": "UG竹北勝利店",
+      "stars": 1,
       "date": "30 天前",
-      "author": "寶哥",
-      "text": "點了純茶類.都不錯喝.店員很親切。",
-      "ts": 1793430036
+      "author": "Ame haru",
+      "text": "打電話 聚會點餐\n照著餐點念 全品項 桂花輕烏龍\n念完 問是不是純茶 …",
+      "ts": 1793433016,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xnNFoyTlFOR2h3TkMwdFJubFBka052UlU5U1RHYxAB",
+      "firstSeen": 1793430039
     },
     {
       "store": "UG台南永康店",
@@ -1817,15 +1466,9 @@
       "date": "30 天前",
       "author": "Chialin Liu",
       "text": "精緻的茶飲店。\n\n抹茶好喝，雖然味道偏淡。 …",
-      "ts": 1793429923
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Chialin Liu",
-      "text": "精緻的茶飲店。\n\n抹茶好喝，雖然味道偏淡。 …",
-      "ts": 1793429923
+      "ts": 1793432998,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xkNU0yZHZWVXQ0UmpGamNrdHVURWt5ZFdSdmRWRRAB",
+      "firstSeen": 1793429923
     },
     {
       "store": "UG台中中科店",
@@ -1833,15 +1476,9 @@
       "date": "30 天前",
       "author": "Mia",
       "text": "服務員心情不好就不要做服務業，感覺真差勁，給個飲料一聲不吭就是公司教妳的嗎，基本的禮貌都沒有",
-      "ts": 1793429914
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Mia",
-      "text": "服務員心情不好就不要做服務業，感覺真差勁，給個飲料一聲不吭就是公司教妳的嗎，基本的禮貌都沒有",
-      "ts": 1793429913
+      "ts": 1793432997,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2kxWGIxaHpOVE0xZUdoUWRYQmFha1Z4TFV0ZlNsRRAB",
+      "firstSeen": 1793429913
     },
     {
       "store": "UG台中黎明店",
@@ -1849,15 +1486,9 @@
       "date": "30 天前",
       "author": "筑子",
       "text": "點餐到拿到飲料，都很有效率，服務也還可以。飲料不錯喝，青檸桂蜜的酸度和甜度都剛剛好～第一次喝UG，體驗不錯！",
-      "ts": 1793429810
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "筑子",
-      "text": "點餐到拿到飲料，都很有效率，服務也還可以。飲料不錯喝，青檸桂蜜的酸度和甜度都剛剛好～第一次喝UG，體驗不錯！",
-      "ts": 1793429810
+      "ts": 1793432983,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t0cFIzb3dSWEpFYnkxWWVIVmlkbGd5V1hKaWNrRRAB",
+      "firstSeen": 1793429810
     },
     {
       "store": "UG台中黎明店",
@@ -1865,31 +1496,9 @@
       "date": "30 天前",
       "author": "Yu-Tsen Lin",
       "text": "飲料還行，櫃檯某一女員工態度超差，差到連她同事都一臉何必這樣，還嚷著昨晚真的很累，累不會回家休息喔出來惹人厭",
-      "ts": 1793429810
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Yu-Tsen Lin",
-      "text": "飲料還行，櫃檯某一女員工態度超差，差到連她同事都一臉何必這樣，還嚷著昨晚真的很累，累不會回家休息喔出來惹人厭",
-      "ts": 1793429810
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "楊子毅",
-      "text": "店面裝潢很有特色，整體綠色系看起來很舒服，環境乾淨有質感，桂花輕烏龍喝起來清香順口，蠻不錯的！🌿 …",
-      "ts": 1793429752
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "楊子毅",
-      "text": "店面裝潢很有特色，整體綠色系看起來很舒服，環境乾淨有質感，桂花輕烏龍喝起來清香順口，蠻不錯的！🌿 …",
-      "ts": 1793429752
+      "ts": 1793432983,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pCc1VEVkdWRWxtVERaV1JVTnZVemRXUkV4MVNWRRAB",
+      "firstSeen": 1793429810
     },
     {
       "store": "UG北投光明店",
@@ -1897,15 +1506,9 @@
       "date": "30 天前",
       "author": "sakal C",
       "text": "三窨十五茉\n\n茶的品質和其他分店一樣好",
-      "ts": 1793429731
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "sakal C",
-      "text": "三窨十五茉\n\n茶的品質和其他分店一樣好",
-      "ts": 1793429731
+      "ts": 1793432973,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21zemJqUlFRbXBWVkVwSGRHVlBabFpTYVhscWJrRRAB",
+      "firstSeen": 1793429731
     },
     {
       "store": "UG北投光明店",
@@ -1913,15 +1516,19 @@
       "date": "30 天前",
       "author": "Alan",
       "text": "帥哥美女店員親切大方，謝謝你們請喝UG",
-      "ts": 1793429731
+      "ts": 1793432973,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21wMlprZzJXWEpHVFdaeGVsWjNRbGhWU25NNFVWRRAB",
+      "firstSeen": 1793429731
     },
     {
-      "store": "UG北投光明店",
+      "store": "UG南投復興店",
       "stars": 5,
       "date": "30 天前",
-      "author": "Alan",
-      "text": "帥哥美女店員親切大方，謝謝你們請喝UG",
-      "ts": 1793429731
+      "author": "楊子毅",
+      "text": "店面裝潢很有特色，整體綠色系看起來很舒服，環境乾淨有質感，桂花輕烏龍喝起來清香順口，蠻不錯的！🌿 …",
+      "ts": 1793432972,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25sQlVEbEVUMFptYlc4MGVqYzFZamswZFcxSWVrRRAB",
+      "firstSeen": 1793429752
     },
     {
       "store": "UG高雄瑞隆店",
@@ -1929,15 +1536,9 @@
       "date": "30 天前",
       "author": "月子",
       "text": "超喜歡這次的活動\n飲料也很好喝",
-      "ts": 1793429654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "月子",
-      "text": "超喜歡這次的活動\n飲料也很好喝",
-      "ts": 1793429654
+      "ts": 1793432959,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pKTWNrNXlZVlpUYkUxamVHTlBZVmhyYXpRNU1XYxAB",
+      "firstSeen": 1793429654
     },
     {
       "store": "UG台北石牌店",
@@ -1945,15 +1546,9 @@
       "date": "30 天前",
       "author": "吳若",
       "text": "電話過去問還有沒有 說營業到9：30\n差五分鐘9：30我電話說過去兩分鐘\n電話也不給先點餐 然後到了不給點說打烊了 …",
-      "ts": 1793429633
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "吳若",
-      "text": "電話過去問還有沒有 說營業到9：30\n差五分鐘9：30我電話說過去兩分鐘\n電話也不給先點餐 然後到了不給點說打烊了 …",
-      "ts": 1793429633
+      "ts": 1793432955,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xWa09WQlVZbVp1V2tKbWVFczNPVUUxTlhwaE5VRRAB",
+      "firstSeen": 1793429633
     },
     {
       "store": "UG彰化員林店",
@@ -1961,15 +1556,9 @@
       "date": "30 天前",
       "author": "tzuyun tai",
       "text": "謝謝您們的好服務跟好品質，讓差點喝不到的我，還是能喝到心心念念的葡柚十五茉",
-      "ts": 1793429600
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "tzuyun tai",
-      "text": "謝謝您們的好服務跟好品質，讓差點喝不到的我，還是能喝到心心念念的葡柚十五茉",
-      "ts": 1793429600
+      "ts": 1793432949,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xkWGVHd3pSVTFQYm1SR2JrMVdhMTlzYzBaS1dsRRAB",
+      "firstSeen": 1793429600
     },
     {
       "store": "UG永和永安市場店",
@@ -1977,15 +1566,9 @@
       "date": "30 天前",
       "author": "李佩玲",
       "text": "服務人員超好、人又長的漂亮很有耐心、每ㄧ個品項都很好喝，給她滿分。",
-      "ts": 1793429564
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "李佩玲",
-      "text": "服務人員超好、人又長的漂亮很有耐心、每ㄧ個品項都很好喝，給她滿分。",
-      "ts": 1793429564
+      "ts": 1793432939,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2toSWJVeERaM0V6TkdaRllscG9lVE5JYkZBNVkwRRAB",
+      "firstSeen": 1793429564
     },
     {
       "store": "UG台中北平店",
@@ -1993,15 +1576,9 @@
       "date": "30 天前",
       "author": "李武則的影像日記",
       "text": "去年開始使用line會員，今年首次使用生日優惠，可買一送一（兩杯一樣的，但甜度和冰度可分開調整）。",
-      "ts": 1793429481
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "李武則的影像日記",
-      "text": "去年開始使用line會員，今年首次使用生日優惠，可買一送一（兩杯一樣的，但甜度和冰度可分開調整）。",
-      "ts": 1793429481
+      "ts": 1793432930,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2preVNrVXRVVTR4Y3pOS2QwWlZVVmRtYjFSdWJXYxAB",
+      "firstSeen": 1793429481
     },
     {
       "store": "UG桃園中正店",
@@ -2009,15 +1586,9 @@
       "date": "30 天前",
       "author": "Eason",
       "text": "出餐完全不按照順序，比自己晚點餐的4、5個人都比自己早出餐！整個製作動線有夠亂！",
-      "ts": 1793429451
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Eason",
-      "text": "出餐完全不按照順序，比自己晚點餐的4、5個人都比自己早出餐！整個製作動線有夠亂！",
-      "ts": 1793429451
+      "ts": 1793432924,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pobmNVbzFTM2hDVDFKdVgzQTNVMjFHUTJZelJXYxAB",
+      "firstSeen": 1793429451
     },
     {
       "store": "UG台中東山店",
@@ -2025,15 +1596,9 @@
       "date": "30 天前",
       "author": "Shan Huang",
       "text": "第一次叫店家外送，手提袋不用錢，直接給我也太貼心了。它們家的杯子、圖案、顏色包裝真的讓人覺得很喜歡，連吸管都是綠色的❤️❤️❤️",
-      "ts": 1793429373
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Shan Huang",
-      "text": "第一次叫店家外送，手提袋不用錢，直接給我也太貼心了。它們家的杯子、圖案、顏色包裝真的讓人覺得很喜歡，連吸管都是綠色的❤️❤️❤️",
-      "ts": 1793429373
+      "ts": 1793432913,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pJeFRFOUVUSEpFVFhaVGVqbDFWMHg0VG5vMVkzYxAB",
+      "firstSeen": 1793429373
     },
     {
       "store": "UG台中東山店",
@@ -2041,15 +1606,9 @@
       "date": "30 天前",
       "author": "DG宏",
       "text": "第一次買想說嚐鮮，但標籤貼錯杯，貼無糖做微糖貼微糖做無糖～～～希望可以改善！！",
-      "ts": 1793429373
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 2,
-      "date": "30 天前",
-      "author": "DG宏",
-      "text": "第一次買想說嚐鮮，但標籤貼錯杯，貼無糖做微糖貼微糖做無糖～～～希望可以改善！！",
-      "ts": 1793429373
+      "ts": 1793432913,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21zM1J6TXRMVlZ2ZVdzNFUzVkZObkZPVUZKTk5IYxAB",
+      "firstSeen": 1793429373
     },
     {
       "store": "UG三重正義店",
@@ -2057,15 +1616,9 @@
       "date": "30 天前",
       "author": "Apple W",
       "text": "點了窨15茉奶茶 覺得還好沒有什麼驚艷的點 一杯75 不知道在貴什麼 三品管 真的很難用 或許真的只是好看 但是真的覺得飲料有點過譽了",
-      "ts": 1793429368
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 3,
-      "date": "30 天前",
-      "author": "Apple W",
-      "text": "點了窨15茉奶茶 覺得還好沒有什麼驚艷的點 一杯75 不知道在貴什麼 三品管 真的很難用 或許真的只是好看 但是真的覺得飲料有點過譽了",
-      "ts": 1793429368
+      "ts": 1793432913,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21GVVdERm5lVTAwVkU5TUxWOXBSWGgxTTNWbFJGRRAB",
+      "firstSeen": 1793429368
     },
     {
       "store": "UG三重正義店",
@@ -2073,15 +1626,9 @@
       "date": "30 天前",
       "author": "Vivian Tsai",
       "text": "新品白桃烏龍檸檬冰奶，每一個味道都分開沒有融合在一起，白桃烏龍、鮮奶、檸檬各自一個山頭，這也是一個特色（！！！",
-      "ts": 1793429368
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "Vivian Tsai",
-      "text": "新品白桃烏龍檸檬冰奶，每一個味道都分開沒有融合在一起，白桃烏龍、鮮奶、檸檬各自一個山頭，這也是一個特色（！！！",
-      "ts": 1793429368
+      "ts": 1793432913,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25SUVYzSk9ielJPVDJwd1ZYcEdjRkJsU1cxMlZGRRAB",
+      "firstSeen": 1793429368
     },
     {
       "store": "UG三重正義店",
@@ -2089,15 +1636,9 @@
       "date": "30 天前",
       "author": "乓",
       "text": "店員服務很好 飲料超好喝\n外送備注還有可愛回覆 心情讚讚🥰 …",
-      "ts": 1793429368
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "乓",
-      "text": "店員服務很好 飲料超好喝\n外送備注還有可愛回覆 心情讚讚🥰 …",
-      "ts": 1793429368
+      "ts": 1793432913,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSbFMyVXRla3Q2UkhCSk5qZzRURlpRVjBSdmNFRRAB",
+      "firstSeen": 1793429368
     },
     {
       "store": "UG台北大安店",
@@ -2105,15 +1646,9 @@
       "date": "30 天前",
       "author": "于訏",
       "text": "115年10月22日(四)\n外帶桂花輕烏龍鮮奶茶95元，放了兩天才喝味道還是不錯，雖然紙杯上面有註明前味:清冽桂花香，中味:淡雅蘭花香，後味:竹葉清香，但是我只喝的出茶味和鮮奶味，整體而言價錢偏貴，但是一分錢一分貨，好喝算是值得推薦的，",
-      "ts": 1793429337
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "于訏",
-      "text": "115年10月22日(四)\n外帶桂花輕烏龍鮮奶茶95元，放了兩天才喝味道還是不錯，雖然紙杯上面有註明前味:清冽桂花香，中味:淡雅蘭花香，後味:竹葉清香，但是我只喝的出茶味和鮮奶味，整體而言價錢偏貴，但是一分錢一分貨，好喝算是值得推薦的，",
-      "ts": 1793429337
+      "ts": 1793432908,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xkTlQwTllibm93YUdacGFWSXdRVWswVVZWQ2QzYxAB",
+      "firstSeen": 1793429337
     },
     {
       "store": "UG台北大安店",
@@ -2121,15 +1656,9 @@
       "date": "30 天前",
       "author": "Nina Lin",
       "text": "我是UG愛好者點數累積時常破好幾千\n今天點兩杯飲料！店員給錯，打過去跟他們說，給錯飲料～～～\n一句不好意思都沒有的說你要不要現在拿來換 …",
-      "ts": 1793429337
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Nina Lin",
-      "text": "我是UG愛好者點數累積時常破好幾千\n今天點兩杯飲料！店員給錯，打過去跟他們說，給錯飲料～～～\n一句不好意思都沒有的說你要不要現在拿來換 …",
-      "ts": 1793429337
+      "ts": 1793432908,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xoVE9GSnpSM1ZKVFhWNlVUY3pVbTVWWnkxb1MxRRAB",
+      "firstSeen": 1793429337
     },
     {
       "store": "UG桃園南崁店",
@@ -2137,15 +1666,9 @@
       "date": "30 天前",
       "author": "Joyce Wu",
       "text": "在店內沒其他客人的狀態下，點餐時店員完全不講話，說要使用優惠券就用手比旁邊的掃描器，三個店員把客人當空氣的感覺，做完餐的員工也不說話直接把我的飲料遞給旁邊後來到的客人==超無言，員工毫無熱忱也算了，如此惜字如金真的在家就好，這麼多負評並非空穴來風欸！",
-      "ts": 1793429305
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 2,
-      "date": "30 天前",
-      "author": "Joyce Wu",
-      "text": "在店內沒其他客人的狀態下，點餐時店員完全不講話，說要使用優惠券就用手比旁邊的掃描器，三個店員把客人當空氣的感覺，做完餐的員工也不說話直接把我的飲料遞給旁邊後來到的客人==超無言，員工毫無熱忱也算了，如此惜字如金真的在家就好，這麼多負評並非空穴來風欸！",
-      "ts": 1793429305
+      "ts": 1793432899,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2kwd1ZEVXdTM056VkhSUWVrMDJiamxQVmtKSk4yYxAB",
+      "firstSeen": 1793429305
     },
     {
       "store": "UG汐止中興店",
@@ -2153,15 +1676,9 @@
       "date": "30 天前",
       "author": "Ming .C",
       "text": "東西好喝態度極差，飲料好了一個女生直接把飲料放桌上什麼話都不說就又轉回去，我還自己對單號",
-      "ts": 1793429253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Ming .C",
-      "text": "東西好喝態度極差，飲料好了一個女生直接把飲料放桌上什麼話都不說就又轉回去，我還自己對單號",
-      "ts": 1793429253
+      "ts": 1793432892,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t4cWNqWnVOVmN5U0V0bllrRkhUMHBLZDNwQlowRRAB",
+      "firstSeen": 1793429253
     },
     {
       "store": "UG台中大里店",
@@ -2169,15 +1686,9 @@
       "date": "30 天前",
       "author": "Z Zzzz",
       "text": "花錢加了燕麥的料，全部給我小吸管，完全不能喝，要這樣隨便搞的話建議收一收不要做了",
-      "ts": 1793429224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Z Zzzz",
-      "text": "花錢加了燕麥的料，全部給我小吸管，完全不能喝，要這樣隨便搞的話建議收一收不要做了",
-      "ts": 1793429224
+      "ts": 1793432890,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xGWWF6TkpSRlI2UWtzeFNEaHpaMEo1Y21oRU1IYxAB",
+      "firstSeen": 1793429224
     },
     {
       "store": "UG台中大里店",
@@ -2185,15 +1696,9 @@
       "date": "30 天前",
       "author": "Yuuna Lin",
       "text": "10/19買了15茉鮮奶茶…比例跑掉了整個變好水，是因為忙不過來所以隨便做嗎？自帶保溫瓶裝取飲料時杯身和杯底都是飲料也沒順手擦拭ㄧ下，弄得都是奶，如果小細節可以顧及的話會更好。",
-      "ts": 1793429224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 2,
-      "date": "30 天前",
-      "author": "Yuuna Lin",
-      "text": "10/19買了15茉鮮奶茶…比例跑掉了整個變好水，是因為忙不過來所以隨便做嗎？自帶保溫瓶裝取飲料時杯身和杯底都是飲料也沒順手擦拭ㄧ下，弄得都是奶，如果小細節可以顧及的話會更好。",
-      "ts": 1793429224
+      "ts": 1793432890,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xod05YQkJlSHBZU1dOSk9XSk1RV2N4VjNCVlYxRRAB",
+      "firstSeen": 1793429224
     },
     {
       "store": "UG板橋中正店",
@@ -2201,15 +1706,9 @@
       "date": "30 天前",
       "author": "李儀綾",
       "text": "平日中午完全沒有人\n非常快就拿到飲料了！ …",
-      "ts": 1793429161
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "李儀綾",
-      "text": "平日中午完全沒有人\n非常快就拿到飲料了！ …",
-      "ts": 1793429161
+      "ts": 1793432883,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2poekxVWnliM05rTVdkbE1rWkJXazAzUWxGWlpFRRAB",
+      "firstSeen": 1793429161
     },
     {
       "store": "UG新莊幸福店",
@@ -2217,15 +1716,9 @@
       "date": "30 天前",
       "author": "Chien Chuang",
       "text": "必點！米香玉露菁鮮奶茶一分糖微冰。\n茶底喝得到很神奇的古早味炊米香，尾韻甚至帶有一點點淡淡的芋頭甜味，真的好香！搭配小農鮮乳整體口感走清爽輕盈路線，奶味跟茶香平衡得很好。一分糖甜度剛剛好，完全不膩，是大人的療癒系手搖。會想再回購！\n唯一的缺點就是特殊的吸管不怎麼好吸！",
-      "ts": 1793429156
-    },
-    {
-      "store": "UG新莊幸福店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Chien Chuang",
-      "text": "必點！米香玉露菁鮮奶茶一分糖微冰。\n茶底喝得到很神奇的古早味炊米香，尾韻甚至帶有一點點淡淡的芋頭甜味，真的好香！搭配小農鮮乳整體口感走清爽輕盈路線，奶味跟茶香平衡得很好。一分糖甜度剛剛好，完全不膩，是大人的療癒系手搖。會想再回購！\n唯一的缺點就是特殊的吸管不怎麼好吸！",
-      "ts": 1793429156
+      "ts": 1793432869,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tOS1ptWjZTa1UzWVdJM2NucHliR3BYWWtKd1gxRRAB",
+      "firstSeen": 1793429156
     },
     {
       "store": "UG新莊幸福店",
@@ -2233,15 +1726,9 @@
       "date": "30 天前",
       "author": "Kai Chou",
       "text": "此位店員態度超差\n要點餐還要看你臉色\n一臉不情願 認真覺得\n不想上班可以不要上班 去找別的行業比較實在",
-      "ts": 1793429156
-    },
-    {
-      "store": "UG新莊幸福店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Kai Chou",
-      "text": "此位店員態度超差\n要點餐還要看你臉色\n一臉不情願 認真覺得\n不想上班可以不要上班 去找別的行業比較實在",
-      "ts": 1793429156
+      "ts": 1793432869,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s1QloxaHZjVms0UzA5WlFVWldVbGRyYlhacVNIYxAB",
+      "firstSeen": 1793429156
     },
     {
       "store": "UG新莊幸福店",
@@ -2249,15 +1736,9 @@
       "date": "30 天前",
       "author": "Jia Hong",
       "text": "每週必買UG的飲料，\n目前覺得最好喝的就是凝綠厚抹和鐵觀音",
-      "ts": 1793429156
-    },
-    {
-      "store": "UG新莊幸福店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "Jia Hong",
-      "text": "每週必買UG的飲料，\n目前覺得最好喝的就是凝綠厚抹和鐵觀音",
-      "ts": 1793429156
+      "ts": 1793432869,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2twcWEwTk9ObVZuYlZWNWFuQXdORkZRZGtWSVFVRRAB",
+      "firstSeen": 1793429156
     },
     {
       "store": "UG蘆洲光華店",
@@ -2265,15 +1746,9 @@
       "date": "30 天前",
       "author": "Yi Xuan",
       "text": "食品衛生真的令人非常失望！喝完要清洗杯子做回收，撕開封膜才發現裡面居然有一根毛髮沾在杯內。想到剛剛全喝進肚子裡就覺得極度噁心且不舒服⋯🤮 …",
-      "ts": 1793429057
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Yi Xuan",
-      "text": "食品衛生真的令人非常失望！喝完要清洗杯子做回收，撕開封膜才發現裡面居然有一根毛髮沾在杯內。想到剛剛全喝進肚子裡就覺得極度噁心且不舒服⋯🤮 …",
-      "ts": 1793429057
+      "ts": 1793432863,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2twSVdtUlpORkpEY0VNeVRpMTFTM042TFZabE1sRRAB",
+      "firstSeen": 1793429057
     },
     {
       "store": "UG斗六中山店",
@@ -2281,15 +1756,9 @@
       "date": "30 天前",
       "author": "蔣長揚",
       "text": "每天必買，推薦蜜桃紅烏龍無去、凝綠厚抹微微、琥珀鐵觀音鮮奶茶一分去、茶花紅烏龍無去，超好喝！",
-      "ts": 1793429012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 5,
-      "date": "30 天前",
-      "author": "蔣長揚",
-      "text": "每天必買，推薦蜜桃紅烏龍無去、凝綠厚抹微微、琥珀鐵觀音鮮奶茶一分去、茶花紅烏龍無去，超好喝！",
-      "ts": 1793429012
+      "ts": 1793432859,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25KT2F5MUZkazFGUmtKZlFuUTNiMHBZZFZNeFgyYxAB",
+      "firstSeen": 1793429012
     },
     {
       "store": "UG中壢新生店",
@@ -2297,15 +1766,9 @@
       "date": "30 天前",
       "author": "林翠玟",
       "text": "【UG】中壢新生店\n近來雨後春筍般隨處可見的飲料店，主視覺的綠色與品牌代言告五人樂團，是對於品牌的第一類接觸。 …",
-      "ts": 1793428944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 3,
-      "date": "30 天前",
-      "author": "林翠玟",
-      "text": "【UG】中壢新生店\n近來雨後春筍般隨處可見的飲料店，主視覺的綠色與品牌代言告五人樂團，是對於品牌的第一類接觸。 …",
-      "ts": 1793428944
+      "ts": 1793432838,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21neVRISndORXRsUmtjeVdEWmhSR1JWY0ZnNVgyYxAB",
+      "firstSeen": 1793428944
     },
     {
       "store": "UG台中勤美店",
@@ -2313,15 +1776,9 @@
       "date": "30 天前",
       "author": "I CarryU",
       "text": "在門口用line點餐 ，等了20分鐘發現怎麼還卡在製作中，進入店內又等5分鐘，等店員清空店內購買的客人才問我幾號，卡了5-6個單號在製作中，我拿完才按一口氣完成，訓練有待加強",
-      "ts": 1793428845
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "I CarryU",
-      "text": "在門口用line點餐 ，等了20分鐘發現怎麼還卡在製作中，進入店內又等5分鐘，等店員清空店內購買的客人才問我幾號，卡了5-6個單號在製作中，我拿完才按一口氣完成，訓練有待加強",
-      "ts": 1793428845
+      "ts": 1793432834,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2sxdlpuUklka1EyYjFKYWFXeDBVblIzU0ROaFpHYxAB",
+      "firstSeen": 1793428845
     },
     {
       "store": "UG台中勤美店",
@@ -2329,15 +1786,9 @@
       "date": "30 天前",
       "author": "楊芷瑜",
       "text": "餐點：點了哈瓜奶茶+傻瓜奶茶，最近有組合價$110，點此組合就送兩杯保冷袋一個！兩者都有加哈密瓜醬，哈瓜奶茶是以招牌三窨十五茉為基底，再加鮮奶和奶精；傻瓜奶茶，則是以奶香玉露菁為基底，有糯米香的味道。總之餐點都還不錯喝。2025年11月的生日禮是桂花輕烏龍UG奶茶買一送一，喝得出有桂花香，但還是希望優惠活動可以是純「鮮奶茶」！這樣比較健康～之前都可以用點數免費換兩杯或四杯的保冷袋或是有活動會送保冷袋！現在就沒辦法換保冷袋了！而且優惠活動變少！ …",
-      "ts": 1793428845
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 4,
-      "date": "30 天前",
-      "author": "楊芷瑜",
-      "text": "餐點：點了哈瓜奶茶+傻瓜奶茶，最近有組合價$110，點此組合就送兩杯保冷袋一個！兩者都有加哈密瓜醬，哈瓜奶茶是以招牌三窨十五茉為基底，再加鮮奶和奶精；傻瓜奶茶，則是以奶香玉露菁為基底，有糯米香的味道。總之餐點都還不錯喝。2025年11月的生日禮是桂花輕烏龍UG奶茶買一送一，喝得出有桂花香，但還是希望優惠活動可以是純「鮮奶茶」！這樣比較健康～之前都可以用點數免費換兩杯或四杯的保冷袋或是有活動會送保冷袋！現在就沒辦法換保冷袋了！而且優惠活動變少！ …",
-      "ts": 1793428845
+      "ts": 1793432834,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t0NE5HRkxPRlpVYjJkSFRXeGZiM1IwT1RneFdrRRAB",
+      "firstSeen": 1793428845
     },
     {
       "store": "UG台中勤美店",
@@ -2345,47 +1796,39 @@
       "date": "30 天前",
       "author": "Vivi Tseng",
       "text": "女店員找錢掉了，也不會說聲抱歉，還跟其他同事竊竊私語，瞄眼看人態度讓人不愉快，講客人壞話可以大聲點^^服務態度有待加強",
-      "ts": 1793428845
+      "ts": 1793432834,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25SNGVXdDRUV0pOUm1RMFZtMTFNbGxCU0VabWFGRRAB",
+      "firstSeen": 1793428845
     },
     {
-      "store": "UG台中勤美店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Vivi Tseng",
-      "text": "女店員找錢掉了，也不會說聲抱歉，還跟其他同事竊竊私語，瞄眼看人態度讓人不愉快，講客人壞話可以大聲點^^服務態度有待加強",
-      "ts": 1793428845
-    },
-    {
-      "store": "UG高雄巨蛋店",
+      "store": "UG遠東GARDEN CITY大巨蛋店",
       "stars": 5,
       "date": "30 天前",
       "author": "sakal C",
-      "text": "朱槿普珥紅&三窨十五茉\n\n1️⃣朱槿普珥紅 …",
-      "ts": 1793428830
+      "text": "好喜歡UG噢🤩\n在不同店家所喝到的茶\n品質都一樣好 …",
+      "ts": 1793432816,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25Oa1ExcFNURlZOY3pab1dGVkZSVmR3T1ZWTFQyYxAB",
+      "firstSeen": 1796025084
     },
     {
-      "store": "UG高雄巨蛋店",
+      "store": "UG遠東GARDEN CITY大巨蛋店",
       "stars": 5,
       "date": "30 天前",
-      "author": "sakal C",
-      "text": "朱槿普珥紅&三窨十五茉\n\n1️⃣朱槿普珥紅 …",
-      "ts": 1793428830
+      "author": "Tsung-ying Wu",
+      "text": "UG 樂己時尚清新的綠色系裝潢非常吸引人，主打的「三窨十五茉奶茶」口感非常驚豔！\n果酸與奶香平衡得極好，茶香濃郁順口，同時花卉印花造型紙杯質感滿分。\n是來大巨蛋看球賽或看展前推薦必喝的高顏值手搖飲！",
+      "ts": 1793432815,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pCQk1WSkZSRFZmTVhOVlJHc3hWVlJqTmxkRGJHYxAB",
+      "firstSeen": 1796025084
     },
     {
-      "store": "UG高雄巨蛋店",
+      "store": "UG遠東GARDEN CITY大巨蛋店",
       "stars": 1,
       "date": "30 天前",
-      "author": "Sandy Tseng",
-      "text": "每次必點桂花輕烏龍1分糖，今天18:11左右買了一杯，除了奶味平常喝到的茶香完全沒有味道，白班跟晚班機器調的有差這麼多嗎？",
-      "ts": 1793428830
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 1,
-      "date": "30 天前",
-      "author": "Sandy Tseng",
-      "text": "每次必點桂花輕烏龍1分糖，今天18:11左右買了一杯，除了奶味平常喝到的茶香完全沒有味道，白班跟晚班機器調的有差這麼多嗎？",
-      "ts": 1793428830
+      "author": "李李依玲",
+      "text": "想說喝個ug知道很多人排隊不能調整甜度冰塊也沒關係，但至少東西要給對啊￼\n買奶茶結果給我純茶🫠\n難不成以後買飲料都要現場打開裡面確認🫠\n這種價差最後也只能我們消費者自己吸收⋯ …",
+      "ts": 1793432815,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2w5NVluRklkMHRmV2xCMmFtSlhWV1JDWlVoRFVIYxAB",
+      "firstSeen": 1796025084
     },
     {
       "store": "UG嘉義文化店",
@@ -2393,15 +1836,29 @@
       "date": "30 天前",
       "author": "噗噗",
       "text": "店員親切服務態度好~\n飲料也很好喝，還有活動可參加\n🍞🦊 …",
-      "ts": 1793428800
+      "ts": 1793432810,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2w5NloxYzJaMlV0YkhoWlMyWXRXbUZFUTIxNlUwRRAB",
+      "firstSeen": 1793428800
     },
     {
-      "store": "UG嘉義文化店",
+      "store": "UG高雄巨蛋店",
       "stars": 5,
       "date": "30 天前",
-      "author": "噗噗",
-      "text": "店員親切服務態度好~\n飲料也很好喝，還有活動可參加\n🍞🦊 …",
-      "ts": 1793428800
+      "author": "sakal C",
+      "text": "朱槿普珥紅&三窨十五茉\n\n1️⃣朱槿普珥紅 …",
+      "ts": 1793432807,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tzM00yUXhPVFJ5YUVGUU5XVlFaVmt4UTJJdFdrRRAB",
+      "firstSeen": 1793428830
+    },
+    {
+      "store": "UG高雄巨蛋店",
+      "stars": 1,
+      "date": "30 天前",
+      "author": "Sandy Tseng",
+      "text": "每次必點桂花輕烏龍1分糖，今天18:11左右買了一杯，除了奶味平常喝到的茶香完全沒有味道，白班跟晚班機器調的有差這麼多嗎？",
+      "ts": 1793432807,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pKV1RIVTJZM1k1YVcxb2FEbHhTV1Y0UnpOU1ptYxAB",
+      "firstSeen": 1793428830
     },
     {
       "store": "UG宜蘭礁溪店",
@@ -2409,15 +1866,9 @@
       "date": "60 天前",
       "author": "ask L.",
       "text": "小姐姐態度超棒棒 忍不住就多買了一杯還買了一個袋袋",
-      "ts": 1790838445
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "ask L.",
-      "text": "小姐姐態度超棒棒 忍不住就多買了一杯還買了一個袋袋",
-      "ts": 1790838445
+      "ts": 1790841082,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pCYVpreFdPVTFhWDFWMVJuTkdVbk5hTjNoTWEyYxAB",
+      "firstSeen": 1790838445
     },
     {
       "store": "UG宜蘭礁溪店",
@@ -2425,15 +1876,9 @@
       "date": "60 天前",
       "author": "Ivy Ivy",
       "text": "店員推薦桂花輕烏龍奶茶加茶凍好喝\n現場試喝一下立馬買2杯 很讚\n店面裝潢也很高級感👍 …",
-      "ts": 1790838445
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Ivy Ivy",
-      "text": "店員推薦桂花輕烏龍奶茶加茶凍好喝\n現場試喝一下立馬買2杯 很讚\n店面裝潢也很高級感👍 …",
-      "ts": 1790838445
+      "ts": 1790841082,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25KRWNFRnZVRWxoTUZCcU5tSnNaSEYyWlVGd1oyYxAB",
+      "firstSeen": 1790838445
     },
     {
       "store": "UG林口長庚店",
@@ -2441,23 +1886,9 @@
       "date": "60 天前",
       "author": "Ann",
       "text": "之前去過UG的中壢店\n排隊隊伍很長 需要等很久\n今天可能剛好遇到下雨，所以長庚店沒有什麼人潮～ …",
-      "ts": 1790838382
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Ann",
-      "text": "之前去過UG的中壢店\n排隊隊伍很長 需要等很久\n今天可能剛好遇到下雨，所以長庚店沒有什麼人潮～ …",
-      "ts": 1790838382
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Pull lalala",
-      "text": "飲料非常好喝，人員態度親切",
-      "ts": 1790838313
+      "ts": 1790841071,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xjMFRHcHBhRlZzWlVoc1NGbzJiakpITVU1d1VIYxAB",
+      "firstSeen": 1790838382
     },
     {
       "store": "UG台中沙鹿店",
@@ -2465,15 +1896,9 @@
       "date": "60 天前",
       "author": "chia lien hung",
       "text": "沙鹿終於有UG了，奶蓋系列會在客人取餐時現場擠，上面還會撒核桃，也會確認會不會堅果過敏。\n出餐速度快，建議線上點餐，可以拿了就走，畢竟中山路非常難停車，店員態度沒有很好，內場也有點手忙腳亂的感覺，但飲品的品質很好。\n新品抹茶有點水，抹茶味很淡，純茶還是很有水準，無糖就好喝了，還會有點回甘。\n杯子跟提袋都很美。",
-      "ts": 1790838313
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "chia lien hung",
-      "text": "沙鹿終於有UG了，奶蓋系列會在客人取餐時現場擠，上面還會撒核桃，也會確認會不會堅果過敏。\n出餐速度快，建議線上點餐，可以拿了就走，畢竟中山路非常難停車，店員態度沒有很好，內場也有點手忙腳亂的感覺，但飲品的品質很好。\n新品抹茶有點水，抹茶味很淡，純茶還是很有水準，無糖就好喝了，還會有點回甘。\n杯子跟提袋都很美。",
-      "ts": 1790838313
+      "ts": 1790841057,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21GVlRrbHFXak0xT0hKQlgwZHNabEJxTVhsWWIxRRAB",
+      "firstSeen": 1790838313
     },
     {
       "store": "UG台中沙鹿店",
@@ -2481,7 +1906,9 @@
       "date": "60 天前",
       "author": "Pull lalala",
       "text": "飲料非常好喝，人員態度親切",
-      "ts": 1790838312
+      "ts": 1790841057,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21wMVpuVnVVVlZXWW5WTllYRnRVVzl2U0ZGUFdrRRAB",
+      "firstSeen": 1790838312
     },
     {
       "store": "UG高雄鳳山店",
@@ -2489,15 +1916,9 @@
       "date": "60 天前",
       "author": "王俐甯",
       "text": "服務非常的好也非常棒\n人員姐姐都非常親切",
-      "ts": 1790838269
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "王俐甯",
-      "text": "服務非常的好也非常棒\n人員姐姐都非常親切",
-      "ts": 1790838269
+      "ts": 1790841050,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21SSldqRmpaa04wYldOaWNHdHJiVVpRYzFWelZrRRAB",
+      "firstSeen": 1790838269
     },
     {
       "store": "UG高雄鳳山店",
@@ -2505,15 +1926,9 @@
       "date": "60 天前",
       "author": "Youikan Chou",
       "text": "三窨十五茉鮮奶茶，非常清爽，100分！",
-      "ts": 1790838269
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Youikan Chou",
-      "text": "三窨十五茉鮮奶茶，非常清爽，100分！",
-      "ts": 1790838269
+      "ts": 1790841050,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tVek5tczBRVWsyZG01MmFtdExiUzFZY1dadWVuYxAB",
+      "firstSeen": 1790838269
     },
     {
       "store": "UG新竹新豐店",
@@ -2521,15 +1936,9 @@
       "date": "60 天前",
       "author": "Jasmine",
       "text": "點了look特調\n根本沒有網傳的桂花粒跟桂花味\n就是一杯75塊的中杯純鮮奶==完全盤子",
-      "ts": 1790838199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 1,
-      "date": "60 天前",
-      "author": "Jasmine",
-      "text": "點了look特調\n根本沒有網傳的桂花粒跟桂花味\n就是一杯75塊的中杯純鮮奶==完全盤子",
-      "ts": 1790838199
+      "ts": 1790841044,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21oeFFUZFhXV3BNTVVSbk9VWnVjbXRJWWkxemFuYxAB",
+      "firstSeen": 1790838199
     },
     {
       "store": "UG內壢忠孝店",
@@ -2537,15 +1946,9 @@
       "date": "60 天前",
       "author": "自信陳",
       "text": "同事請客\n第一次喝 好喝🤩 …",
-      "ts": 1790838071
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "自信陳",
-      "text": "同事請客\n第一次喝 好喝🤩 …",
-      "ts": 1790838071
+      "ts": 1790841023,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT204MmVIbE5ZMWRDUkV0VlMzQm5ibVE1T1RVMlJsRRAB",
+      "firstSeen": 1790838071
     },
     {
       "store": "UG台南永康店",
@@ -2553,15 +1956,9 @@
       "date": "60 天前",
       "author": "蔡邑庸",
       "text": "今天買28杯飲料\n店員少送一個兩杯袋 當下店長的處理方式跟態度非常好\n後續店長還特地傳簡訊要退費 & 打折 …",
-      "ts": 1790837923
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "蔡邑庸",
-      "text": "今天買28杯飲料\n店員少送一個兩杯袋 當下店長的處理方式跟態度非常好\n後續店長還特地傳簡訊要退費 & 打折 …",
-      "ts": 1790837923
+      "ts": 1790840998,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xod2FITm9ZbUpzU21GeFQyOU9VVGd0TWpSTFUzYxAB",
+      "firstSeen": 1790837923
     },
     {
       "store": "UG基隆廟口店",
@@ -2569,15 +1966,9 @@
       "date": "60 天前",
       "author": "啪啪走",
       "text": "近基隆廟口夜市附近，前方為主要道路附近不好停車。停車場常常爆滿建議走路過去買比較方便，店內採用UG概念設計吹冷氣讓顧客及員工都很舒服，茶飲還是UG奶蓋系列產品有濃郁茶香味。",
-      "ts": 1790837880
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "啪啪走",
-      "text": "近基隆廟口夜市附近，前方為主要道路附近不好停車。停車場常常爆滿建議走路過去買比較方便，店內採用UG概念設計吹冷氣讓顧客及員工都很舒服，茶飲還是UG奶蓋系列產品有濃郁茶香味。",
-      "ts": 1790837880
+      "ts": 1790840993,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25velFXOTZSRTluUTJnNGJUSTJUbk15WWtFMFRHYxAB",
+      "firstSeen": 1790837880
     },
     {
       "store": "UG新竹金山店",
@@ -2585,15 +1976,9 @@
       "date": "60 天前",
       "author": "Lox _Design",
       "text": "好喝、茶葉是不錯的、喝了好幾家還是這家最喜歡",
-      "ts": 1790837815
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Lox _Design",
-      "text": "好喝、茶葉是不錯的、喝了好幾家還是這家最喜歡",
-      "ts": 1790837815
+      "ts": 1790840985,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xBMU9HTm1iMUZzTXpKMGVHVkhTa3h4WW1GM2JXYxAB",
+      "firstSeen": 1790837815
     },
     {
       "store": "UG台中黎明店",
@@ -2601,15 +1986,9 @@
       "date": "60 天前",
       "author": "Han Lin",
       "text": "🍵 今天來黎明店喝一杯我還滿喜歡的茶\n\n這次點的還是 「三窨十五茉」，依舊是熟悉的清新茉莉花香，淡淡的花香，喝起來清爽又不會太膩，是我印象中喜歡的味道。 …",
-      "ts": 1790837810
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Han Lin",
-      "text": "🍵 今天來黎明店喝一杯我還滿喜歡的茶\n\n這次點的還是 「三窨十五茉」，依舊是熟悉的清新茉莉花香，淡淡的花香，喝起來清爽又不會太膩，是我印象中喜歡的味道。 …",
-      "ts": 1790837810
+      "ts": 1790840983,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25KeFVVZERPVzlLVWxveGFGZERTM1ZaVVdrNExVRRAB",
+      "firstSeen": 1790837810
     },
     {
       "store": "UG北投光明店",
@@ -2617,15 +1996,9 @@
       "date": "60 天前",
       "author": "曾弘溢",
       "text": "今天晚班兩女一男服務態度很好 我下次還會再來這一間店",
-      "ts": 1790837731
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "曾弘溢",
-      "text": "今天晚班兩女一男服務態度很好 我下次還會再來這一間店",
-      "ts": 1790837731
+      "ts": 1790840973,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2twU1REZGlMV00zWkhCbFUxRkZWV0l0UzNkeUxYYxAB",
+      "firstSeen": 1790837731
     },
     {
       "store": "UG桃園藝文店",
@@ -2633,15 +2006,9 @@
       "date": "60 天前",
       "author": "郭",
       "text": "超好喝 店面乾淨衛生 出餐快速\n茶香濃郁 會員優惠也很多 超讚\n我都繞路過來買",
-      "ts": 1790837696
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "郭",
-      "text": "超好喝 店面乾淨衛生 出餐快速\n茶香濃郁 會員優惠也很多 超讚\n我都繞路過來買",
-      "ts": 1790837696
+      "ts": 1790840965,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT20xdVNrUkxOVlZQTXpGRGNHdzJjV1JMZGt4eVlVRRAB",
+      "firstSeen": 1790837696
     },
     {
       "store": "UG桃園藝文店",
@@ -2649,15 +2016,9 @@
       "date": "60 天前",
       "author": "許怡樺",
       "text": "不管純茶或奶茶都很好喝，動作很快，沒有等太久",
-      "ts": 1790837696
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "許怡樺",
-      "text": "不管純茶或奶茶都很好喝，動作很快，沒有等太久",
-      "ts": 1790837696
+      "ts": 1790840965,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25BMVVHbEVNbTVyWlV4NVRuWlhaRkJHVGpKSGJGRRAB",
+      "firstSeen": 1790837696
     },
     {
       "store": "UG苗栗頭份店",
@@ -2665,15 +2026,9 @@
       "date": "60 天前",
       "author": "Chih hao Hsu",
       "text": "人員專業度高 ，衛生環境高水準，飲品好喝",
-      "ts": 1790837678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Chih hao Hsu",
-      "text": "人員專業度高 ，衛生環境高水準，飲品好喝",
-      "ts": 1790837678
+      "ts": 1790840958,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSTFNXdGlMV3hFYWxWM1N6UXdhMlpmUlVRNWEwRRAB",
+      "firstSeen": 1790837678
     },
     {
       "store": "UG苗栗頭份店",
@@ -2681,15 +2036,9 @@
       "date": "60 天前",
       "author": "陳巧茜",
       "text": "好喝。有質感的飲料的。杯子都好美",
-      "ts": 1790837678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "陳巧茜",
-      "text": "好喝。有質感的飲料的。杯子都好美",
-      "ts": 1790837678
+      "ts": 1790840958,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21abWRFSmZMVkl4VG1FeVlWQlBiWFozVEdWdVkwRRAB",
+      "firstSeen": 1790837678
     },
     {
       "store": "UG台北石牌店",
@@ -2697,15 +2046,9 @@
       "date": "60 天前",
       "author": "Johnny高 kao",
       "text": "有一個態度像+9妹的女店員,態度很差直接跟客人開嗆！過程客人強調你們有監視器，他還不斷挑性客人，咄咄逼客人，真的好恐怖的店家……  吃虧的還是客人，真可憐。#at12:30",
-      "ts": 1790837633
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 1,
-      "date": "60 天前",
-      "author": "Johnny高 kao",
-      "text": "有一個態度像+9妹的女店員,態度很差直接跟客人開嗆！過程客人強調你們有監視器，他還不斷挑性客人，咄咄逼客人，真的好恐怖的店家……  吃虧的還是客人，真可憐。#at12:30",
-      "ts": 1790837633
+      "ts": 1790840955,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25velZsVkJRVnBTVFc1RVdtMUZOR3Q2ZFVVdFYyYxAB",
+      "firstSeen": 1790837633
     },
     {
       "store": "UG彰化員林店",
@@ -2713,15 +2056,9 @@
       "date": "60 天前",
       "author": "大順徐",
       "text": "UG彰化員林店第一次嚐鮮貴店飲品，先看看谷歌的推薦，所以就買茉莉奶茶，個人覺得奶茶香味算是獨特，但價格略高些，店員服務還算不錯，整體CP值我覺得平平。",
-      "ts": 1790837600
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 3,
-      "date": "60 天前",
-      "author": "大順徐",
-      "text": "UG彰化員林店第一次嚐鮮貴店飲品，先看看谷歌的推薦，所以就買茉莉奶茶，個人覺得奶茶香味算是獨特，但價格略高些，店員服務還算不錯，整體CP值我覺得平平。",
-      "ts": 1790837600
+      "ts": 1790840949,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21ZeVRIbGlZV015YjFWNVpGRTJaVTR4VFhCT1FXYxAB",
+      "firstSeen": 1790837600
     },
     {
       "store": "UG永和永安市場店",
@@ -2729,15 +2066,9 @@
       "date": "60 天前",
       "author": "Tina Chen",
       "text": "飲料好喝但幾乎所有店員態度都很差\n買了十三杯 環保不附袋子可以\n我自備袋子也沒人要幫我裝\n現在都是客人自助嗎🙂 …",
-      "ts": 1790837564
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 1,
-      "date": "60 天前",
-      "author": "Tina Chen",
-      "text": "飲料好喝但幾乎所有店員態度都很差\n買了十三杯 環保不附袋子可以\n我自備袋子也沒人要幫我裝\n現在都是客人自助嗎🙂 …",
-      "ts": 1790837564
+      "ts": 1790840940,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21ObFQwUkJVamM0YVhSUlpERmlNR2xOUzI5NWJIYxAB",
+      "firstSeen": 1790837564
     },
     {
       "store": "UG彰化彰基店",
@@ -2745,15 +2076,9 @@
       "date": "60 天前",
       "author": "王鈴雅",
       "text": "桂花輕烏龍，白桃烏龍好喝🤤 …",
-      "ts": 1790837520
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "王鈴雅",
-      "text": "桂花輕烏龍，白桃烏龍好喝🤤 …",
-      "ts": 1790837519
+      "ts": 1790840938,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tGM05FTlVaSEY0WHpGSlh6WklSMGhYTFdscVZYYxAB",
+      "firstSeen": 1790837519
     },
     {
       "store": "UG高雄美麗島店",
@@ -2761,15 +2086,9 @@
       "date": "60 天前",
       "author": "杜姵妤",
       "text": "👍👍白桃烏龍純茶 三分糖 微冰\n有茶香味多，喜歡白桃甜的建議半糖以上\n現場外送訂單多的同時也有顧及現場的客人，速度快，分工明確，不錯 …",
-      "ts": 1790837421
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 4,
-      "date": "60 天前",
-      "author": "杜姵妤",
-      "text": "👍👍白桃烏龍純茶 三分糖 微冰\n有茶香味多，喜歡白桃甜的建議半糖以上\n現場外送訂單多的同時也有顧及現場的客人，速度快，分工明確，不錯 …",
-      "ts": 1790837421
+      "ts": 1790840920,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT210a01XSmliVlpsWXpSM1VXZFJRalV3VGtWUGJIYxAB",
+      "firstSeen": 1790837421
     },
     {
       "store": "UG台北大安店",
@@ -2777,15 +2096,9 @@
       "date": "60 天前",
       "author": "nejmcid Lue",
       "text": "吸管設計很微妙，管徑很小，有兩管，但意外地流量控制得不錯，因為所點的茶沒甚麼顆粒，所以也不會堵塞。\n今天點的是〔青檸桂蜜-十五茉〕 …",
-      "ts": 1790837337
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 3,
-      "date": "60 天前",
-      "author": "nejmcid Lue",
-      "text": "吸管設計很微妙，管徑很小，有兩管，但意外地流量控制得不錯，因為所點的茶沒甚麼顆粒，所以也不會堵塞。\n今天點的是〔青檸桂蜜-十五茉〕 …",
-      "ts": 1790837337
+      "ts": 1790840908,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21KMVJUSkJXVmd3WW1wUVdXUktUakY0WVhaTmFFRRAB",
+      "firstSeen": 1790837337
     },
     {
       "store": "UG新莊幸福店",
@@ -2793,15 +2106,9 @@
       "date": "60 天前",
       "author": "Y I",
       "text": "支援多元支付，發票可以存載具\n\n櫃檯的態度還蠻不錯的，另外兩個店員態度就比較差 …",
-      "ts": 1790837156
-    },
-    {
-      "store": "UG新莊幸福店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Y I",
-      "text": "支援多元支付，發票可以存載具\n\n櫃檯的態度還蠻不錯的，另外兩個店員態度就比較差 …",
-      "ts": 1790837156
+      "ts": 1790840869,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25SM05FcG9aRmxpUVdoSU5IZERaV0ZYYzJwR2MzYxAB",
+      "firstSeen": 1790837156
     },
     {
       "store": "UG信義通化店",
@@ -2809,15 +2116,9 @@
       "date": "60 天前",
       "author": "yu魚",
       "text": "現場點兩杯LOOK特調，一杯UG奶茶三窨十五茉半糖少冰，結果少結到一杯LOOK特調就算了，UG奶茶的那杯還做成無糖去冰.......==????????",
-      "ts": 1790837126
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 1,
-      "date": "60 天前",
-      "author": "yu魚",
-      "text": "現場點兩杯LOOK特調，一杯UG奶茶三窨十五茉半糖少冰，結果少結到一杯LOOK特調就算了，UG奶茶的那杯還做成無糖去冰.......==????????",
-      "ts": 1790837126
+      "ts": 1790840867,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2taamIwRnJSVFJqVmpSWmJGZFBUVmRNYW1WMWRXYxAB",
+      "firstSeen": 1790837126
     },
     {
       "store": "UG蘆洲光華店",
@@ -2825,31 +2126,9 @@
       "date": "60 天前",
       "author": "靜",
       "text": "要跟外送平台合作就好好合作，沒有吸管要怎麼喝飲料= =打去問店家 店家只會回不知道 其他分店都沒遇過這種很瞎的問題跟回覆…",
-      "ts": 1790837058
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 1,
-      "date": "60 天前",
-      "author": "靜",
-      "text": "要跟外送平台合作就好好合作，沒有吸管要怎麼喝飲料= =打去問店家 店家只會回不知道 其他分店都沒遇過這種很瞎的問題跟回覆…",
-      "ts": 1790837058
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "貪吃牛",
-      "text": "好大的空間、服務態度很好、主動問我折價卷使用，很舒服的UG!",
-      "ts": 1790836845
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "貪吃牛",
-      "text": "好大的空間、服務態度很好、主動問我折價卷使用，很舒服的UG!",
-      "ts": 1790836845
+      "ts": 1790840863,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pNMVRGOXpTVXRFWDFodlNtcFVNV05ZTkRaRFVGRRAB",
+      "firstSeen": 1790837058
     },
     {
       "store": "UG台中逢甲店",
@@ -2857,15 +2136,29 @@
       "date": "60 天前",
       "author": "Gogogo",
       "text": "現在都不用等候\n新品抹茶好喝\n換鮮奶免費",
-      "ts": 1790836832
+      "ts": 1790840835,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25oSE4wdzNhVTVrTkZCM1pYQXdhVmhsZWpsaFNtYxAB",
+      "firstSeen": 1790836832
     },
     {
-      "store": "UG台中逢甲店",
-      "stars": 4,
+      "store": "UG台中勤美店",
+      "stars": 5,
       "date": "60 天前",
-      "author": "Gogogo",
-      "text": "現在都不用等候\n新品抹茶好喝\n換鮮奶免費",
-      "ts": 1790836832
+      "author": "貪吃牛",
+      "text": "好大的空間、服務態度很好、主動問我折價卷使用，很舒服的UG!",
+      "ts": 1790840834,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT205MFZHZHlhRjl2TmpReGNtZE5RVFJzYlVoTWFFRRAB",
+      "firstSeen": 1790836845
+    },
+    {
+      "store": "UG遠東GARDEN CITY大巨蛋店",
+      "stars": 5,
+      "date": "60 天前",
+      "author": "芸起食ʕ•̀д•́ʔノ",
+      "text": "🐄三窨十五茉UG奶茶 $75\n🍃三窨十五茉 $45\n— …",
+      "ts": 1790840815,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWTVFsZzFjSGR0TUhWQ2FuSXhkalExVlRWUlNFRRAB",
+      "firstSeen": 1796025084
     },
     {
       "store": "UG嘉義文化店",
@@ -2873,15 +2166,9 @@
       "date": "60 天前",
       "author": "李俊宥",
       "text": "組長人很好，今天點了16杯沒有半句怨言態度也沒有不好，還會先打預防針說茶可能會沒有要稍等",
-      "ts": 1790836800
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "李俊宥",
-      "text": "組長人很好，今天點了16杯沒有半句怨言態度也沒有不好，還會先打預防針說茶可能會沒有要稍等",
-      "ts": 1790836800
+      "ts": 1790840810,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pSMk0wMUNhSGMzZDFSU2JHNXhaR0l6Y0hKTllsRRAB",
+      "firstSeen": 1790836800
     },
     {
       "store": "UG新店民權店",
@@ -2889,3263 +2176,19 @@
       "date": "60 天前",
       "author": "Ivy Ivy",
       "text": "桂花輕烏龍奶茶+茶凍 好好喝\n滿500元 2公里有外送 真的很棒😁 …",
-      "ts": 1790836732
+      "ts": 1790840810,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2paRGMyUnVTSGcyUTIxdU5saHJhamhZVXpKNGRIYxAB",
+      "firstSeen": 1790836732
     },
     {
-      "store": "UG新店民權店",
-      "stars": 5,
-      "date": "60 天前",
-      "author": "Ivy Ivy",
-      "text": "桂花輕烏龍奶茶+茶凍 好好喝\n滿500元 2公里有外送 真的很棒😁 …",
-      "ts": 1790836732
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Joanna Chen",
-      "text": "單看到飲料店，沒有注意到排隊動線在後面，標示不夠明確，造成我被其他客戶大聲提醒，覺得購買經驗很不愉快！",
-      "ts": 1788246320
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Joanna Chen",
-      "text": "單看到飲料店，沒有注意到排隊動線在後面，標示不夠明確，造成我被其他客戶大聲提醒，覺得購買經驗很不愉快！",
-      "ts": 1788246320
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "Hao*2 Wang (Hao)",
-      "text": "裝潢很漂漂、飲料包裝也是很漂漂、價格巨漂亮",
-      "ts": 1788246312
-    },
-    {
-      "store": "UG台中沙鹿店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "Hao*2 Wang (Hao)",
-      "text": "裝潢很漂漂、飲料包裝也是很漂漂、價格巨漂亮",
-      "ts": 1788246312
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "黃偉倫",
-      "text": "店內明亮乾淨舒服，米香玉露菁跟桂花輕烏龍都很好喝，味道精準且有前中後味層次，很棒。",
-      "ts": 1788246199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "黃偉倫",
-      "text": "店內明亮乾淨舒服，米香玉露菁跟桂花輕烏龍都很好喝，味道精準且有前中後味層次，很棒。",
-      "ts": 1788246199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "樂佩",
-      "text": "鐵觀音奶茶茶香明顯濃郁，奶味順口不膩，無糖也很好喝～\n青檸桂蜜十五茉 酸甜又帶有淡淡的花香，喝起來很清爽、解膩～\n兩杯都推推😍 …",
-      "ts": 1788246199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "樂佩",
-      "text": "鐵觀音奶茶茶香明顯濃郁，奶味順口不膩，無糖也很好喝～\n青檸桂蜜十五茉 酸甜又帶有淡淡的花香，喝起來很清爽、解膩～\n兩杯都推推😍 …",
-      "ts": 1788246199
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Han Lin",
-      "text": "新體驗,第一杯招牌茶\n茉莉香,清爽口感在嘴裡\n顛覆一般既有印象,它沒有難入口的茶澀感；它喝起來絲滑順口 …",
-      "ts": 1788246140
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Han Lin",
-      "text": "新體驗,第一杯招牌茶\n茉莉香,清爽口感在嘴裡\n顛覆一般既有印象,它沒有難入口的茶澀感；它喝起來絲滑順口 …",
-      "ts": 1788246140
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "徐晨浩",
-      "text": "店長服務態度很好，員工也非常客氣專業！之後還會來買，推薦大家一起喝飲料",
-      "ts": 1788246138
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "徐晨浩",
-      "text": "店長服務態度很好，員工也非常客氣專業！之後還會來買，推薦大家一起喝飲料",
-      "ts": 1788246138
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "CC L",
-      "text": "08/11(二) 重新修改評論07/19(日)\n業主很有誠意，推薦的新品“白桃烏龍純茶”非常適合無糖，希望服務品質能維持下去👍 …",
-      "ts": 1788246039
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "CC L",
-      "text": "08/11(二) 重新修改評論07/19(日)\n業主很有誠意，推薦的新品“白桃烏龍純茶”非常適合無糖，希望服務品質能維持下去👍 …",
-      "ts": 1788246039
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "W",
-      "text": "趁壽星禮喝看看到底在紅什麼\n奶茶就是奶精…\n為啥要跟鮮奶茶賣一樣錢\n改天再喝看看鮮奶茶",
-      "ts": 1788246027
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "W",
-      "text": "趁壽星禮喝看看到底在紅什麼\n奶茶就是奶精…\n為啥要跟鮮奶茶賣一樣錢\n改天再喝看看鮮奶茶",
-      "ts": 1788246027
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Cyrus Guo",
-      "text": "20260724現在UG似乎退燒了？！竟然不用排隊！還不買爆！茶品品質有保證，讚！！！",
-      "ts": 1788245923
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Cyrus Guo",
-      "text": "20260724現在UG似乎退燒了？！竟然不用排隊！還不買爆！茶品品質有保證，讚！！！",
-      "ts": 1788245923
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "嚕嚕",
-      "text": "2026.03.21\n三窨十五茉奶茶好喝\n就開在廟東夜市旁邊而已 …",
-      "ts": 1788245844
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "嚕嚕",
-      "text": "2026.03.21\n三窨十五茉奶茶好喝\n就開在廟東夜市旁邊而已 …",
-      "ts": 1788245844
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Nick Hsu",
-      "text": "服務態度⋯點餐排隊的時候前面的店員在跟顧客聊天完全沒有理其他顧客的感受後面還排很多人，聊天就算了，飲料也做很慢等了10分鐘之後告知顧客你的品項沒了⋯只好更換繼續等⋯><",
-      "ts": 1788245815
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Nick Hsu",
-      "text": "服務態度⋯點餐排隊的時候前面的店員在跟顧客聊天完全沒有理其他顧客的感受後面還排很多人，聊天就算了，飲料也做很慢等了10分鐘之後告知顧客你的品項沒了⋯只好更換繼續等⋯><",
-      "ts": 1788245815
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "chia lien hung",
-      "text": "線上系統點餐，發現最基本的純茶都沒了，想說才剛開店不太可能就賣完，打去店家回應說忘記打開，馬上處理後順利點餐，現場付款跟選定時間的功能也被關掉，於是線上付款後再打去跟店家約定時間。\n溝通過程店員的態度都很好，當場拿取飲料也很迅速，杯子很漂亮，現在有抽獎活動，我們買8杯只中一杯全品項買一送一。\n建議事先線上訂餐，很方便。",
-      "ts": 1788245701
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "chia lien hung",
-      "text": "線上系統點餐，發現最基本的純茶都沒了，想說才剛開店不太可能就賣完，打去店家回應說忘記打開，馬上處理後順利點餐，現場付款跟選定時間的功能也被關掉，於是線上付款後再打去跟店家約定時間。\n溝通過程店員的態度都很好，當場拿取飲料也很迅速，杯子很漂亮，現在有抽獎活動，我們買8杯只中一杯全品項買一送一。\n建議事先線上訂餐，很方便。",
-      "ts": 1788245701
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "郭小葵",
-      "text": "115.8.3吃完火鍋🍲，看到這家UG，杯子換圖案了，買一杯我最近很愛的朱槿🌺普洱茶40元，剛好沒什麼人不用等🤩杯身上有一張抽獎卷，是全品項買一送一的，還不錯😎 …",
-      "ts": 1788245696
-    },
-    {
-      "store": "UG桃園藝文店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "郭小葵",
-      "text": "115.8.3吃完火鍋🍲，看到這家UG，杯子換圖案了，買一杯我最近很愛的朱槿🌺普洱茶40元，剛好沒什麼人不用等🤩杯身上有一張抽獎卷，是全品項買一送一的，還不錯😎 …",
-      "ts": 1788245696
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "王",
-      "text": "服務不錯，體驗好。",
-      "ts": 1788245678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "王",
-      "text": "服務不錯，體驗好。",
-      "ts": 1788245678
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "莫小星",
-      "text": "茶類好喝，新出的白桃系列也很不錯，推薦！",
-      "ts": 1788245654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "莫小星",
-      "text": "茶類好喝，新出的白桃系列也很不錯，推薦！",
-      "ts": 1788245654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "kiki chang",
-      "text": "白桃烏龍好喝！\n店員也很親切，服務很好！",
-      "ts": 1788245654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "kiki chang",
-      "text": "白桃烏龍好喝！\n店員也很親切，服務很好！",
-      "ts": 1788245654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "林峻廷",
-      "text": "不知道為什麼今天喝起來像有加水的感覺～\n味道超淡\n跟以往喝到的不一樣☹️",
-      "ts": 1788245653
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "林峻廷",
-      "text": "不知道為什麼今天喝起來像有加水的感覺～\n味道超淡\n跟以往喝到的不一樣☹️",
-      "ts": 1788245653
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "鄭Melanie",
-      "text": "平日時段出杯速度快，整體服務流程順暢且有效率。",
-      "ts": 1788245580
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "鄭Melanie",
-      "text": "平日時段出杯速度快，整體服務流程順暢且有效率。",
-      "ts": 1788245580
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Never End",
-      "text": "📆Aug 2026\n大多都臨時 經過或決定要買 所以不常透過線上先預訂\n好佳在 退燒了人 也無需排太久 至於抽獎活動…\n更會讓人覺得  杯子設計外面那一層的用意 …",
-      "ts": 1788245564
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Never End",
-      "text": "📆Aug 2026\n大多都臨時 經過或決定要買 所以不常透過線上先預訂\n好佳在 退燒了人 也無需排太久 至於抽獎活動…\n更會讓人覺得  杯子設計外面那一層的用意 …",
-      "ts": 1788245564
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "陌生人",
-      "text": "8月22禮拜6晚上7點半去購買5杯飲料，知道妳們有客人，知道妳們忙，但是服務業該有的熱情還是要有…但是當晚後面在做飲料那位黑色綁頭髮的女生讓我感覺不到服務業該有的熱情，她講話的態度讓我感覺很高冷、很不屑的樣子…不然其他店員的態度都還可以，唯獨我講的這個女生態度不行…",
-      "ts": 1788245519
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "陌生人",
-      "text": "8月22禮拜6晚上7點半去購買5杯飲料，知道妳們有客人，知道妳們忙，但是服務業該有的熱情還是要有…但是當晚後面在做飲料那位黑色綁頭髮的女生讓我感覺不到服務業該有的熱情，她講話的態度讓我感覺很高冷、很不屑的樣子…不然其他店員的態度都還可以，唯獨我講的這個女生態度不行…",
-      "ts": 1788245519
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "阿洳",
-      "text": "感謝 UG 飲料大安店的熱心協助與貼心服務，提供美味飲品並全力配合活動需求，讓本次活動能夠順利進行。感謝你們的支持與用心，為活動增添滿滿的活力與溫暖！",
-      "ts": 1788245337
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "阿洳",
-      "text": "感謝 UG 飲料大安店的熱心協助與貼心服務，提供美味飲品並全力配合活動需求，讓本次活動能夠順利進行。感謝你們的支持與用心，為活動增添滿滿的活力與溫暖！",
-      "ts": 1788245337
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "紅茶.",
-      "text": "蜜桃紅烏龍，無糖微冰，朋友強烈推薦，果肉本身有甜點，如果在加糖，就影響飲品口感，茶喝起來柔順，不會青澀苦味之類~\n嘗試其他飲品，搭配鮮奶類也是增加口感層次！\n蠻愛看貼籤， 前味-中味-後味，詳細解說更讓人了解飲品的一切與體會喝下去帶來的開心🐾\n而且杯子的設計，一次比一次還驚艷帶財似好看欸🌟 …",
-      "ts": 1788245224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "紅茶.",
-      "text": "蜜桃紅烏龍，無糖微冰，朋友強烈推薦，果肉本身有甜點，如果在加糖，就影響飲品口感，茶喝起來柔順，不會青澀苦味之類~\n嘗試其他飲品，搭配鮮奶類也是增加口感層次！\n蠻愛看貼籤， 前味-中味-後味，詳細解說更讓人了解飲品的一切與體會喝下去帶來的開心🐾\n而且杯子的設計，一次比一次還驚艷帶財似好看欸🌟 …",
-      "ts": 1788245224
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "JoJo Hou",
-      "text": "點了「凝綠厚抹鮮奶」試試看，\n（自以為會跟星巴克一樣濃醇）\n沒想到喝起來清清如水， …",
-      "ts": 1788245161
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "JoJo Hou",
-      "text": "點了「凝綠厚抹鮮奶」試試看，\n（自以為會跟星巴克一樣濃醇）\n沒想到喝起來清清如水， …",
-      "ts": 1788245161
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Home TV",
-      "text": "今天點了朱槿普洱茶，真的是太好喝了！\n\n一口氣點了四杯，半糖不甜，而且口感非常好！ …",
-      "ts": 1788245125
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "Home TV",
-      "text": "今天點了朱槿普洱茶，真的是太好喝了！\n\n一口氣點了四杯，半糖不甜，而且口感非常好！ …",
-      "ts": 1788245125
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "張雅品",
-      "text": "下午經過想到之前買的飲料很好喝， 所以特別要過去排隊買一些飲料 ，沒想到這一次的服務人員 在我問他飲料的甜度和鮮奶的成份時，表現得極其不客氣而且沒有耐性， 我終於了解為什麼之前都需要排隊而現在卻沒有任何人在排隊， 產品本身絕對沒有任何問題但是服務的人員，，，，， 態度十分惡劣而且令人覺得噁心",
-      "ts": 1788245072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "張雅品",
-      "text": "下午經過想到之前買的飲料很好喝， 所以特別要過去排隊買一些飲料 ，沒想到這一次的服務人員 在我問他飲料的甜度和鮮奶的成份時，表現得極其不客氣而且沒有耐性， 我終於了解為什麼之前都需要排隊而現在卻沒有任何人在排隊， 產品本身絕對沒有任何問題但是服務的人員，，，，， 態度十分惡劣而且令人覺得噁心",
-      "ts": 1788245072
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "林米娜",
-      "text": "陸續喝了幾次，三窨十五茉的確不錯，奶綠還Ok，單價算高，要領券買才划算，線上點餐後去領滿方便的，門口不好停車。",
-      "ts": 1788245012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "林米娜",
-      "text": "陸續喝了幾次，三窨十五茉的確不錯，奶綠還Ok，單價算高，要領券買才划算，線上點餐後去領滿方便的，門口不好停車。",
-      "ts": 1788245012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "閔一",
-      "text": "桂花清烏龍跟白桃烏龍，桂花味道還有白桃味道都非常重，我覺得重到有點恐怖，不知道是不是天然的？因為我也會去中藥行買桂花煮茶來喝，不管我桂花放再多都煮不太出那個超級濃郁的味道耶，個人心得而已",
-      "ts": 1788245012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "閔一",
-      "text": "桂花清烏龍跟白桃烏龍，桂花味道還有白桃味道都非常重，我覺得重到有點恐怖，不知道是不是天然的？因為我也會去中藥行買桂花煮茶來喝，不管我桂花放再多都煮不太出那個超級濃郁的味道耶，個人心得而已",
-      "ts": 1788245012
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Wu JiaWei",
-      "text": "UG 高雄巨蛋店 位於高雄巨蛋商圈附近，是近年相當受歡迎的手搖飲品牌，以高品質茶葉、茶香濃郁及鮮奶茶系列聞名。\n此次點餐為UG奶茶 三窨十五茉，\n奶味茶味皆頗淡。",
-      "ts": 1788244830
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Huang Chun-yu",
-      "text": "等人潮消退後才來朝聖號稱的網紅名店，包裝勝過實質茶飲，價錢偏高，茶味不濃，鮮奶茶系列必須靠蔗糖提味，飲料裝在環保杯裡，茶喝完了，香味久久不散，不知為什麼。",
-      "ts": 1788244830
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Huang Chun-yu",
-      "text": "等人潮消退後才來朝聖號稱的網紅名店，包裝勝過實質茶飲，價錢偏高，茶味不濃，鮮奶茶系列必須靠蔗糖提味，飲料裝在環保杯裡，茶喝完了，香味久久不散，不知為什麼。",
-      "ts": 1788244830
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 3,
-      "date": "90 天前",
-      "author": "Wu JiaWei",
-      "text": "UG 高雄巨蛋店 位於高雄巨蛋商圈附近，是近年相當受歡迎的手搖飲品牌，以高品質茶葉、茶香濃郁及鮮奶茶系列聞名。\n此次點餐為UG奶茶 三窨十五茉，\n奶味茶味皆頗淡。",
-      "ts": 1788244829
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Varbow Chuang",
-      "text": "❌❌糟糕的服務❌❌\n服務：8/29 20:15晚班短髮女店員亂點餐，擅自把中杯點成大杯，不與客人確認就收費；申請退費的時候還不見人影，不推薦前往。 …",
-      "ts": 1788244717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 1,
-      "date": "90 天前",
-      "author": "Varbow Chuang",
-      "text": "❌❌糟糕的服務❌❌\n服務：8/29 20:15晚班短髮女店員亂點餐，擅自把中杯點成大杯，不與客人確認就收費；申請退費的時候還不見人影，不推薦前往。 …",
-      "ts": 1788244717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "林喬安",
-      "text": "服務一級棒👍就算忙碌也不忘招呼客人\n\nEven though they were busy, they still took the time to greet every customer. …",
-      "ts": 1788244717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 5,
-      "date": "90 天前",
-      "author": "林喬安",
-      "text": "服務一級棒👍就算忙碌也不忘招呼客人\n\nEven though they were busy, they still took the time to greet every customer. …",
-      "ts": 1788244717
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "angela Liao",
-      "text": "這次的消費體驗比較可惜，主要是覺得現場結帳流程和分流可以再加強。 …",
-      "ts": 1788244716
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 4,
-      "date": "90 天前",
-      "author": "angela Liao",
-      "text": "這次的消費體驗比較可惜，主要是覺得現場結帳流程和分流可以再加強。 …",
-      "ts": 1788244716
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 2,
-      "date": "90 天前",
-      "author": "HsiaoMei Hsu",
-      "text": "喜歡他們家的飲品，但今天ㄧ女店員把我的飲料放進飲料封口機時是用丟的，飲品整個噴濺出來不少，還嘻笑，是旁邊男店員拿起幫忙擦拭杯身後才給顧客，看了有些不開心",
-      "ts": 1788244716
-    },
-    {
-      "store": "UG信義虎林店",
-      "stars": 2,
-      "date": "90 天前",
-      "author": "HsiaoMei Hsu",
-      "text": "喜歡他們家的飲品，但今天ㄧ女店員把我的飲料放進飲料封口機時是用丟的，飲品整個噴濺出來不少，還嘻笑，是旁邊男店員拿起幫忙擦拭杯身後才給顧客，看了有些不開心",
-      "ts": 1788244716
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "SeaFood Father",
-      "text": "今日再訪，品質依舊很棒，服務與取餐動線也很優秀。新口味白桃烏龍UG奶茶好喝。新款杯身很好看還可以刮開杯身抽獎，很用心。\n推薦三窨十五茉UG奶茶與招牌315+低卡紅烏龍茶凍，三分糖或至少一分糖，口感比較優。\n可以電子支付，電子發票載具，Ocard會員集點。",
-      "ts": 1785654320
-    },
-    {
-      "store": "UG站前南陽店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "SeaFood Father",
-      "text": "今日再訪，品質依舊很棒，服務與取餐動線也很優秀。新口味白桃烏龍UG奶茶好喝。新款杯身很好看還可以刮開杯身抽獎，很用心。\n推薦三窨十五茉UG奶茶與招牌315+低卡紅烏龍茶凍，三分糖或至少一分糖，口感比較優。\n可以電子支付，電子發票載具，Ocard會員集點。",
-      "ts": 1785654320
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "許芯潔",
-      "text": "這活動是騙人的嗎？🤣買8杯沒中半個\n還是我明天就要當五吉郎 …",
-      "ts": 1785654234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "許芯潔",
-      "text": "這活動是騙人的嗎？🤣買8杯沒中半個\n還是我明天就要當五吉郎 …",
-      "ts": 1785654234
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "愛睏喵",
-      "text": "店員體貼親切，櫃檯有可愛甜美的小妹妹跟細心的帥哥\n看著帥哥細心又小心的製作雲頂，喝起來肯定很好喝👍🏻 …",
-      "ts": 1785654222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "愛睏喵",
-      "text": "店員體貼親切，櫃檯有可愛甜美的小妹妹跟細心的帥哥\n看著帥哥細心又小心的製作雲頂，喝起來肯定很好喝👍🏻 …",
-      "ts": 1785654222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Eva",
-      "text": "三窨十五茉好喝\n茶香、花香完美融合喝起來很順，推薦",
-      "ts": 1785654222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Eva",
-      "text": "三窨十五茉好喝\n茶香、花香完美融合喝起來很順，推薦",
-      "ts": 1785654222
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 4,
-      "date": "120 天前",
-      "author": "Lulu Wu",
-      "text": "UG終於開來虎尾啦🎉🎉🎉\n再也不用去斗六時才能購買囉👏👏👏\n今天終於有時間來嚐鮮啦，剛好有優惠卷就買了兩杯桂花輕烏龍來喝啦🥤🥤🥤\n不過不得不說虎尾店比斗六店小ㄟ🤣🤣🤣 …",
-      "ts": 1785654135
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 4,
-      "date": "120 天前",
-      "author": "Lulu Wu",
-      "text": "UG終於開來虎尾啦🎉🎉🎉\n再也不用去斗六時才能購買囉👏👏👏\n今天終於有時間來嚐鮮啦，剛好有優惠卷就買了兩杯桂花輕烏龍來喝啦🥤🥤🥤\n不過不得不說虎尾店比斗六店小ㄟ🤣🤣🤣 …",
-      "ts": 1785654135
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "郭小葵",
-      "text": "115.7.16下午三點多來到這家門市買飲料🥤發現竟然不用等耶💕點了一杯朱槿🌺普洱茶，之前都是普洱菊花茶，沒看過朱槿花的風味，喝一口直接愛上💘耶，扶桑花了花香味真迷人😍 …",
-      "ts": 1785654071
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "郭小葵",
-      "text": "115.7.16下午三點多來到這家門市買飲料🥤發現竟然不用等耶💕點了一杯朱槿🌺普洱茶，之前都是普洱菊花茶，沒看過朱槿花的風味，喝一口直接愛上💘耶，扶桑花了花香味真迷人😍 …",
-      "ts": 1785654071
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 4,
-      "date": "120 天前",
-      "author": "芒果",
-      "text": "人員服務不錯，但茶就可能看個人口味了，這杯的桂花非常淡烏龍也是",
-      "ts": 1785654027
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 4,
-      "date": "120 天前",
-      "author": "芒果",
-      "text": "人員服務不錯，但茶就可能看個人口味了，這杯的桂花非常淡烏龍也是",
-      "ts": 1785654027
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Yi chieh Lin",
-      "text": "買兩杯都超好喝，茶味很香，員工服務態度也100分👍🏻會想再來 …",
-      "ts": 1785653923
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Yi chieh Lin",
-      "text": "買兩杯都超好喝，茶味很香，員工服務態度也100分👍🏻會想再來 …",
-      "ts": 1785653923
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 3,
-      "date": "120 天前",
-      "author": "Tsai Hsiao",
-      "text": "貴店櫃檯店員真的很厭世耶\n報會員電話重複了好幾次，店員自己邊整理東西邊聽客人說話，輸入錯誤直接一直大嘆氣不耐煩（！？） …",
-      "ts": 1785653844
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 3,
-      "date": "120 天前",
-      "author": "Tsai Hsiao",
-      "text": "貴店櫃檯店員真的很厭世耶\n報會員電話重複了好幾次，店員自己邊整理東西邊聽客人說話，輸入錯誤直接一直大嘆氣不耐煩（！？） …",
-      "ts": 1785653844
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "迷茫阿貓",
-      "text": "生理期的女孩碎了 ，客人點熱的你給我冰的，你故意的嗎？裡面也沒啥客人喔，好樣的 痛上加痛是吧？",
-      "ts": 1785653731
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "迷茫阿貓",
-      "text": "生理期的女孩碎了 ，客人點熱的你給我冰的，你故意的嗎？裡面也沒啥客人喔，好樣的 痛上加痛是吧？",
-      "ts": 1785653731
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "何何",
-      "text": "東西好喝服務態度也好 還畫了可愛的貓咪 🐱 …",
-      "ts": 1785653701
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "何何",
-      "text": "東西好喝服務態度也好 還畫了可愛的貓咪 🐱 …",
-      "ts": 1785653701
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "黃足琴",
-      "text": "包裝超美 很有質感\n\n外送速度快 服務很好 …",
-      "ts": 1785653678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "黃足琴",
-      "text": "包裝超美 很有質感\n\n外送速度快 服務很好 …",
-      "ts": 1785653678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "翁明生",
-      "text": "新品白桃烏龍系列好好喝👍杯子也好美😍還可以抽獎超級👍抽中免費一杯👍👍👍 …",
-      "ts": 1785653678
-    },
-    {
-      "store": "UG苗栗頭份店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "翁明生",
-      "text": "新品白桃烏龍系列好好喝👍杯子也好美😍還可以抽獎超級👍抽中免費一杯👍👍👍 …",
-      "ts": 1785653678
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "XING",
-      "text": "20206/07/10 下午一點左右，櫃檯點餐的女店員服務態度很差耶，語氣非常不耐煩，不應該把情緒帶給下一位客人吧。",
-      "ts": 1785653633
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "XING",
-      "text": "20206/07/10 下午一點左右，櫃檯點餐的女店員服務態度很差耶，語氣非常不耐煩，不應該把情緒帶給下一位客人吧。",
-      "ts": 1785653633
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "李宜霏",
-      "text": "一顆星都不想給！今天下午來買飲料，點了四杯（兩杯蜜桃紅烏龍、兩杯白陶烏龍UG奶茶加茶凍），原本應該是 340 元，結果結帳被收了 350 元。當下沒拿到保冷袋，特地回櫃檯跟店員確認是不是有算到袋子的錢，店員態度超級爛，直接口氣很不客氣地說「沒有」，連確認明細都不願意。回來看網路菜單才知道，明明就是多收了 10 …",
-      "ts": 1785653564
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "李宜霏",
-      "text": "一顆星都不想給！今天下午來買飲料，點了四杯（兩杯蜜桃紅烏龍、兩杯白陶烏龍UG奶茶加茶凍），原本應該是 340 元，結果結帳被收了 350 元。當下沒拿到保冷袋，特地回櫃檯跟店員確認是不是有算到袋子的錢，店員態度超級爛，直接口氣很不客氣地說「沒有」，連確認明細都不願意。回來看網路菜單才知道，明明就是多收了 10 …",
-      "ts": 1785653564
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Jennifer Lee",
-      "text": "2025.10.25北平也有UG了，可以加入line先線上點餐。推薦茉綠，聞起來喝起來都很有茉莉味。加入會員有贈優惠卷。2025.11.06研選純茶5款我覺得都很不錯。",
-      "ts": 1785653481
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Jennifer Lee",
-      "text": "2025.10.25北平也有UG了，可以加入line先線上點餐。推薦茉綠，聞起來喝起來都很有茉莉味。加入會員有贈優惠卷。2025.11.06研選純茶5款我覺得都很不錯。",
-      "ts": 1785653481
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Ssu yu Wu",
-      "text": "每次必買 新喝起來口感非常像\n飲冰室茶集的奶綠 國小時常喝的\n味道及像 …",
-      "ts": 1785653451
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Ssu yu Wu",
-      "text": "每次必買 新喝起來口感非常像\n飲冰室茶集的奶綠 國小時常喝的\n味道及像 …",
-      "ts": 1785653451
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "Chl 1131",
-      "text": "沒有人排隊，點了大概三分鐘拿到餐點\n味道很一般，沒有網路上說的那麼誇張好喝\n就是一班的茉莉奶綠",
-      "ts": 1785653451
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "Chl 1131",
-      "text": "沒有人排隊，點了大概三分鐘拿到餐點\n味道很一般，沒有網路上說的那麼誇張好喝\n就是一班的茉莉奶綠",
-      "ts": 1785653451
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "潘佩吟",
-      "text": "颱風天來買飲料剛好遇到是店長上班 很熱情推薦我喝雲頂茶花紅烏龍！茶很清香 奶蓋也不會太膩 搭配起來很好喝！雲頂上面有加堅果 超級加分 不一樣的口感",
-      "ts": 1785653337
-    },
-    {
-      "store": "UG台北大安店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "潘佩吟",
-      "text": "颱風天來買飲料剛好遇到是店長上班 很熱情推薦我喝雲頂茶花紅烏龍！茶很清香 奶蓋也不會太膩 搭配起來很好喝！雲頂上面有加堅果 超級加分 不一樣的口感",
-      "ts": 1785653337
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "燕虞菲",
-      "text": "第一次來到這家Ug,對於店員真的無言，因為騎很久的車，又剛好手剛剛碰了髒東西黏黏的，手很髒，買了兩杯純茶（想等等送朋友喝），ㄧ杯我有帶杯子⋯女店員說我沒有幫人家拿杯子蓋喔～我說麻煩她拿一下，她也不行⋯明明都很開心沒事跟旁邊男店員聊天說地，幫我開一下杯子都沒辦法（不然也可以遞給男店員拿啊）⋯消費者從外面來，手如果是髒的還要人家自己拆杯蓋真的服務很糟欸（如果你們怕弄壞，也可以先說去的消費者同意啊），直接強硬說不行 我沒辦法沒這個服務⋯我也是無言了，現在店員都是這樣的嗎？比起上次在另一家店，店員笑容說好，那我幫妳～～～真的天差地別，不禁要給這家分店一個差",
-      "ts": 1785653307
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "燕虞菲",
-      "text": "第一次來到這家Ug,對於店員真的無言，因為騎很久的車，又剛好手剛剛碰了髒東西黏黏的，手很髒，買了兩杯純茶（想等等送朋友喝），ㄧ杯我有帶杯子⋯女店員說我沒有幫人家拿杯子蓋喔～我說麻煩她拿一下，她也不行⋯明明都很開心沒事跟旁邊男店員聊天說地，幫我開一下杯子都沒辦法（不然也可以遞給男店員拿啊）⋯消費者從外面來，手如果是髒的還要人家自己拆杯蓋真的服務很糟欸（如果你們怕弄壞，也可以先說去的消費者同意啊），直接強硬說不行 我沒辦法沒這個服務⋯我也是無言了，現在店員都是這樣的嗎？比起上次在另一家店，店員笑容說好，那我幫妳～～～真的天差地別，不禁要給這家分店一個差",
-      "ts": 1785653307
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "Chun",
-      "text": "沒有點過一家飲料店去冰是八分滿！？！以為封膜加蓋客人就不會發現嗎？！！感覺超級差的。",
-      "ts": 1785653307
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "Chun",
-      "text": "沒有點過一家飲料店去冰是八分滿！？！以為封膜加蓋客人就不會發現嗎？！！感覺超級差的。",
-      "ts": 1785653307
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 2,
-      "date": "120 天前",
-      "author": "噴射機真男人",
-      "text": "沒有按照營業時間開門詢問可以點餐嗎 還態度很不好的說「可以等一下嗎⋯⋯」 剛剛還有同仁跑出來說 我們現在只有純茶 其他的都沒有 還說要十點才能開 也不能電話點餐… 真的不懂十點也沒開門 而且還沒有穿制服.  我明明是針對營業時間到都沒有開門，卻不敢多做回應超過了還沒開門，還叫我們不應該詢問卻不敢回覆此問題 現在是挑想要回覆的回覆就好？",
-      "ts": 1785653304
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 2,
-      "date": "120 天前",
-      "author": "噴射機真男人",
-      "text": "沒有按照營業時間開門詢問可以點餐嗎 還態度很不好的說「可以等一下嗎⋯⋯」 剛剛還有同仁跑出來說 我們現在只有純茶 其他的都沒有 還說要十點才能開 也不能電話點餐… 真的不懂十點也沒開門 而且還沒有穿制服.  我明明是針對營業時間到都沒有開門，卻不敢多做回應超過了還沒開門，還叫我們不應該詢問卻不敢回覆此問題 現在是挑想要回覆的回覆就好？",
-      "ts": 1785653304
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "戴淑蓉",
-      "text": "訂線上自取，到門市進去跟人員說要取單，人員告知飲料製作好在旁邊自己找，到旁邊櫃子要自己裝袋時，因有自備“UG保冷袋”，但沒有紙杯架，且櫃子旁邊就直接放一堆杯架（就放在飲料旁邊），上面也沒寫說杯架要付費，就拿了一個，人員過了一下子才告知說，杯架要付費.... …",
-      "ts": 1785653253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 1,
-      "date": "120 天前",
-      "author": "戴淑蓉",
-      "text": "訂線上自取，到門市進去跟人員說要取單，人員告知飲料製作好在旁邊自己找，到旁邊櫃子要自己裝袋時，因有自備“UG保冷袋”，但沒有紙杯架，且櫃子旁邊就直接放一堆杯架（就放在飲料旁邊），上面也沒寫說杯架要付費，就拿了一個，人員過了一下子才告知說，杯架要付費.... …",
-      "ts": 1785653253
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Joyce",
-      "text": "中午11點前，點飲料製作超神速，好像3分鐘就好了，點的是十五茉鮮奶茶，無冰無糖，有著淡淡花香奶香，好喝",
-      "ts": 1785653126
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 5,
-      "date": "120 天前",
-      "author": "Joyce",
-      "text": "中午11點前，點飲料製作超神速，好像3分鐘就好了，點的是十五茉鮮奶茶，無冰無糖，有著淡淡花香奶香，好喝",
-      "ts": 1785653126
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 3,
-      "date": "120 天前",
-      "author": "yachi p",
-      "text": "2025.06\n剛開幕要等很久，新加入會員有優惠券\n飲料做好後放在一旁，但當時店員也忙不過來，基本上就是看自己的號碼拿了就走，完全沒有人會多加檢核⋯⋯\n跟風喝個新鮮感，自此以後也很少回購",
-      "ts": 1785652944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 3,
-      "date": "120 天前",
-      "author": "yachi p",
-      "text": "2025.06\n剛開幕要等很久，新加入會員有優惠券\n飲料做好後放在一旁，但當時店員也忙不過來，基本上就是看自己的號碼拿了就走，完全沒有人會多加檢核⋯⋯\n跟風喝個新鮮感，自此以後也很少回購",
-      "ts": 1785652944
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 2,
-      "date": "120 天前",
-      "author": "daniel chien",
-      "text": "飲料好喝但是用你們特殊的吸管很難喝，一直會被茶渣堵塞住吸管很煩。",
-      "ts": 1785652717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 2,
-      "date": "120 天前",
-      "author": "daniel chien",
-      "text": "飲料好喝但是用你們特殊的吸管很難喝，一直會被茶渣堵塞住吸管很煩。",
-      "ts": 1785652717
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "kelly chen",
-      "text": "用手機line訂飲料，時間到直接取餐，超方便👍，完全不用等。 …",
-      "ts": 1783062446
-    },
-    {
-      "store": "UG宜蘭礁溪店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "kelly chen",
-      "text": "用手機line訂飲料，時間到直接取餐，超方便👍，完全不用等。 …",
-      "ts": 1783062446
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "阿銘",
-      "text": "天啊‼️是我的味蕾出問題了嗎？為何這杯茶花紅烏龍完全沒有茶花味！這是我喝過那麼多次UG最難喝的一次！！",
-      "ts": 1783062426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "阿銘",
-      "text": "天啊‼️是我的味蕾出問題了嗎？為何這杯茶花紅烏龍完全沒有茶花味！這是我喝過那麼多次UG最難喝的一次！！",
-      "ts": 1783062426
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Nazia",
-      "text": "很好喝耶！茶味超足🍵\n店內的裝潢也很不錯\n而且杯子袋子也都很漂亮（可能成本就在這🥲） …",
-      "ts": 1783062382
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Nazia",
-      "text": "很好喝耶！茶味超足🍵\n店內的裝潢也很不錯\n而且杯子袋子也都很漂亮（可能成本就在這🥲） …",
-      "ts": 1783062382
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 3,
-      "date": "150 天前",
-      "author": "黃昱騰",
-      "text": "這價位的飲料喝起來普\n買五杯每杯都少裝這麼多\n有點誇張了吧==",
-      "ts": 1783062269
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 3,
-      "date": "150 天前",
-      "author": "黃昱騰",
-      "text": "這價位的飲料喝起來普\n買五杯每杯都少裝這麼多\n有點誇張了吧==",
-      "ts": 1783062269
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "鐘湘詠",
-      "text": "剛開幕服務態度很好\n但人太多冷氣不夠冷哈哈\n辛苦濱山店的員工\n每天要忙到下班累累加油喔！",
-      "ts": 1783062269
-    },
-    {
-      "store": "UG高雄鳳山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "鐘湘詠",
-      "text": "剛開幕服務態度很好\n但人太多冷氣不夠冷哈哈\n辛苦濱山店的員工\n每天要忙到下班累累加油喔！",
-      "ts": 1783062269
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Chihling Hsu",
-      "text": "飲料好喝🥤\n男店員服務態度親切\n包裝提袋都很漂亮😻 …",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Chihling Hsu",
-      "text": "飲料好喝🥤\n男店員服務態度親切\n包裝提袋都很漂亮😻 …",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "蘇昱珉",
-      "text": "買9杯，想分開裝確不行，一袋裝五杯一袋裝4杯，裝第五杯的受擠壓…\n新開幕…送保冰袋是美意～\n但…有需求時，可以滿足一下嗎…謝謝您們～辛苦了",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "蘇昱珉",
-      "text": "買9杯，想分開裝確不行，一袋裝五杯一袋裝4杯，裝第五杯的受擠壓…\n新開幕…送保冰袋是美意～\n但…有需求時，可以滿足一下嗎…謝謝您們～辛苦了",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "萱（Shuan）",
-      "text": "點熱的做冰的…下雨天真的懶的騎車回去換…\n\n謝謝店長回覆～還是很好喝沒事😆\n會再去買的🧡 …",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG桃園龍潭店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "萱（Shuan）",
-      "text": "點熱的做冰的…下雨天真的懶的騎車回去換…\n\n謝謝店長回覆～還是很好喝沒事😆\n會再去買的🧡 …",
-      "ts": 1783062234
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "李宛璇",
-      "text": "飲料好喝帶米香芋香及茶香，很特別，有機會再試試其它口味，支持新店家，推薦~🥰 …",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "李宛璇",
-      "text": "飲料好喝帶米香芋香及茶香，很特別，有機會再試試其它口味，支持新店家，推薦~🥰 …",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "呱呱呱",
-      "text": "服務員姊姊人超級好，特別為他寫評論！！真的超好喝，我們昨天快五點去排了20分鐘，但真的很好喝而且袋子好好看！",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "呱呱呱",
-      "text": "服務員姊姊人超級好，特別為他寫評論！！真的超好喝，我們昨天快五點去排了20分鐘，但真的很好喝而且袋子好好看！",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "天心",
-      "text": "店家生意好所以外帶多杯有不小心用錯，其餘都很不錯，飲料好喝",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG花蓮中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "天心",
-      "text": "店家生意好所以外帶多杯有不小心用錯，其餘都很不錯，飲料好喝",
-      "ts": 1783062222
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Tina",
-      "text": "開幕活動買一送一純茶到5/30\n建議大家～\n可以直接掃碼加入UG會員 …",
-      "ts": 1783062199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Tina",
-      "text": "開幕活動買一送一純茶到5/30\n建議大家～\n可以直接掃碼加入UG會員 …",
-      "ts": 1783062199
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "游彼得",
-      "text": "老闆親力親為，年輕又帥又有禮貌，服務態度超好，大家都來買看看！\n\n但身為老同學來敝鄉下開店也沒先通知一聲，不太厚道吧🙂 …",
-      "ts": 1783062138
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "游彼得",
-      "text": "老闆親力親為，年輕又帥又有禮貌，服務態度超好，大家都來買看看！\n\n但身為老同學來敝鄉下開店也沒先通知一聲，不太厚道吧🙂 …",
-      "ts": 1783062138
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "王韻筑",
-      "text": "店內空間很明亮舒服，店員很漂亮態度也很親切，點餐速度也不會等太久，飲料也很好喔🫶 …",
-      "ts": 1783062135
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "王韻筑",
-      "text": "店內空間很明亮舒服，店員很漂亮態度也很親切，點餐速度也不會等太久，飲料也很好喔🫶 …",
-      "ts": 1783062135
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Alan Tseng",
-      "text": "茶香四溢，不甜好吃，服務不錯👍 …",
-      "ts": 1783062039
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Alan Tseng",
-      "text": "茶香四溢，不甜好吃，服務不錯👍 …",
-      "ts": 1783062039
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "805_ CHH_",
-      "text": "店員服務態度很好 很用心的推薦 以及分享有什麼會員優惠 茶也很好喝 很值得嚐鮮看看～～",
-      "ts": 1783062027
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "805_ CHH_",
-      "text": "店員服務態度很好 很用心的推薦 以及分享有什麼會員優惠 茶也很好喝 很值得嚐鮮看看～～",
-      "ts": 1783062027
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "張魚芳",
-      "text": "服務很好\n有一位可愛的店員\n幫我用的奶蓋⋯好美😍 …",
-      "ts": 1783061880
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "張魚芳",
-      "text": "服務很好\n有一位可愛的店員\n幫我用的奶蓋⋯好美😍 …",
-      "ts": 1783061880
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 3,
-      "date": "150 天前",
-      "author": "綺綺",
-      "text": "好苦⋯⋯⋯⋯好難喝\n跟其他分店的味道不一樣⋯⋯",
-      "ts": 1783061880
-    },
-    {
-      "store": "UG基隆廟口店",
-      "stars": 3,
-      "date": "150 天前",
-      "author": "綺綺",
-      "text": "好苦⋯⋯⋯⋯好難喝\n跟其他分店的味道不一樣⋯⋯",
-      "ts": 1783061880
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "wangwang gold",
-      "text": "環境乾淨明亮\n\n點了三窨十五茉鮮奶茶 …",
-      "ts": 1783061845
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "wangwang gold",
-      "text": "環境乾淨明亮\n\n點了三窨十五茉鮮奶茶 …",
-      "ts": 1783061845
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "呂育昇",
-      "text": "飲料好喝👍\n環境乾淨、服務品質非常滿意 大推！ …",
-      "ts": 1783061844
-    },
-    {
-      "store": "UG台中豐原店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "呂育昇",
-      "text": "飲料好喝👍\n環境乾淨、服務品質非常滿意 大推！ …",
-      "ts": 1783061844
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "Cheese Maker",
-      "text": "很失望 點了「無糖」飲料 生日買一送一\n店員完全沒有提醒或是告知飲料本身有加桃子果醬等等 我喝起來是正常甜度超甜😭喝不下去\n可以理解飲料有本身調味但是至少先告知 我可以少加或是不添加果醬 超甜 浪費倒掉了 …",
-      "ts": 1783061810
-    },
-    {
-      "store": "UG台中黎明店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "Cheese Maker",
-      "text": "很失望 點了「無糖」飲料 生日買一送一\n店員完全沒有提醒或是告知飲料本身有加桃子果醬等等 我喝起來是正常甜度超甜😭喝不下去\n可以理解飲料有本身調味但是至少先告知 我可以少加或是不添加果醬 超甜 浪費倒掉了 …",
-      "ts": 1783061810
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "翎渝",
-      "text": "店內整體氛圍超級好❤️\n個人本身沒有喝飲料習慣，因為盆油關係認識了UG喝一次直接回不去💕\n茶的平衡發散的清香感，會讓人整天好心情！ …",
-      "ts": 1783061752
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "翎渝",
-      "text": "店內整體氛圍超級好❤️\n個人本身沒有喝飲料習慣，因為盆油關係認識了UG喝一次直接回不去💕\n茶的平衡發散的清香感，會讓人整天好心情！ …",
-      "ts": 1783061752
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "ZI-QIAN LIANG",
-      "text": "雖然飲料比較貴一點！但是店員很可愛，介紹很有很耐心！服務又很好！難得東海的店員服務這麼好👍 …",
-      "ts": 1783061702
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "ZI-QIAN LIANG",
-      "text": "雖然飲料比較貴一點！但是店員很可愛，介紹很有很耐心！服務又很好！難得東海的店員服務這麼好👍 …",
-      "ts": 1783061702
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 2,
-      "date": "150 天前",
-      "author": "Aster",
-      "text": "服務好\n但茶不行❌苦澀 沒有茉莉花香",
-      "ts": 1783061633
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 2,
-      "date": "150 天前",
-      "author": "Aster",
-      "text": "服務好\n但茶不行❌苦澀 沒有茉莉花香",
-      "ts": 1783061633
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "彰化大美女",
-      "text": "杯底破掉…幸好重要東西沒濕\n但店員服務很好，小可惜",
-      "ts": 1783061519
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "彰化大美女",
-      "text": "杯底破掉…幸好重要東西沒濕\n但店員服務很好，小可惜",
-      "ts": 1783061519
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Y.Y. L.",
-      "text": "一早經過搶先入店喝「茉窨極抺」，無糖冰不能調，店員推薦加一點奶精味道更濃厚，果然好喝，不會苦，又有抺茶味，奶味也不淡，融合在這杯裡味道各有奇特。",
-      "ts": 1783061519
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "Y.Y. L.",
-      "text": "一早經過搶先入店喝「茉窨極抺」，無糖冰不能調，店員推薦加一點奶精味道更濃厚，果然好喝，不會苦，又有抺茶味，奶味也不淡，融合在這杯裡味道各有奇特。",
-      "ts": 1783061519
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 2,
-      "date": "150 天前",
-      "author": "Syuan",
-      "text": "買很多次朱槿普洱鮮奶茶3分糖微冰\n這次在店內外帶，約2分鐘內喝第一口覺得偏淡，味道和以往不太一樣，折返回去請店員調整，但店員說他們的糖是按機器的所以不可能沒有甜、冰塊的部分都是正常的量沒有太多或太少，還有特地調監視器出來證明自己的SOP步驟正確。 …",
-      "ts": 1783061481
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 2,
-      "date": "150 天前",
-      "author": "Syuan",
-      "text": "買很多次朱槿普洱鮮奶茶3分糖微冰\n這次在店內外帶，約2分鐘內喝第一口覺得偏淡，味道和以往不太一樣，折返回去請店員調整，但店員說他們的糖是按機器的所以不可能沒有甜、冰塊的部分都是正常的量沒有太多或太少，還有特地調監視器出來證明自己的SOP步驟正確。 …",
-      "ts": 1783061481
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "李偉銘",
-      "text": "人超級好店員（中間黑色口罩收傘店員）\n6/14 下午4點35分下大雨\n我妹下車拿三杯飲料 …",
-      "ts": 1783061421
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "李偉銘",
-      "text": "人超級好店員（中間黑色口罩收傘店員）\n6/14 下午4點35分下大雨\n我妹下車拿三杯飲料 …",
-      "ts": 1783061421
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "筠峰林",
-      "text": "這樣叫微冰\n一杯飲料60塊 真的要賺成那樣\n連一點茶水都要貪\n受教了 不會再去了",
-      "ts": 1783061373
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "筠峰林",
-      "text": "這樣叫微冰\n一杯飲料60塊 真的要賺成那樣\n連一點茶水都要貪\n受教了 不會再去了",
-      "ts": 1783061373
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "主角光環",
-      "text": "哇第一次喝到這麼難喝的奶綠這個十五茉茶味是苦的根本喝不出鮮奶的香味喝不到一半直接丟了，上次點奶蓋他們家奶蓋又油又膩，撒了堅果做的很漂亮又如何味道糟透了，也是沒喝完就丟",
-      "ts": 1783061253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 1,
-      "date": "150 天前",
-      "author": "主角光環",
-      "text": "哇第一次喝到這麼難喝的奶綠這個十五茉茶味是苦的根本喝不出鮮奶的香味喝不到一半直接丟了，上次點奶蓋他們家奶蓋又油又膩，撒了堅果做的很漂亮又如何味道糟透了，也是沒喝完就丟",
-      "ts": 1783061253
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "Matcha",
-      "text": "第一次體驗，覺得飲料整體味道有點太甜了。",
-      "ts": 1783061072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "Matcha",
-      "text": "第一次體驗，覺得飲料整體味道有點太甜了。",
-      "ts": 1783061072
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "黃敏惠",
-      "text": "開幕大概1.2個月，生意很好，每次經過都有排隊人潮。\n上網爬文是說茶花紅烏龍很推，\n我們買了四杯的鮮奶茶， …",
-      "ts": 1783061012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "黃敏惠",
-      "text": "開幕大概1.2個月，生意很好，每次經過都有排隊人潮。\n上網爬文是說茶花紅烏龍很推，\n我們買了四杯的鮮奶茶， …",
-      "ts": 1783061012
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "榛榛",
-      "text": "⭐️謝謝店家讓姨媽來的我這麼晚還能喝到熱熱的飲料，這是第二次購買，第一次買ug是買給朋友喝的，就很喜歡他們的袋子！❤️真的是很高級很安心，外送特別友好，自己也喝到了！真的好喝，對於飲料很挑惕的我，喝完很喜歡，看到評論有人說吸管設計不行，對於愛咬吸管加喜歡在車上喝飲料，這種設計非常適合我們的這種人💕吸管永遠不會爛爛的而且開口也衛生非常多！杯子的設計也超適合我常常不小心戳太大力導致紙膜的洞太大！😂😂😂\n推薦大家購買👍🏻👍🏻👍🏻👍🏻👍🏻 …",
-      "ts": 1783060913
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "150 天前",
-      "author": "榛榛",
-      "text": "⭐️謝謝店家讓姨媽來的我這麼晚還能喝到熱熱的飲料，這是第二次購買，第一次買ug是買給朋友喝的，就很喜歡他們的袋子！❤️真的是很高級很安心，外送特別友好，自己也喝到了！真的好喝，對於飲料很挑惕的我，喝完很喜歡，看到評論有人說吸管設計不行，對於愛咬吸管加喜歡在車上喝飲料，這種設計非常適合我們的這種人💕吸管永遠不會爛爛的而且開口也衛生非常多！杯子的設計也超適合我常常不小心戳太大力導致紙膜的洞太大！😂😂😂\n推薦大家購買👍🏻👍🏻👍🏻👍🏻👍🏻 …",
-      "ts": 1783060913
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "白豆漿",
-      "text": "茶飲、店面設計、杯身和提袋都很有質感，服務態度也很親切。\n不過提袋需要另外加購 10 元，雖然袋子設計漂亮，但還是覺得有點小小扣分。🍃🧋✨ …",
-      "ts": 1783060830
-    },
-    {
-      "store": "UG高雄巨蛋店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "白豆漿",
-      "text": "茶飲、店面設計、杯身和提袋都很有質感，服務態度也很親切。\n不過提袋需要另外加購 10 元，雖然袋子設計漂亮，但還是覺得有點小小扣分。🍃🧋✨ …",
-      "ts": 1783060830
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "destroy",
-      "text": "平日生意也還不錯，點了茶花紅烏龍，味道就是想像中的感覺，少了點驚艷，整體質感還算不錯！",
-      "ts": 1783060800
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 4,
-      "date": "150 天前",
-      "author": "destroy",
-      "text": "平日生意也還不錯，點了茶花紅烏龍，味道就是想像中的感覺，少了點驚艷，整體質感還算不錯！",
-      "ts": 1783060800
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Twiz",
-      "text": "（2025/11/4）\n不知道是不是因為吸管形狀的關係，喝起來很像對岸的霸王茶姬。買二杯附的袋子挺精美。",
-      "ts": 1780470480
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Twiz",
-      "text": "（2025/11/4）\n不知道是不是因為吸管形狀的關係，喝起來很像對岸的霸王茶姬。買二杯附的袋子挺精美。",
-      "ts": 1780470480
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "孫凱晨",
-      "text": "約莫15:30左右前往消費，給餐金髮的女服務人員親切講解活動優惠資訊，相當貼心友善！整體環境很不錯舒適，飲品也好喝且快速！期待抹茶再次回歸！",
-      "ts": 1780470480
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "孫凱晨",
-      "text": "約莫15:30左右前往消費，給餐金髮的女服務人員親切講解活動優惠資訊，相當貼心友善！整體環境很不錯舒適，飲品也好喝且快速！期待抹茶再次回歸！",
-      "ts": 1780470480
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "Chloe",
-      "text": "點了半糖的茉香奶茶，沒有特別驚艷，茶香奶香順口，一下就喝完\nApp點餐第一次折5元\n之後有累積點數一樣可以折點",
-      "ts": 1780470426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "Chloe",
-      "text": "點了半糖的茉香奶茶，沒有特別驚艷，茶香奶香順口，一下就喝完\nApp點餐第一次折5元\n之後有累積點數一樣可以折點",
-      "ts": 1780470426
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "Peru Ho",
-      "text": "點了十五茉微糖微冰，竟然跟我昨天在中壢新生路上點同杯喝到的味道不一樣！！！這裡味道偏淡，總覺得少了茉莉花香味，好失望🥲（我自認是味覺非常敏銳的人，身邊朋友喝了幾口也這樣覺得，表示不是只有我這樣感覺） …",
-      "ts": 1780470332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "Peru Ho",
-      "text": "點了十五茉微糖微冰，竟然跟我昨天在中壢新生路上點同杯喝到的味道不一樣！！！這裡味道偏淡，總覺得少了茉莉花香味，好失望🥲（我自認是味覺非常敏銳的人，身邊朋友喝了幾口也這樣覺得，表示不是只有我這樣感覺） …",
-      "ts": 1780470332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "黃佳祥",
-      "text": "第一次喝UG飲料都蠻好喝，最近新出馥桂保庇茶非常好喝，而且是期間限量發售。值得推薦",
-      "ts": 1780470332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "黃佳祥",
-      "text": "第一次喝UG飲料都蠻好喝，最近新出馥桂保庇茶非常好喝，而且是期間限量發售。值得推薦",
-      "ts": 1780470332
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "鹿鹿",
-      "text": "店員友善、客氣，環境不錯，有冷氣等飲料很舒服👍🏻店裡播告五人的歌，喜歡～～ …",
-      "ts": 1780470199
-    },
-    {
-      "store": "UG新竹新豐店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "鹿鹿",
-      "text": "店員友善、客氣，環境不錯，有冷氣等飲料很舒服👍🏻店裡播告五人的歌，喜歡～～ …",
-      "ts": 1780470199
-    },
-    {
-      "store": "UG台中大甲店",
+      "store": "UG遠東GARDEN CITY大巨蛋店",
       "stars": 3,
       "date": "180 天前",
-      "author": "美滿阿姨",
-      "text": "排隊20分鐘到真的沒有想像中的那麼好\n真的要加油\n很多年輕人都是跟風 …",
-      "ts": 1780470140
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 3,
-      "date": "180 天前",
-      "author": "美滿阿姨",
-      "text": "排隊20分鐘到真的沒有想像中的那麼好\n真的要加油\n很多年輕人都是跟風 …",
-      "ts": 1780470140
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "風之旅人",
-      "text": "誠意十足，生意興隆，前幾天經過，問甚麼時候營業，小伙子說星期三，隨即送了一杯飲料，真好喝，開慕又來排了買了",
-      "ts": 1780470138
-    },
-    {
-      "store": "UG樹林中山店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "風之旅人",
-      "text": "誠意十足，生意興隆，前幾天經過，問甚麼時候營業，小伙子說星期三，隨即送了一杯飲料，真好喝，開慕又來排了買了",
-      "ts": 1780470138
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "陶樂絲",
-      "text": "飲料好喝，店員動作很快，服務態度良好",
-      "ts": 1780470135
-    },
-    {
-      "store": "UG虎尾林森店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "陶樂絲",
-      "text": "飲料好喝，店員動作很快，服務態度良好",
-      "ts": 1780470135
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "澎湖夏艷",
-      "text": "太平這裡開了間新店UG …",
-      "ts": 1780470036
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "澎湖夏艷",
-      "text": "太平這裡開了間新店UG …",
-      "ts": 1780470036
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "老土 豆豆",
-      "text": "大陸進來的連鎖店 服務人員蠻多的 出餐快 加入會員有三窨十五苿買一送一卷及5元折價卷*6 可LINE 💰pay付款 …",
-      "ts": 1780469958
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "老土 豆豆",
-      "text": "大陸進來的連鎖店 服務人員蠻多的 出餐快 加入會員有三窨十五苿買一送一卷及5元折價卷*6 可LINE 💰pay付款 …",
-      "ts": 1780469958
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 2,
-      "date": "180 天前",
-      "author": "JT H",
-      "text": "店裡前台現在這個時間點只有一個小妹妹，然後他中文感覺沒有很流利！一個人忙東忙西的～實在是很可憐！所以請不要苛責她！我是要跟店的負責人抱怨～",
-      "ts": 1780469913
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 2,
-      "date": "180 天前",
-      "author": "JT H",
-      "text": "店裡前台現在這個時間點只有一個小妹妹，然後他中文感覺沒有很流利！一個人忙東忙西的～實在是很可憐！所以請不要苛責她！我是要跟店的負責人抱怨～",
-      "ts": 1780469913
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "良的多元頻道",
-      "text": "店面設計風格、色彩搭配，讓人吸睛！",
-      "ts": 1780469752
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 4,
-      "date": "180 天前",
-      "author": "良的多元頻道",
-      "text": "店面設計風格、色彩搭配，讓人吸睛！",
-      "ts": 1780469752
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "陳霈熙",
-      "text": "貴又難喝 大失所望 別買\n把自己當香水喔還有前中後調 超屁眼難喝",
-      "ts": 1780469701
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "陳霈熙",
-      "text": "貴又難喝 大失所望 別買\n把自己當香水喔還有前中後調 超屁眼難喝",
-      "ts": 1780469701
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 2,
-      "date": "180 天前",
-      "author": "Finder",
-      "text": "嚐鮮第一次購買UG\n店員態度 不是很積極\n取餐叫號的時候 感受度真的不太好\n茶品一般",
-      "ts": 1780469580
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 2,
-      "date": "180 天前",
-      "author": "Finder",
-      "text": "嚐鮮第一次購買UG\n店員態度 不是很積極\n取餐叫號的時候 感受度真的不太好\n茶品一般",
-      "ts": 1780469580
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Light in the Dark",
-      "text": "我其實很少喝到，\n米香這麼明顯的茶。 …",
-      "ts": 1780469481
-    },
-    {
-      "store": "UG台中北平店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Light in the Dark",
-      "text": "我其實很少喝到，\n米香這麼明顯的茶。 …",
-      "ts": 1780469481
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Vivi",
-      "text": "5/20初訪：細吸管也很韓風。\n5/23:假日比較早賣完，21:45紅烏龍沒了，鐵觀音也沒了，不是到23:00嗎？！不能信用卡結帳，Google map上面卻寫可以🙃。 …",
-      "ts": 1780469451
-    },
-    {
-      "store": "UG桃園中正店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "Vivi",
-      "text": "5/20初訪：細吸管也很韓風。\n5/23:假日比較早賣完，21:45紅烏龍沒了，鐵觀音也沒了，不是到23:00嗎？！不能信用卡結帳，Google map上面卻寫可以🙃。 …",
-      "ts": 1780469451
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "桃仔",
-      "text": "不得不說！值得推薦的飲品跟服務❤️\n先說除了飲料名字稍微有點在念rap 其他都還不錯\n好喝📌絕對會再回訪 …",
-      "ts": 1780469421
-    },
-    {
-      "store": "UG高雄美麗島店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "桃仔",
-      "text": "不得不說！值得推薦的飲品跟服務❤️\n先說除了飲料名字稍微有點在念rap 其他都還不錯\n好喝📌絕對會再回訪 …",
-      "ts": 1780469421
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "壹仟萬圓X2",
-      "text": "資料來源：維基百科\n\nUG樂己（英語：UG Tea，全稱Unique …",
-      "ts": 1780469368
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "壹仟萬圓X2",
-      "text": "資料來源：維基百科\n\nUG樂己（英語：UG Tea，全稱Unique …",
-      "ts": 1780469368
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "wu麗麗",
-      "text": "用Foodpanda訂購三窨十五茉奶茶*2，店家缺項，擅自把品項更改成桂花輕烏龍奶茶，買A送來B，超誇張，第一次給別人負評，就給你們了！\n完全沒有收到更換訊息，打開平台也顯示不給取消訂單，一般缺項不應該是要先問過客人嗎？",
-      "ts": 1780469305
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "wu麗麗",
-      "text": "用Foodpanda訂購三窨十五茉奶茶*2，店家缺項，擅自把品項更改成桂花輕烏龍奶茶，買A送來B，超誇張，第一次給別人負評，就給你們了！\n完全沒有收到更換訊息，打開平台也顯示不給取消訂單，一般缺項不應該是要先問過客人嗎？",
-      "ts": 1780469305
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "昀蓁吳 Jennifer",
-      "text": "之前看到很多人在排隊，最近人比較少才來買，茶很好喝，有香香的味道，杯子上也會貼上前味、中味、後味的介紹貼紙。剛加入line會員有贈一些優惠券。",
-      "ts": 1780468958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 5,
-      "date": "180 天前",
-      "author": "昀蓁吳 Jennifer",
-      "text": "之前看到很多人在排隊，最近人比較少才來買，茶很好喝，有香香的味道，杯子上也會貼上前味、中味、後味的介紹貼紙。剛加入line會員有贈一些優惠券。",
-      "ts": 1780468958
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "Rita Chen",
-      "text": "十五茉已經沒有茉莉香了…近期喝了兩次都很水，之前請店員重做後也是一樣，連店員自己都覺得沒有茉莉味…完全跟以前的品質不一樣了，好糟糕，不會再回購…",
-      "ts": 1780468717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 1,
-      "date": "180 天前",
-      "author": "Rita Chen",
-      "text": "十五茉已經沒有茉莉香了…近期喝了兩次都很水，之前請店員重做後也是一樣，連店員自己都覺得沒有茉莉味…完全跟以前的品質不一樣了，好糟糕，不會再回購…",
-      "ts": 1780468717
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Hsu",
-      "text": "首購！招牌三窨十五茉\n滿滿的茉莉 梔子花香 茶味不苦澀還可以\n杯子和付費保鮮提袋漂亮 好用",
-      "ts": 1777878426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Hsu",
-      "text": "首購！招牌三窨十五茉\n滿滿的茉莉 梔子花香 茶味不苦澀還可以\n杯子和付費保鮮提袋漂亮 好用",
-      "ts": 1777878426
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "Xuan",
-      "text": "口感不錯，有點微香\n可以嘗試看看😋\n剛開幕，人潮有點多\n號碼不是很順 …",
-      "ts": 1777878140
-    },
-    {
-      "store": "UG台中大甲店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "Xuan",
-      "text": "口感不錯，有點微香\n可以嘗試看看😋\n剛開幕，人潮有點多\n號碼不是很順 …",
-      "ts": 1777878140
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 1,
-      "date": "210 天前",
-      "author": "陳柏均",
-      "text": "昨天去買，買一送一，\n加購加點每杯加15元茶凍，結果全部給細的吸管，4杯袋店員硬放5杯，手提把不耐重還硬放，\n今天在去買10杯點餐店員說可以裝成3袋結果只裝成2袋5杯， …",
-      "ts": 1777878071
-    },
-    {
-      "store": "UG內壢忠孝店",
-      "stars": 1,
-      "date": "210 天前",
-      "author": "陳柏均",
-      "text": "昨天去買，買一送一，\n加購加點每杯加15元茶凍，結果全部給細的吸管，4杯袋店員硬放5杯，手提把不耐重還硬放，\n今天在去買10杯點餐店員說可以裝成3袋結果只裝成2袋5杯， …",
-      "ts": 1777878071
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "CHUNTAO YEH",
-      "text": "飲料很好喝，點了7杯奶蓋，有一杯沒加到，再麻煩注意一下",
-      "ts": 1777877958
-    },
-    {
-      "store": "UG楊梅大成店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "CHUNTAO YEH",
-      "text": "飲料很好喝，點了7杯奶蓋，有一杯沒加到，再麻煩注意一下",
-      "ts": 1777877958
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Tina Lin",
-      "text": "外送點了招牌奶茶系列，茶香濃郁又順口，不會死甜，整體品質很高，招待朋友大受好評👍👍👍👍👍 …",
-      "ts": 1777877923
-    },
-    {
-      "store": "UG台南永康店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Tina Lin",
-      "text": "外送點了招牌奶茶系列，茶香濃郁又順口，不會死甜，整體品質很高，招待朋友大受好評👍👍👍👍👍 …",
-      "ts": 1777877923
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "高嘉瑋",
-      "text": "家裡附近開了一家UG好開心，喜歡他們家的桂花系列，無糖也可以喝出茶的風味，又有室內位子可以等，讚讚",
-      "ts": 1777877913
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "高嘉瑋",
-      "text": "家裡附近開了一家UG好開心，喜歡他們家的桂花系列，無糖也可以喝出茶的風味，又有室內位子可以等，讚讚",
-      "ts": 1777877913
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "嚕嚕",
-      "text": "2026.04.11\n茶花紅烏龍/UG奶茶\n茶味非常香，香到很像香精味，個人不愛，以後還是點三窨十五茉就好\n店家乾淨明亮服務佳值得給予五星",
-      "ts": 1777877701
-    },
-    {
-      "store": "UG台中東海店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "嚕嚕",
-      "text": "2026.04.11\n茶花紅烏龍/UG奶茶\n茶味非常香，香到很像香精味，個人不愛，以後還是點三窨十五茉就好\n店家乾淨明亮服務佳值得給予五星",
-      "ts": 1777877701
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "Caesar小陳",
-      "text": "新開幕的飲品店，茶喝起來還滿順的；不會過於太澀.",
-      "ts": 1777877580
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "Caesar小陳",
-      "text": "新開幕的飲品店，茶喝起來還滿順的；不會過於太澀.",
-      "ts": 1777877580
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Hsiu-Chen CHANG",
-      "text": "店員親切美麗，飲料好喝。\n中山大直店，推推😉 …",
-      "ts": 1777877487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Hsiu-Chen CHANG",
-      "text": "店員親切美麗，飲料好喝。\n中山大直店，推推😉 …",
-      "ts": 1777877487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Jenna Yen",
-      "text": "金杯蜜香紅鮮奶茶無糖熱的很好喝，奶泡打出來很綿密濃郁，奶的比例是我喜歡的，不會澀澀的茶味，服務人員非常親切👍👍 …",
-      "ts": 1777877487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Jenna Yen",
-      "text": "金杯蜜香紅鮮奶茶無糖熱的很好喝，奶泡打出來很綿密濃郁，奶的比例是我喜歡的，不會澀澀的茶味，服務人員非常親切👍👍 …",
-      "ts": 1777877487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 3,
-      "date": "210 天前",
-      "author": "濃湯棒",
-      "text": "這品牌近年有一些爭議，例如曾因在社會事件後的行銷行為引發討論，也有網路上對於品牌設計風格與其他茶飲品牌相似的質疑。\n相關內容在網路上有不同說法與解讀，建議有興趣的人可以自行查證了解。 …",
-      "ts": 1777877486
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 3,
-      "date": "210 天前",
-      "author": "濃湯棒",
-      "text": "這品牌近年有一些爭議，例如曾因在社會事件後的行銷行為引發討論，也有網路上對於品牌設計風格與其他茶飲品牌相似的質疑。\n相關內容在網路上有不同說法與解讀，建議有興趣的人可以自行查證了解。 …",
-      "ts": 1777877486
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 1,
-      "date": "210 天前",
-      "author": "Dương Yến",
-      "text": "喝了兩次但每次都讓人失望。喝起來像在喝加了點顏色的水，不管是茶味還是奶味都淡到幾乎不存在，完全沒有層次感。最讓人無法接受的是，這樣的品質居然價格還不便宜，實在讓人覺得不值得。",
-      "ts": 1777877224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 1,
-      "date": "210 天前",
-      "author": "Dương Yến",
-      "text": "喝了兩次但每次都讓人失望。喝起來像在喝加了點顏色的水，不管是茶味還是奶味都淡到幾乎不存在，完全沒有層次感。最讓人無法接受的是，這樣的品質居然價格還不便宜，實在讓人覺得不值得。",
-      "ts": 1777877224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "eric chang",
-      "text": "坦白說：喝不出提示的前中後韻，好的茶葉理論上不會畫蛇添足，花茶倒是變化多端，個人喝不太習慣就是了。",
-      "ts": 1777877224
-    },
-    {
-      "store": "UG台中大里店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "eric chang",
-      "text": "坦白說：喝不出提示的前中後韻，好的茶葉理論上不會畫蛇添足，花茶倒是變化多端，個人喝不太習慣就是了。",
-      "ts": 1777877224
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Super performance",
-      "text": "2026/03/24\n☕️ UG中壢中原店\n這家UG真的很懂茶！ …",
-      "ts": 1777877062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "Super performance",
-      "text": "2026/03/24\n☕️ UG中壢中原店\n這家UG真的很懂茶！ …",
-      "ts": 1777877062
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "SeaFood Father",
-      "text": "店面整潔明亮，外觀時尚。\n可line線上點餐再來拿比較方便。\n哈瓜UG奶茶好喝，另外也推薦UG奶茶 -三窨十五茉/3分糖，蜜桃紅烏龍/1分糖，米香玉露菁/芋香味超讚。\n可行動支付，Ocard會員集點。",
-      "ts": 1777877058
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 5,
-      "date": "210 天前",
-      "author": "SeaFood Father",
-      "text": "店面整潔明亮，外觀時尚。\n可line線上點餐再來拿比較方便。\n哈瓜UG奶茶好喝，另外也推薦UG奶茶 -三窨十五茉/3分糖，蜜桃紅烏龍/1分糖，米香玉露菁/芋香味超讚。\n可行動支付，Ocard會員集點。",
-      "ts": 1777877058
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "蛋黃哥",
-      "text": "店面很乾淨，感覺很清爽\n因為入會禮來嘗試指定口味買一送一\n可惜三窨十五茉茶湯很清淡無感😑 …",
-      "ts": 1777876944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 4,
-      "date": "210 天前",
-      "author": "蛋黃哥",
-      "text": "店面很乾淨，感覺很清爽\n因為入會禮來嘗試指定口味買一送一\n可惜三窨十五茉茶湯很清淡無感😑 …",
-      "ts": 1777876944
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "王銘德",
-      "text": "26/3/20 初訪\n\n來到羅東夜市，除了傳統的小吃，這間位於民權路上的 UG 絕對是值得停下腳步的亮點。作為近期在茶飲界掀起熱潮的品牌，羅東民權店不僅延續了品牌一貫的「極簡東方美學」 …",
-      "ts": 1775286332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "王銘德",
-      "text": "26/3/20 初訪\n\n來到羅東夜市，除了傳統的小吃，這間位於民權路上的 UG 絕對是值得停下腳步的亮點。作為近期在茶飲界掀起熱潮的品牌，羅東民權店不僅延續了品牌一貫的「極簡東方美學」 …",
-      "ts": 1775286332
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Fangmeidy Fang",
-      "text": "今日開始試營運，\n目前有三窨十五茉茶買一送一，\n免費環保袋， …",
-      "ts": 1775286039
-    },
-    {
-      "store": "UG竹北勝利店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Fangmeidy Fang",
-      "text": "今日開始試營運，\n目前有三窨十五茉茶買一送一，\n免費環保袋， …",
-      "ts": 1775286039
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Jamie L",
-      "text": "剛開幕三天有買一送一活動，服務優質，現場要等30分鐘左右，門口有下水道工程施工交通比較不方便。",
-      "ts": 1775286037
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Jamie L",
-      "text": "剛開幕三天有買一送一活動，服務優質，現場要等30分鐘左右，門口有下水道工程施工交通比較不方便。",
-      "ts": 1775286037
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "偉立",
-      "text": "太平終於有UG了，員工動作迅速，店長怕客人排隊太熱還出來發水給我們喝，很貼心，飲料跟服務都在水準之上！",
-      "ts": 1775286036
-    },
-    {
-      "store": "UG台中太平店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "偉立",
-      "text": "太平終於有UG了，員工動作迅速，店長怕客人排隊太熱還出來發水給我們喝，很貼心，飲料跟服務都在水準之上！",
-      "ts": 1775286036
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Laurent Yang",
-      "text": "質感系網美飲料店！  飲料好喝！！！ 店員服務一級棒👍👍👍👍👍 …",
-      "ts": 1775286027
-    },
-    {
-      "store": "UG台南東寧店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Laurent Yang",
-      "text": "質感系網美飲料店！  飲料好喝！！！ 店員服務一級棒👍👍👍👍👍 …",
-      "ts": 1775286027
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 1,
-      "date": "240 天前",
-      "author": "beantifullove JiJi",
-      "text": "謝謝你們讓我把很久沒拖的辦公室地板拖一遍\n整杯底破掉打電話過去還說可能是外送員問題\n我就問一下你們怎麼不審視一下是不是自己的杯子問題啊",
-      "ts": 1775285815
-    },
-    {
-      "store": "UG新竹金山店",
-      "stars": 1,
-      "date": "240 天前",
-      "author": "beantifullove JiJi",
-      "text": "謝謝你們讓我把很久沒拖的辦公室地板拖一遍\n整杯底破掉打電話過去還說可能是外送員問題\n我就問一下你們怎麼不審視一下是不是自己的杯子問題啊",
-      "ts": 1775285815
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "睡神（囂張睡神）",
-      "text": "UG手搖飲 竹北博愛店\n\n這間是在竹北博愛路上的手搖飲店，算是路過幾次後開始注意到，雖然不確定算不算典型網紅店，但確實有做出自己的風格，無論是飲品還是整體設計都蠻有辨識度。 …",
-      "ts": 1775285580
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "睡神（囂張睡神）",
-      "text": "UG手搖飲 竹北博愛店\n\n這間是在竹北博愛路上的手搖飲店，算是路過幾次後開始注意到，雖然不確定算不算典型網紅店，但確實有做出自己的風格，無論是飲品還是整體設計都蠻有辨識度。 …",
-      "ts": 1775285580
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "星城Online",
-      "text": "沒什麼人潮，可見新聞風爆有影響📽️，嚐鮮🧐追風一下買看看，喝起來普通，比它家飲料小貴💰，吸管難吸引👎。 …",
-      "ts": 1775285519
-    },
-    {
-      "store": "UG彰化彰基店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "星城Online",
-      "text": "沒什麼人潮，可見新聞風爆有影響📽️，嚐鮮🧐追風一下買看看，喝起來普通，比它家飲料小貴💰，吸管難吸引👎。 …",
-      "ts": 1775285519
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "SeaFood Father",
-      "text": "環境乾淨明亮，店員服務親切，飲料好喝優質。\n推薦三窨十五茉UG奶茶/去冰三分糖，雖然加鮮奶價錢一樣，但加UG奶比較好喝。\nLine官方帳號點餐再過去拿，比較方便。\n可以行動支付。",
-      "ts": 1775285368
-    },
-    {
-      "store": "UG三重正義店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "SeaFood Father",
-      "text": "環境乾淨明亮，店員服務親切，飲料好喝優質。\n推薦三窨十五茉UG奶茶/去冰三分糖，雖然加鮮奶價錢一樣，但加UG奶比較好喝。\nLine官方帳號點餐再過去拿，比較方便。\n可以行動支付。",
-      "ts": 1775285368
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Lèvr【第10級在地嚮導】",
-      "text": "萬芳醫院商圈新開的UG，假日晚上女店員服務不錯。三窨十五茉(45元)滿好喝的，茶香和茉莉香濃厚；米香玉露菁(40元)其實是綠茶，米香的味道非常明顯，像在喝米茶一樣，還蠻有趣的，兩種純茶表現都不錯。",
-      "ts": 1775285307
-    },
-    {
-      "store": "UG台北萬芳店",
-      "stars": 5,
-      "date": "240 天前",
-      "author": "Lèvr【第10級在地嚮導】",
-      "text": "萬芳醫院商圈新開的UG，假日晚上女店員服務不錯。三窨十五茉(45元)滿好喝的，茶香和茉莉香濃厚；米香玉露菁(40元)其實是綠茶，米香的味道非常明顯，像在喝米茶一樣，還蠻有趣的，兩種純茶表現都不錯。",
-      "ts": 1775285307
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "洪佩吟",
-      "text": "這是第三次來斗六買UG去冰的冷飲，買完後直立放在機車後面的置物箱固定好，也沒有擠壓呀！一個小時後回家打開要拿起來，發現裡面剩不到1/3杯….拿起來檢查才發現飲料杯底竟然一直滲漏出來🤯🤯🤯傻眼極致 …",
-      "ts": 1775285012
-    },
-    {
-      "store": "UG斗六中山店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "洪佩吟",
-      "text": "這是第三次來斗六買UG去冰的冷飲，買完後直立放在機車後面的置物箱固定好，也沒有擠壓呀！一個小時後回家打開要拿起來，發現裡面剩不到1/3杯….拿起來檢查才發現飲料杯底竟然一直滲漏出來🤯🤯🤯傻眼極致 …",
-      "ts": 1775285012
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "E NTER",
-      "text": "說真的這家Ug我很排斥來購買，\n要不是同事要我上班前來幫忙買不然我不會來這家買，\n我不想上班前就面對那些一臉傲嬌的店員，那種感覺讓我很討厭很不舒服， …",
-      "ts": 1775284931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 2,
-      "date": "240 天前",
-      "author": "E NTER",
-      "text": "說真的這家Ug我很排斥來購買，\n要不是同事要我上班前來幫忙買不然我不會來這家買，\n我不想上班前就面對那些一臉傲嬌的店員，那種感覺讓我很討厭很不舒服， …",
-      "ts": 1775284931
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 5,
-      "date": "270 天前",
-      "author": "JUYING LIOU",
-      "text": "剛好有活動去購買，很喜歡店面的風格，喜歡袋子跟杯子都好美（雖然飲料好像才是重點😝）剛好看到店員出餐很用心的製作飲品、服務覺得不錯。 …",
-      "ts": 1772693913
-    },
-    {
-      "store": "UG台中中科店",
-      "stars": 5,
-      "date": "270 天前",
-      "author": "JUYING LIOU",
-      "text": "剛好有活動去購買，很喜歡店面的風格，喜歡袋子跟杯子都好美（雖然飲料好像才是重點😝）剛好看到店員出餐很用心的製作飲品、服務覺得不錯。 …",
-      "ts": 1772693913
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "歐明煙",
-      "text": "加會員現上點餐折5元，蠻方便，味道還行，個人覺得吸管太細，好難吸",
-      "ts": 1772693564
-    },
-    {
-      "store": "UG永和永安市場店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "歐明煙",
-      "text": "加會員現上點餐折5元，蠻方便，味道還行，個人覺得吸管太細，好難吸",
-      "ts": 1772693564
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "曾美貞",
-      "text": "到東山路拜訪朋友，回程的路上意外的發現一直想喝看看的UG,點了一杯招牌三窨十五茉無糖加紅烏龍茶凍，感覺味茶有點澀，茉莉香味有但沒有很濃，覺得我還是適合喝微糖的奶茶…哈哈",
-      "ts": 1772693373
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "曾美貞",
-      "text": "到東山路拜訪朋友，回程的路上意外的發現一直想喝看看的UG,點了一杯招牌三窨十五茉無糖加紅烏龍茶凍，感覺味茶有點澀，茉莉香味有但沒有很濃，覺得我還是適合喝微糖的奶茶…哈哈",
-      "ts": 1772693373
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "盧小風",
-      "text": "點了之前很夯的三窨十五茉，店員還有把‘窨’給寫注音，算貼心啦我真的不會唸😅喝起來倒是像茉莉綠茶的味道沒有特別其他感覺，但回家發現封膜又蓋杯蓋，杯蓋還特別設計有點高級，總覺得成本應該滿高的，下次會想試試其他飲品🧋🧋 …",
-      "ts": 1772693270
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 4,
-      "date": "270 天前",
-      "author": "盧小風",
-      "text": "點了之前很夯的三窨十五茉，店員還有把‘窨’給寫注音，算貼心啦我真的不會唸😅喝起來倒是像茉莉綠茶的味道沒有特別其他感覺，但回家發現封膜又蓋杯蓋，杯蓋還特別設計有點高級，總覺得成本應該滿高的，下次會想試試其他飲品🧋🧋 …",
-      "ts": 1772693270
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "270 天前",
-      "author": "阿丁食旅誌",
-      "text": "UG台南民生店整體空間走清新質感風格，大片綠色牆面與植感設計相當吸睛，門口玻璃窗的「unique green」字樣讓人一眼就記住。這次趁生日禮買一送一活動來朝聖，小孩聽到有優惠特別期待，拿到飲料時笑得超開心。雖然現場人潮不少，需要排隊，大約等了28分鐘，但動線安排還算順暢，店員製作節奏穩定，沒有想像中久。飲品風味清爽不膩，甜度與冰量都能客製，喝起來自然順口。整體體驗愉快，既有質感氛圍，又有活動誠意，下次有機會還會再訪。",
-      "ts": 1772692914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "270 天前",
-      "author": "阿丁食旅誌",
-      "text": "UG台南民生店整體空間走清新質感風格，大片綠色牆面與植感設計相當吸睛，門口玻璃窗的「unique green」字樣讓人一眼就記住。這次趁生日禮買一送一活動來朝聖，小孩聽到有優惠特別期待，拿到飲料時笑得超開心。雖然現場人潮不少，需要排隊，大約等了28分鐘，但動線安排還算順暢，店員製作節奏穩定，沒有想像中久。飲品風味清爽不膩，甜度與冰量都能客製，喝起來自然順口。整體體驗愉快，既有質感氛圍，又有活動誠意，下次有機會還會再訪。",
-      "ts": 1772692914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 3,
-      "date": "270 天前",
-      "author": "亮亮兒",
-      "text": "台南展店也一陣子了\n人潮退了我才來嚐鮮 XD …",
-      "ts": 1772692914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 3,
-      "date": "270 天前",
-      "author": "亮亮兒",
-      "text": "台南展店也一陣子了\n人潮退了我才來嚐鮮 XD …",
-      "ts": 1772692914
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 5,
-      "date": "300 天前",
-      "author": "SeaFood Father",
-      "text": "米香玉露菁 熱 三分糖，淡淡的芋香很喜歡，送的保溫袋在冷冷的天發揮作用，飲料回到家還是熱的，很實用\n店員服務親切，服務100分\n可以linepay …",
-      "ts": 1770101731
-    },
-    {
-      "store": "UG北投光明店",
-      "stars": 5,
-      "date": "300 天前",
-      "author": "SeaFood Father",
-      "text": "米香玉露菁 熱 三分糖，淡淡的芋香很喜歡，送的保溫袋在冷冷的天發揮作用，飲料回到家還是熱的，很實用\n店員服務親切，服務100分\n可以linepay …",
-      "ts": 1770101731
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 3,
-      "date": "300 天前",
-      "author": "Henry Chen",
-      "text": "點餐要先考中文，那個字我活到現在第一次看到🧐\n\n看菜單頭要抬很高，而且燈會反光。 …",
-      "ts": 1770101269
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 3,
-      "date": "300 天前",
-      "author": "Henry Chen",
-      "text": "點餐要先考中文，那個字我活到現在第一次看到🧐\n\n看菜單頭要抬很高，而且燈會反光。 …",
-      "ts": 1770101269
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 4,
-      "date": "330 天前",
-      "author": "Stay C",
-      "text": "從台北開下來的質感手搖店UG\n從裝潢、空間、服務態度等整體感受都不錯\n但價位偏高是真的（附menu供參） …",
-      "ts": 1767509752
-    },
-    {
-      "store": "UG南投復興店",
-      "stars": 4,
-      "date": "330 天前",
-      "author": "Stay C",
-      "text": "從台北開下來的質感手搖店UG\n從裝潢、空間、服務態度等整體感受都不錯\n但價位偏高是真的（附menu供參） …",
-      "ts": 1767509752
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 5,
-      "date": "330 天前",
-      "author": "SeaFood Father",
-      "text": "石牌終於開了UG，優秀的茶飲店\n推薦UG奶茶 -三窨十五茉/3分糖，蜜桃紅烏龍/1分糖，純茶桂花輕烏龍/3分糖，米香玉露菁/芋香味超讚\nLine搜尋UG tea，好友加起來，買一送一先用再說，直接Line點餐自取，可省去等待時間，line上面會有目前等待杯數\n可以行動支付",
-      "ts": 1767509633
-    },
-    {
-      "store": "UG台北石牌店",
-      "stars": 5,
-      "date": "330 天前",
-      "author": "SeaFood Father",
-      "text": "石牌終於開了UG，優秀的茶飲店\n推薦UG奶茶 -三窨十五茉/3分糖，蜜桃紅烏龍/1分糖，純茶桂花輕烏龍/3分糖，米香玉露菁/芋香味超讚\nLine搜尋UG tea，好友加起來，買一送一先用再說，直接Line點餐自取，可省去等待時間，line上面會有目前等待杯數\n可以行動支付",
-      "ts": 1767509633
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "330 天前",
-      "author": "Aaliyah Wu",
-      "text": "UG純茶類很香，我幾乎都喜歡，我比較少喝奶茶，之前點過琥珀鐵觀音UG奶茶跟金杯蜜香紅UG奶茶都不錯，下次嘗試一下奶蓋。很高興大直開了UG，我不用再跑到別的地方買了！",
-      "ts": 1767509487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "330 天前",
-      "author": "Aaliyah Wu",
-      "text": "UG純茶類很香，我幾乎都喜歡，我比較少喝奶茶，之前點過琥珀鐵觀音UG奶茶跟金杯蜜香紅UG奶茶都不錯，下次嘗試一下奶蓋。很高興大直開了UG，我不用再跑到別的地方買了！",
-      "ts": 1767509487
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 3,
-      "date": "330 天前",
-      "author": "shara",
-      "text": "店家只接受線上點餐不能電話點\n平常現場人潮多🙂‍↕️點餐前會跳一堆頁面超麻煩\n線上點：line pay付，現場：現金💰 …",
-      "ts": 1767509161
-    },
-    {
-      "store": "UG板橋中正店",
-      "stars": 3,
-      "date": "330 天前",
-      "author": "shara",
-      "text": "店家只接受線上點餐不能電話點\n平常現場人潮多🙂‍↕️點餐前會跳一堆頁面超麻煩\n線上點：line pay付，現場：現金💰 …",
-      "ts": 1767509161
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 4,
-      "date": "330 天前",
-      "author": "多利 Yu",
-      "text": "依舊是人很多，飲料也依舊是好喝。\n服務需要再加強.....\n店員丟了兩根吸管給我，沒說半句話...一圓一扁，我不知道哪杯是搭配哪一種吸管....\n能否請店員再說一句話也好，跟我說哪杯是用什麼吸管？或是都給我同一款也行。",
-      "ts": 1767508931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 4,
-      "date": "330 天前",
-      "author": "多利 Yu",
-      "text": "依舊是人很多，飲料也依舊是好喝。\n服務需要再加強.....\n店員丟了兩根吸管給我，沒說半句話...一圓一扁，我不知道哪杯是搭配哪一種吸管....\n能否請店員再說一句話也好，跟我說哪杯是用什麼吸管？或是都給我同一款也行。",
-      "ts": 1767508931
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "小姐姐",
-      "text": "覺得超喜歡他們家的設計感，很有質感的店❤️\n杯子（杯蓋），袋子都好好看耶😄\n第一次喝的時候是喝茶類（味道太香不習慣🤣） …",
-      "ts": 1764486480
-    },
-    {
-      "store": "UG忠孝敦化店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "小姐姐",
-      "text": "覺得超喜歡他們家的設計感，很有質感的店❤️\n杯子（杯蓋），袋子都好好看耶😄\n第一次喝的時候是喝茶類（味道太香不習慣🤣） …",
-      "ts": 1764486480
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "SeaFood Father",
-      "text": "Line搜尋UG tea，好友加起來，買一送一先用再說\n直接Line點餐自取，走過去5分鐘，茶已作好放在外帶架\n三窨十五茉茶香回甘，若可以再濃一點更佳 …",
-      "ts": 1764486426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "SeaFood Father",
-      "text": "Line搜尋UG tea，好友加起來，買一送一先用再說\n直接Line點餐自取，走過去5分鐘，茶已作好放在外帶架\n三窨十五茉茶香回甘，若可以再濃一點更佳 …",
-      "ts": 1764486426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 1,
-      "date": "365 天前",
-      "author": "誰不愛吃美食呢?",
-      "text": "喝一次就不會想喝的飲品，不知道在紅什麼耶？完全不懂？店員非常的厭世，我當然懂店很夯但連第一次去喝簡單的介紹也不想多說，真的到底是跩什麼。反正可能之後就會跟很多飲料店一樣。紅極一時吧。如果在是這樣的態度。說著飲料很好喝的人真的是嚴重過譽了😅😅 …",
-      "ts": 1764486426
-    },
-    {
-      "store": "UG士林捷運店",
-      "stars": 1,
-      "date": "365 天前",
-      "author": "誰不愛吃美食呢?",
-      "text": "喝一次就不會想喝的飲品，不知道在紅什麼耶？完全不懂？店員非常的厭世，我當然懂店很夯但連第一次去喝簡單的介紹也不想多說，真的到底是跩什麼。反正可能之後就會跟很多飲料店一樣。紅極一時吧。如果在是這樣的態度。說著飲料很好喝的人真的是嚴重過譽了😅😅 …",
-      "ts": 1764486426
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "BROOK WU",
-      "text": "聽說是現在台北的夯店，剛好經過沒有排隊人潮，但也要等20分鐘，所幸試試看。\n裝潢整體很有質感，聽說外帶加購的保冷袋很有質感，還有魔鬼氈和扣子呢！\n招牌的三窨十五茉的茶香很香水😆\n還有前中後味，真的蠻特別的😋 …",
-      "ts": 1764486382
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "BROOK WU",
-      "text": "聽說是現在台北的夯店，剛好經過沒有排隊人潮，但也要等20分鐘，所幸試試看。\n裝潢整體很有質感，聽說外帶加購的保冷袋很有質感，還有魔鬼氈和扣子呢！\n招牌的三窨十五茉的茶香很香水😆\n還有前中後味，真的蠻特別的😋 …",
-      "ts": 1764486382
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Xing He",
-      "text": "Ig:food_and_foooood\n由告五人代言的UG推出新品啦😍以這次告五人的新專輯「我們就像那些要命的傻瓜」的概念來傳達這次的夏日限定飲品 復刻回歸的哈瓜奶茶及名為專輯名稱的傻瓜奶茶 凡購買指定商品 就能有機會獲得告五人的親簽專輯💿與參與告五人的live house 巡迴 全門市都能聽到告五人的口播 快來聽告五人與你悄悄話吧！ …",
-      "ts": 1764486382
-    },
-    {
-      "store": "UG林口長庚店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Xing He",
-      "text": "Ig:food_and_foooood\n由告五人代言的UG推出新品啦😍以這次告五人的新專輯「我們就像那些要命的傻瓜」的概念來傳達這次的夏日限定飲品 復刻回歸的哈瓜奶茶及名為專輯名稱的傻瓜奶茶 凡購買指定商品 就能有機會獲得告五人的親簽專輯💿與參與告五人的live house 巡迴 全門市都能聽到告五人的口播 快來聽告五人與你悄悄話吧！ …",
-      "ts": 1764486382
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "郭小葵",
-      "text": "有聽說這品牌的飲料很夯，來到宜蘭羅東逛街偶然發現這裡也開了一家UG，整體外觀呈現綠色系，杯子跟佈景都很有質感，114.6.9週一下午兩點左右來購買，等了20分鐘吧！點了一杯招牌三窨十五茉45元，覺得茉莉花香普普，喝起來沒有到十分驚艷。但是好多人在排隊😅 …",
-      "ts": 1764486332
-    },
-    {
-      "store": "UG羅東民權店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "郭小葵",
-      "text": "有聽說這品牌的飲料很夯，來到宜蘭羅東逛街偶然發現這裡也開了一家UG，整體外觀呈現綠色系，杯子跟佈景都很有質感，114.6.9週一下午兩點左右來購買，等了20分鐘吧！點了一杯招牌三窨十五茉45元，覺得茉莉花香普普，喝起來沒有到十分驚艷。但是好多人在排隊😅 …",
-      "ts": 1764486332
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "洪振詠",
-      "text": "UG網路名店  瑞隆店剛開幕\n有送保冷袋  會員優惠買一送一\n來時不用排隊   稍微等一下 …",
-      "ts": 1764485654
-    },
-    {
-      "store": "UG高雄瑞隆店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "洪振詠",
-      "text": "UG網路名店  瑞隆店剛開幕\n有送保冷袋  會員優惠買一送一\n來時不用排隊   稍微等一下 …",
-      "ts": 1764485654
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "賴佑享",
-      "text": "服務人員態度很好\n機器生產出飲料很快速\n不過飲料杯本身有點過度包裝了",
-      "ts": 1764485600
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "賴佑享",
-      "text": "服務人員態度很好\n機器生產出飲料很快速\n不過飲料杯本身有點過度包裝了",
-      "ts": 1764485600
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Zoe Huang",
-      "text": "剛開幕排隊排了不少時間\n杯子跟袋子很精美看了心情很好，茶普通\n但是店內整體感覺挺先進，都是觸控板跟機器主動搖的手搖， …",
-      "ts": 1764485600
-    },
-    {
-      "store": "UG彰化員林店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Zoe Huang",
-      "text": "剛開幕排隊排了不少時間\n杯子跟袋子很精美看了心情很好，茶普通\n但是店內整體感覺挺先進，都是觸控板跟機器主動搖的手搖， …",
-      "ts": 1764485600
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "戴詹姆士",
-      "text": "茶色品質很好，服務態度也不錯👍問題反應解決速度也快，基本上滿意😀 …",
-      "ts": 1764485580
-    },
-    {
-      "store": "UG竹北博愛店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "戴詹姆士",
-      "text": "茶色品質很好，服務態度也不錯👍問題反應解決速度也快，基本上滿意😀 …",
-      "ts": 1764485580
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Gina Pna",
-      "text": "10月中新開幕，昨天才發現，大推桂花奶蓋好喝，店員服務親切，消費不限金額送保冰袋。",
-      "ts": 1764485487
-    },
-    {
-      "store": "UG中山大直店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Gina Pna",
-      "text": "10月中新開幕，昨天才發現，大推桂花奶蓋好喝，店員服務親切，消費不限金額送保冰袋。",
-      "ts": 1764485486
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Tsai咩咩",
-      "text": "尚未開幕前留下評價的朋友們告訴你們一個好消息\n\nUG東山店於2025/9/1已隆重開幕囉 …",
-      "ts": 1764485373
-    },
-    {
-      "store": "UG台中東山店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Tsai咩咩",
-      "text": "尚未開幕前留下評價的朋友們告訴你們一個好消息\n\nUG東山店於2025/9/1已隆重開幕囉 …",
-      "ts": 1764485373
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "李昭賢",
-      "text": "整體設計看起來很漂亮的手搖飲料店，直接點了一杯三窨十五茉/UG奶茶半糖少冰，杯子上還會介紹飲料的前味：純淨茉莉香、中味：浪漫梔子花、後味優雅玉蘭香，店員也會清楚告知三窨十五茉就是綠茶，感覺標示跟告知還蠻清楚的，喝起來嘛還真的有喝到茉莉香跟玉蘭花香味，至於梔子花味個人就真的不是很熟悉了，喝起來是好喝的奶綠，下次想試試鮮奶的微糖去冰，喝看看其中的差異。 …",
-      "ts": 1764485305
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "澤Taiwan",
-      "text": "8/16晚上八點多去現場排隊、點了一杯哈瓜UG奶茶75元、等了20多分鐘終於等到了、跟朋友現場開喝、朋友說滿滿哈密瓜香料的味道⋯嗯我喝了也是、所以並無新創。只有送的那個提袋、可能成本滿高的～也不錯看。少的那顆星是價格可以在親民一些",
-      "ts": 1764485304
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "澤Taiwan",
-      "text": "8/16晚上八點多去現場排隊、點了一杯哈瓜UG奶茶75元、等了20多分鐘終於等到了、跟朋友現場開喝、朋友說滿滿哈密瓜香料的味道⋯嗯我喝了也是、所以並無新創。只有送的那個提袋、可能成本滿高的～也不錯看。少的那顆星是價格可以在親民一些",
-      "ts": 1764485304
-    },
-    {
-      "store": "UG桃園南崁店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "李昭賢",
-      "text": "整體設計看起來很漂亮的手搖飲料店，直接點了一杯三窨十五茉/UG奶茶半糖少冰，杯子上還會介紹飲料的前味：純淨茉莉香、中味：浪漫梔子花、後味優雅玉蘭香，店員也會清楚告知三窨十五茉就是綠茶，感覺標示跟告知還蠻清楚的，喝起來嘛還真的有喝到茉莉香跟玉蘭花香味，至於梔子花味個人就真的不是很熟悉了，喝起來是好喝的奶綠，下次想試試鮮奶的微糖去冰，喝看看其中的差異。 …",
-      "ts": 1764485304
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "睡神（囂張睡神）",
-      "text": "新開的 手搖飲店，剛好有活動還會贈送保溫袋，所以特地過來試喝。\n\n我喝的是 三窖十五茉（名字真的挺難念的 😅），喝起來有明顯的 茉莉花茶香氣，口感獨特，確實配得上他們的招牌茶。如果想嘗試特別的茉莉茶，這裡值得一試。 …",
-      "ts": 1764485269
-    },
-    {
-      "store": "UG新竹民生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "睡神（囂張睡神）",
-      "text": "新開的 手搖飲店，剛好有活動還會贈送保溫袋，所以特地過來試喝。\n\n我喝的是 三窖十五茉（名字真的挺難念的 😅），喝起來有明顯的 茉莉花茶香氣，口感獨特，確實配得上他們的招牌茶。如果想嘗試特別的茉莉茶，這裡值得一試。 …",
-      "ts": 1764485269
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Ivy Lin",
-      "text": "現在等候大約10分左右，可以線上點餐，馬上加入會員，就能立即使用會員禮。$45 三窨十五茉（少冰、3分糖），其實就是茉莉綠茶，茉莉味蠻重；$75 哈瓜UG奶茶（3分糖、少冰），此刻冰度無法更改，以三窨十五茉為基底，哈密瓜味蠻濃，蠻好喝。可以Line pay。",
-      "ts": 1764485253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Ivy Lin",
-      "text": "現在等候大約10分左右，可以線上點餐，馬上加入會員，就能立即使用會員禮。$45 三窨十五茉（少冰、3分糖），其實就是茉莉綠茶，茉莉味蠻重；$75 哈瓜UG奶茶（3分糖、少冰），此刻冰度無法更改，以三窨十五茉為基底，哈密瓜味蠻濃，蠻好喝。可以Line pay。",
-      "ts": 1764485253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Hsieh C.H",
-      "text": "生意很好，建議先透過Line的會員點餐\n招牌是三窨15茉 跟三窨15茉奶茶！",
-      "ts": 1764485253
-    },
-    {
-      "store": "UG汐止中興店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Hsieh C.H",
-      "text": "生意很好，建議先透過Line的會員點餐\n招牌是三窨15茉 跟三窨15茉奶茶！",
-      "ts": 1764485253
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Ssu Ya Hsieh",
-      "text": "2025.9.7\n純茶-三窨十五茉+茶凍（大杯）\n第一次喝 選擇先喝純茶 最能判斷好不好喝 …",
-      "ts": 1764485126
-    },
-    {
-      "store": "UG信義通化店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Ssu Ya Hsieh",
-      "text": "2025.9.7\n純茶-三窨十五茉+茶凍（大杯）\n第一次喝 選擇先喝純茶 最能判斷好不好喝 …",
-      "ts": 1764485126
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Jim Lu 攟麓",
-      "text": "第一次喝UG，自己喝比較甜，所以整體不愛🤣\n|\n打電話也可以都定飲料， …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Jim Lu 攟麓",
-      "text": "第一次喝UG，自己喝比較甜，所以整體不愛🤣\n|\n打電話也可以都定飲料， …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "李冠儒",
-      "text": "網路上看到的飲料店\n在手機上查詢到家附近就有一間\n從路上看到招牌感覺很普通的店家 …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "李冠儒",
-      "text": "網路上看到的飲料店\n在手機上查詢到家附近就有一間\n從路上看到招牌感覺很普通的店家 …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "JM W",
-      "text": "20250827\n1、三寶十五茉/UG奶茶，5分糖微冰，低卡紅烏龍茶凍(限冷飲) …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中和南勢角店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "JM W",
-      "text": "20250827\n1、三寶十五茉/UG奶茶，5分糖微冰，低卡紅烏龍茶凍(限冷飲) …",
-      "ts": 1764485072
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "阿木",
-      "text": "到訪時可能店內外都是人，看了看電子螢幕上還有滿滿的外送訂單，但由於還沒喝過就硬著頭皮去排隊點餐，出乎意料的沒等太久便輪到，似乎是店長的人在點餐，難怪效率十足，點完後抬頭一看竟然還有40組等待製作，幸好店家人手充足經驗豐富，讓我沒等太久，即使現場有點混亂，似乎是店長的人邊忙手上工作邊時時刻刻注意周遭，並提醒其他員工有立即要應對的部份。 …",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "阿木",
-      "text": "到訪時可能店內外都是人，看了看電子螢幕上還有滿滿的外送訂單，但由於還沒喝過就硬著頭皮去排隊點餐，出乎意料的沒等太久便輪到，似乎是店長的人在點餐，難怪效率十足，點完後抬頭一看竟然還有40組等待製作，幸好店家人手充足經驗豐富，讓我沒等太久，即使現場有點混亂，似乎是店長的人邊忙手上工作邊時時刻刻注意周遭，並提醒其他員工有立即要應對的部份。 …",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "K-Paul Lu",
-      "text": "在中原大學正門口，人潮很多，需排隊，建議線上點餐後到號再取，首發日三窨十五茉買一送一，還送保冷袋，大家快來買。",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "K-Paul Lu",
-      "text": "在中原大學正門口，人潮很多，需排隊，建議線上點餐後到號再取，首發日三窨十五茉買一送一，還送保冷袋，大家快來買。",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "呂小臻",
-      "text": "店家在包裝設計上相當用心，杯身與提袋質感兼具美感與實用性。桂花系列茶飲風味清爽高雅，令人印象深刻；蜜桃紅烏龍搭配茶凍更展現層次感與獨特口感。首次消費即可感受到品牌對品質與服務的重視，店員態度親切，整體體驗十分良好，值得信賴與推薦。",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG中壢中原店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "呂小臻",
-      "text": "店家在包裝設計上相當用心，杯身與提袋質感兼具美感與實用性。桂花系列茶飲風味清爽高雅，令人印象深刻；蜜桃紅烏龍搭配茶凍更展現層次感與獨特口感。首次消費即可感受到品牌對品質與服務的重視，店員態度親切，整體體驗十分良好，值得信賴與推薦。",
-      "ts": 1764485062
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "丹丹",
-      "text": "平日下午現場購買不會等太久～蜜香紅鮮奶茶還不錯喝～加入會員還有送折價券👍🏻\n保冰袋很美，忍不住加購了四杯袋，結果不是很耐用，提把當天就有裂開一點點，後來開口處黏貼也壞了🥹很可惜是這樣的品質 …",
-      "ts": 1764485058
-    },
-    {
-      "store": "UG蘆洲光華店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "丹丹",
-      "text": "平日下午現場購買不會等太久～蜜香紅鮮奶茶還不錯喝～加入會員還有送折價券👍🏻\n保冰袋很美，忍不住加購了四杯袋，結果不是很耐用，提把當天就有裂開一點點，後來開口處黏貼也壞了🥹很可惜是這樣的品質 …",
-      "ts": 1764485058
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "nien",
-      "text": "UG新竹清大店，位於小太陽診所旁邊，剛開幕沒多久，每天人潮都很多，這次排約40分鐘拿到飲品，店員動作其實算快，但好幾單都幾十杯在點，如果不想等候，建議等退燒再來嚐鮮。 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "nien",
-      "text": "UG新竹清大店，位於小太陽診所旁邊，剛開幕沒多久，每天人潮都很多，這次排約40分鐘拿到飲品，店員動作其實算快，但好幾單都幾十杯在點，如果不想等候，建議等退燒再來嚐鮮。 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "多喝水",
-      "text": "2025.06.06\n今天又剛好有事在附近，點了朱槿普洱紅UG奶茶三分少冰，真的沒有讓我失望，非常推薦。給五顆星。 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "多喝水",
-      "text": "2025.06.06\n今天又剛好有事在附近，點了朱槿普洱紅UG奶茶三分少冰，真的沒有讓我失望，非常推薦。給五顆星。 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "虛殿",
-      "text": "來朝聖～～～～～\n以為避開了蜜月期\n結果還是要等個半小時 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "虛殿",
-      "text": "來朝聖～～～～～\n以為避開了蜜月期\n結果還是要等個半小時 …",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 2,
-      "date": "365 天前",
-      "author": "君柔黃",
-      "text": "排隊10:00多看完醫生才來等到快12:00多，才到我但動線能排2排主機在有第二個點餐機係統會比較流暢許多，希望往後能未來有第二台主機 推薦給你們 。\n買十五茉 家人說茶香不夠希望能在調整濃度 比較妥 ，喝起來很瑟的味道",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG新竹清大店",
-      "stars": 2,
-      "date": "365 天前",
-      "author": "君柔黃",
-      "text": "排隊10:00多看完醫生才來等到快12:00多，才到我但動線能排2排主機在有第二個點餐機係統會比較流暢許多，希望往後能未來有第二台主機 推薦給你們 。\n買十五茉 家人說茶香不夠希望能在調整濃度 比較妥 ，喝起來很瑟的味道",
-      "ts": 1764484958
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "嗨嗨",
-      "text": "喝過台北店的奶蓋系列\n當時覺得還好 …",
-      "ts": 1764484944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "嗨嗨",
-      "text": "喝過台北店的奶蓋系列\n當時覺得還好 …",
-      "ts": 1764484944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Ruru",
-      "text": "6/27星期五下午有點毛毛雨去，進店撲鼻而來的濃濃茶香☺️，待取飲料牆讓同事ㄧ直讚嘆！\n下載Line有買一送一，點了推薦的十五茉(茉香綠茶)，本來想加紅茶凍忘了！😅少冰微糖喝起來滿香的，回家加牛奶也好喝😊\n加了保冷袋7元，結果回家不小心拉開就撕破！ …",
-      "ts": 1764484944
-    },
-    {
-      "store": "UG中壢新生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Ruru",
-      "text": "6/27星期五下午有點毛毛雨去，進店撲鼻而來的濃濃茶香☺️，待取飲料牆讓同事ㄧ直讚嘆！\n下載Line有買一送一，點了推薦的十五茉(茉香綠茶)，本來想加紅茶凍忘了！😅少冰微糖喝起來滿香的，回家加牛奶也好喝😊\n加了保冷袋7元，結果回家不小心拉開就撕破！ …",
-      "ts": 1764484944
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "泡芙",
-      "text": "新開幕5/23-5/25綠茶買一送一，目前是內湖唯一的一間UG，現場人潮超多，而且不能先用線上點單，只能去現場點，現場點完要等90分鐘再去自取，下午時段好像比較沒人，16:00去自取後看到只需要等15分鐘了",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "泡芙",
-      "text": "新開幕5/23-5/25綠茶買一送一，目前是內湖唯一的一間UG，現場人潮超多，而且不能先用線上點單，只能去現場點，現場點完要等90分鐘再去自取，下午時段好像比較沒人，16:00去自取後看到只需要等15分鐘了",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "芸起食ʕ•̀д•́ʔノ",
-      "text": "每一口都是綠意花香💚🥤\n先說，杯身和保冷袋設計的好美好有質感，剛好在活動期間內，有贈送袋子，我一定會重複使用😍👍🏻\n喜歡UG奶茶-三窨十五茉，喝起來好清爽，微糖剛剛好💚 …",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "芸起食ʕ•̀д•́ʔノ",
-      "text": "每一口都是綠意花香💚🥤\n先說，杯身和保冷袋設計的好美好有質感，剛好在活動期間內，有贈送袋子，我一定會重複使用😍👍🏻\n喜歡UG奶茶-三窨十五茉，喝起來好清爽，微糖剛剛好💚 …",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Yang luya",
-      "text": "Ug 的茶飲喝起來就是舒服😌😌\n\n是目前我喝過手搖飲裡茶的品質， …",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台北西湖店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Yang luya",
-      "text": "Ug 的茶飲喝起來就是舒服😌😌\n\n是目前我喝過手搖飲裡茶的品質， …",
-      "ts": 1764484931
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Timothy Kuo",
-      "text": "65分\n\n114.5.25 初訪 …",
-      "ts": 1764484914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "Timothy Kuo",
-      "text": "65分\n\n114.5.25 初訪 …",
-      "ts": 1764484914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "小榆",
-      "text": "ug tea 台南民生店\n朝聖一下台灣版霸王別姬\n這次來現場外帶，排隊十分鐘 比想像中快很多！ …",
-      "ts": 1764484914
-    },
-    {
-      "store": "UG台南民生店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "小榆",
-      "text": "ug tea 台南民生店\n朝聖一下台灣版霸王別姬\n這次來現場外帶，排隊十分鐘 比想像中快很多！ …",
-      "ts": 1764484914
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Yuling Lin",
-      "text": "聽朋友說剛開幕時去排了3個小時才買到,今天11點時經過看沒什麼人潮就進去試試看,進門直接到點餐櫃台點了三杯飲料,被告知要等40分鐘,於是去附近先逛逛,半小時後回來,螢幕上出現製作中及可取餐之單號,等了約10分鐘聽到叫號已完成可取貨,但要取貨的人竟然排很長,不是叫號已完成了嗎？觀察後發現取貨處雖有人一直在打包但並無人發送已打包好之飲料,或是久久才給一位客戶取貨,又等了10幾分鐘才有一位服務人員過來發放,排隊人潮才開始移動,不知是否故意製造排隊人潮,否則理論上叫號後便應可直接取貨 …",
-      "ts": 1764484845
-    },
-    {
-      "store": "UG台中勤美店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Yuling Lin",
-      "text": "聽朋友說剛開幕時去排了3個小時才買到,今天11點時經過看沒什麼人潮就進去試試看,進門直接到點餐櫃台點了三杯飲料,被告知要等40分鐘,於是去附近先逛逛,半小時後回來,螢幕上出現製作中及可取餐之單號,等了約10分鐘聽到叫號已完成可取貨,但要取貨的人竟然排很長,不是叫號已完成了嗎？觀察後發現取貨處雖有人一直在打包但並無人發送已打包好之飲料,或是久久才給一位客戶取貨,又等了10幾分鐘才有一位服務人員過來發放,排隊人潮才開始移動,不知是否故意製造排隊人潮,否則理論上叫號後便應可直接取貨 …",
-      "ts": 1764484845
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 1,
-      "date": "365 天前",
-      "author": "張Carol",
-      "text": "沒買餐點不與評論是否美味.西屯路就是那麼小,平常的汽機車車流量大還是公車行駛路線.也是社區及巷內住家唯一的出入口,平常連會車都困難.店家做生意是否也要一點社會責任,對來店客人引導排隊及機車勿亂停,這個亂象是不是應該糾正.另外牆上也大大寫了紅線開單,你們這些人是哪個字看不懂.逢甲排隊美食攤位那麼多,也沒看過像店家這樣沒責任的.只要賺錢不管是否造成其他人的困擾. …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 1,
-      "date": "365 天前",
-      "author": "張Carol",
-      "text": "沒買餐點不與評論是否美味.西屯路就是那麼小,平常的汽機車車流量大還是公車行駛路線.也是社區及巷內住家唯一的出入口,平常連會車都困難.店家做生意是否也要一點社會責任,對來店客人引導排隊及機車勿亂停,這個亂象是不是應該糾正.另外牆上也大大寫了紅線開單,你們這些人是哪個字看不懂.逢甲排隊美食攤位那麼多,也沒看過像店家這樣沒責任的.只要賺錢不管是否造成其他人的困擾. …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Huong Giang Nguyen",
-      "text": "今天剛好路過看到排隊沒有很多所以想說進去買喝看看～\n結果飲料還蠻不錯的！\n不過員工算多的但是速度還是有點慢、只有一台自動茶機所以很多被塞在那邊🧐 …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "Huong Giang Nguyen",
-      "text": "今天剛好路過看到排隊沒有很多所以想說進去買喝看看～\n結果飲料還蠻不錯的！\n不過員工算多的但是速度還是有點慢、只有一台自動茶機所以很多被塞在那邊🧐 …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "簡單說兩句",
-      "text": "告五人代言，裝潢跟氣氛很棒，加入UG tea 的LINE會員享入會禮茉純茶買一送一，但喝起來覺得有香精味，就茶的本質而言，個人還是偏好50嵐的茶較為順口。",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "簡單說兩句",
-      "text": "告五人代言，裝潢跟氣氛很棒，加入UG tea 的LINE會員享入會禮茉純茶買一送一，但喝起來覺得有香精味，就茶的本質而言，個人還是偏好50嵐的茶較為順口。",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "陳Judy",
-      "text": "今天很幸運\n經過排隊人不多。\n室內冷氣很涼～ …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG台中逢甲店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "陳Judy",
-      "text": "今天很幸運\n經過排隊人不多。\n室內冷氣很涼～ …",
-      "ts": 1764484831
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "小真Rita",
-      "text": "今年四月才開的嘉義店員工\n服務態度很好～超讚👍推\n我點了4杯 …",
-      "ts": 1764484800
-    },
-    {
-      "store": "UG嘉義文化店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "小真Rita",
-      "text": "今年四月才開的嘉義店員工\n服務態度很好～超讚👍推\n我點了4杯 …",
-      "ts": 1764484800
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Mr.張",
-      "text": "開幕當天就來排了\n先點餐完再回去等 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "Mr.張",
-      "text": "開幕當天就來排了\n先點餐完再回去等 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "李昭賢",
-      "text": "剛好到新店洽公，依照慣例用UG的Line官網點餐用Line Pay信用卡付費後到店自取，停好車走進去，跟店員告知取餐號碼後取餐，整個流程很順利不需要花太多時間，因應萬聖節的到來，店內有佈置萬聖節的氛圍還蠻應景的。 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 4,
-      "date": "365 天前",
-      "author": "李昭賢",
-      "text": "剛好到新店洽公，依照慣例用UG的Line官網點餐用Line Pay信用卡付費後到店自取，停好車走進去，跟店員告知取餐號碼後取餐，整個流程很順利不需要花太多時間，因應萬聖節的到來，店內有佈置萬聖節的氛圍還蠻應景的。 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "U Chung",
-      "text": "加入會員剛好有三窨十五茉買一送一，點了去冰無糖，店員貼心告知去冰會有小碎冰。\n因為是固定製作量，打開後並沒有滿杯。\n❌十五茉非常不推薦無糖，非常的苦澀。 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG新店民權店",
-      "stars": 3,
-      "date": "365 天前",
-      "author": "U Chung",
-      "text": "加入會員剛好有三窨十五茉買一送一，點了去冰無糖，店員貼心告知去冰會有小碎冰。\n因為是固定製作量，打開後並沒有滿杯。\n❌十五茉非常不推薦無糖，非常的苦澀。 …",
-      "ts": 1764484732
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "黃偉倫",
-      "text": "店面外走一個浮誇路線，裡面休息等待區有很大的人工草皮與裝飾，有濃濃的香芬味，標榜著AI製茶果然很強，人潮絡繹不絕，如果沒預約想現場買門都沒有，至少得等幾個小時，喝起來真的有前中後味很屌，可以自己品嚐看看在看標籤的答案，吸管還特別用三小吸管，孔徑小降低流速，可以吸進更多空氣，品味茶的香氣與奶香味，滿有趣的，下次還要來喝。",
-      "ts": 1764484717
-    },
-    {
-      "store": "UG信義永吉店",
-      "stars": 5,
-      "date": "365 天前",
-      "author": "黃偉倫",
-      "text": "店面外走一個浮誇路線，裡面休息等待區有很大的人工草皮與裝飾，有濃濃的香芬味，標榜著AI製茶果然很強，人潮絡繹不絕，如果沒預約想現場買門都沒有，至少得等幾個小時，喝起來真的有前中後味很屌，可以自己品嚐看看在看標籤的答案，吸管還特別用三小吸管，孔徑小降低流速，可以吸進更多空氣，品味茶的香氣與奶香味，滿有趣的，下次還要來喝。",
-      "ts": 1764484717
+      "author": "M. Chen",
+      "text": "點了招牌的無糖茶\n沒有不好喝，但沒有什麼記憶點。45元一杯。 …",
+      "ts": 1780472815,
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xKUVVtTnVXRFJVYTBGNFUxQkVSVjlyTkVGTVNWRRAB",
+      "firstSeen": 1796025084
     }
   ],
   "ai": {
@@ -6185,6 +2228,13 @@
       "date": "今天"
     },
     {
+      "title": "討論牆| 可不可新品我要喝！可不可「洛檸熟成」6/20期間限定開賣，消暑系「洛神檸檬紅茶」飲料控先沖可不可開喝。 - LINE TODAY",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZLWxKUk01eXZXUmdRVE1pQy1rMklNS3lVN1VRcFcwc1lkUDhmUlBSRHFuSTBveFhZN1UtUHdWOEQ2RFNvN0dsT0tfaG43VmdsMW04Q0NRazZuc1hBQzYzbXpjRi0?oc=5",
+      "source": "LINE TODAY",
+      "brand": "可不可",
+      "date": "昨天"
+    },
+    {
       "title": "2026冬季焙茶、抹茶手搖飲推薦！可不可焙茶烏龍回歸、日出茶太推三倍濃抹茶，10杯手搖飲這樣點 - GirlStyle 女生日常",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONGIyX1h2MTBzY2pSUDRmTEpJbW1FbUlzUVJsOTRESmkyQWRXM0F0eVIxMkhlZ0gxcXZWWUo3M2l5V1ZGYmpLaVRkQm5Gd1dNUGstU1ZuMTFER3J6MTcyZjFYc0pKZ0I2Zm9qcXJCRkRYRXpjVHZnNExvSnR4aUZzWW5iakI1OTI0RmNUamlVX2hFRl9YU0JFQWo3U1Y5ekZYdktwcWRRQkI?oc=5",
       "source": "GirlStyle 女生日常",
@@ -6206,16 +2256,30 @@
       "date": "3 天前"
     },
     {
-      "title": "手搖飲喝到一半驚見「釘書機」 清心福全致歉：全台門市檢討 - Yahoo新聞",
-      "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPZzhUZEtUTVJDR1p6TWNOVkpJblRSWklwYUo5TjBUcXkydk5COENQTVVTUDMwcWJ5QmNCQ3A1b1BlTGYwbi05aktBcnNTTjJYdmVZQ0xSUHBUWTI1Ym5vWGdBNTFyNjZacUVlWkU2amhjOXdSRlVGUlVESWVlODV6QmxneHVIOGR5czRPcWlTMGFJNzJoYkdydWRabG96S1dWaXlXVnFBbzNVMV9wUTNhQzFDZ3kxN01KcWNuNjdjTlhrX0thU21STlRUMFBOZnhkT2t6Ui1WSWFoQk40a0wzb0U3RlFaOVRxYTUtZk9mZUY0TnVSZWZ2S0R4N3VoYjJfaE01YkhGNEZNb2FBanhsNFRhM0NRaG1wdkptTV9TMS1xZ0pwTEtXSkxkME5pZ2ZNbE5jSUlPU1hMcUEwdUJ0TW4wYnJGY2Y0eDZyaDJwYng0Q3RwYWtURmthTzlmeFQ2dGlOUVl3SWhNWG1V?oc=5",
-      "source": "Yahoo新聞",
+      "title": "買清心喝到「釘書機」！監視器拍下意外瞬間 業者致歉：全面停用改膠帶 - 鏡週刊Mirror Media",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9yQ2pPQlN6WjQ5V2p1Wldtd3FEWVRtTVRqTXlGZUpCQ2RaeXlEeEdvaTJTU01ONDFfa2ZGd183S0FMR2pxcFpfMER5V3lIUEZxclB4RzJ1TnlPeHM?oc=5",
+      "source": "鏡週刊Mirror Media",
       "brand": "清心",
       "date": "4 天前"
     },
     {
-      "title": "【清心福全飲料喝到「整台釘書機」 業者道歉】 （#大表哥） - Facebook",
+      "title": "手搖飲喝到「釘書機」！清心福全認疏失道歉：全台門市停用| 生活 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE94elJzamNnS2J6Zll2cTJHM3JDV2VJbXBrTS02Wk9NSWNBWUExODdta1F3Tl83SDRPTUJyTk03YzJ4NWlUd1g5Uw?oc=5",
+      "source": "三立新聞",
+      "brand": "清心",
+      "date": "4 天前"
+    },
+    {
+      "title": "【清心福全飲料喝到「整台釘書機」 業者道歉】\n（#大表哥） - Facebook",
       "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQZWpjT1RaSnlOXzJLMTQybHA3MDI5eU0tMkFLcDh2Sl81QXpYeFR0RlhNeElEQThfa1I4ZUZUZWtfN0ZZVkx4V09HUmhiSVNsaGFpNEhGX0UwQjc4ajB3emhxeFNPWnIwYjgzUmNpSGhvQ2ZfWG9lQXU3cnc2dnFBbFptSWxuVWo4aXJ1Vm1GQ2xscjQ5WUZBZFdDaUNlSWVMNVlhNm1ZT0g0clJRMTJiZVFUeXdaYmlvVk9MYUpON3dXX1Frc2pmVEtyZERSLVo4NldKYzdMcGQxb3JfeHNvSVdmeERwd09UdTU0MWo3OENvNlVDa2Y0YUs4OXlmZGZIZU5wU0o2S1dGazB4VnltN3EtS0xXcl8ybml0S0p3SUllLXZlUVRiRVVBdWFMME1mTThZWDdZa21NOTN5dEotUnVPRnQ0bjRSZXNqb3RQckdtVnh5RGxhUjV3?oc=5",
       "source": "Facebook",
+      "brand": "清心",
+      "date": "4 天前"
+    },
+    {
+      "title": "清心福全飲料喝到「整台釘書機」　業者道歉：全面檢討流程 - ETtoday新聞雲",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zNXotcEtDWmJ4c05FcUZmbFpVa1o2MFpDaEFrZ1A2bnAxWVVjZVdhdF9MbzNfbWVnLUJOakRBWkx3NVdHM3ZScXFxQi16azNrQlRRakRsU2ViYUVwRWfSAUtBVV95cUxPckxKaERQeUpWN1dpMHBmLVQ4UlFSTmVvNnFxQlRDRmZtOTdxT1NBVXRJTE83ZndXUzVteC1WbVdJa09lZG45TXpyX0k?oc=5",
+      "source": "ETtoday新聞雲",
       "brand": "清心",
       "date": "4 天前"
     },
@@ -6232,6 +2296,13 @@
       "source": "ELLE",
       "brand": "可不可",
       "date": "4 天前"
+    },
+    {
+      "title": "1大秋冬新飲品推薦！可不可×BEAMS聯名必收，五桐號「哈密瓜」香甜登場 - 造咖",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5XZktwTWdRTlVpaFNZYWFPTFB2N1VEbWVpN3pYZlZoMnNBeHJQdGFud2t3S3EwM2pEaFVDbEpwem16aTdpbWt2Z2lyS0Fnem1hVkpZUDR2SQ?oc=5",
+      "source": "造咖",
+      "brand": "迷客夏",
+      "date": "6 天前"
     },
     {
       "title": "小孩、阿嬤都愛！50嵐隱藏版「1飲品」沒加茶　內行推：喝8年不膩 - ETtoday新聞雲",
@@ -6283,23 +2354,23 @@
       "date": "10 天前"
     },
     {
-      "title": "Threads爆紅「轉運飲料」怎麼點？50嵐、迷客夏、清心3 款神級開運點法大公開！ - GirlStyle 女生日常",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMTFSQkF6RDRCZW9NRURJQnRReVVDbWp1dXRZVFVFb3FzM01xMktEeTZDWFUyQmdNWnFEV21Bb3VBTHQ5SHQwZ0s0OG1wV19hVHVhS0NqaURrY01NTTVfbG1yZTR6dUw3MzJIanVVa0xsSkxnd1llVlRyTHk4YXljeTlsVQ?oc=5",
-      "source": "GirlStyle 女生日常",
-      "brand": "迷客夏",
-      "date": "11 天前"
+      "title": "可不可「焙茶」系列飲品登場！BEAMS DESIGN限定授權合作商品，買新品贈刺繡布貼盲包 - BEAUTY美人圈",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4xbnhxYkJldTlMdUlucEM2a2JzSGQwT2h5Y2MzaVBIQkNEZGRyMTlpVzBFTElfUTc1SjFvemQxeHE2OC1VYUo0a0M2M0bSAVJBVV95cUxPWmZORks0WE9nZlhFbGl0VUVGNEpjaDhRTTU3Qnd4Y0V2MmE3Qk9maFdTOFFEakhJSkxxRjlpUWZfbkhCZC04djhUcmpoWGRPaURR?oc=5",
+      "source": "BEAUTY美人圈",
+      "brand": "可不可",
+      "date": "13 天前"
+    },
+    {
+      "title": "可不可BEAMS周邊11/24開賣！棒球帽、零錢包等7大商品價格整理，五桐號哈密瓜烏龍新登場 - TVBS 女人我最大",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9na3VRY3RBLTZFZHBwLTVzU1pXT0sxYzBVNkpsRGw0Rk5SeDMyczlJWThaQ0MxT051ek5NcUR5VWV2akNRNVcwNHhhaGRSMzVERVNz?oc=5",
+      "source": "TVBS 女人我最大",
+      "brand": "可不可",
+      "date": "14 天前"
     },
     {
       "title": "BEAMS DESIGN新周邊開箱：11/24上市！與可不可限定合作推出5款周邊＋3款飲品 - Harper's BAZAAR",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPY1F3bDlQaDVFOEVobUZwWm1YTk5rakl3MnZSaDV4UlJLNVp6SHhBWE9Fcm9BSFpzU1JBUVpoV0VnUDJEQnZoVFpjQ0tOXzB4T2szTjNCYkRLeW5aYnN4NUlHWmZ2ZUc1UXRKMGpXeF9NMzltckdOeFY1bk1qSWp1am85cU5VWk5MMzNrSkk4c2drZmxtZVB2TWxB?oc=5",
       "source": "Harper's BAZAAR",
-      "brand": "可不可",
-      "date": "15 天前"
-    },
-    {
-      "title": "可不可ｘBEAMS DESIGN太潮！白玉紅豆歐蕾、焙茶烏龍奶３飲品＋５款丹寧周邊 - 食尚玩家",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9hcmNEYXIxclJKZENDa3kzcXpiQWZ3WWpjRVB5RzZ0TFNhUnJfLWtWbWp1ZTJkcFV4R0Y0WUFFRmYwNlo5NlotMjJQWEFFWnlGZm8zSQ?oc=5",
-      "source": "食尚玩家",
       "brand": "可不可",
       "date": "15 天前"
     },
@@ -6344,39 +2415,11 @@
       "source": "Niusnews 妞新聞",
       "brand": "迷客夏",
       "date": "20 天前"
-    },
-    {
-      "title": "迷客夏冬季新品「太妃序曲」11月11日香甜上市 雙11限定「買11贈11」！ - 工商時報",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE52UEpQNlpSM3lLMDYtMFZXUHFKcG9SSDl4SUZScEJCY1NTZ01RUGt1aGFPNjkxNWtvb19hZjlBZ2dfWk5UTC1VdU95YVNWZWpyMEcyMGNJcnZTaFZsUHc4?oc=5",
-      "source": "工商時報",
-      "brand": "迷客夏",
-      "date": "21 天前"
-    },
-    {
-      "title": "迷客夏買11送11寄杯喝！抹茶、焙茶、娜杯太妃、可可9大新品，未開賣就爆紅|美食 - WalkerLand 窩客島",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TbDRGRHJUVWJhcHBfWENlS2dWMTZVZnI2SEp1SXdpdXZyay1pSmRjdWFoelo5aEFFWXk5Yl9tbkdqQnZQbFhLeGZFdzVGUHNCZ1hDUmNKVkFZQjdydXc?oc=5",
-      "source": "WalkerLand 窩客島",
-      "brand": "迷客夏",
-      "date": "21 天前"
-    },
-    {
-      "title": "迷客夏「太妃序曲」後天上市　買新品免費加料、11元加購紅茶 - ETtoday旅遊雲",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CendrRlZqdVc0ZnNLUlZBbGV2ZVMyLTkzRDctTENsbloxcU1FdWlfRWhzbkdnLVRpVDF5MF91b19QTExQT2tZQk1JcS15TEY0Qm1haHlhejBFQdIBT0FVX3lxTFA5LVk2QUJTVFBJSkNrS3ZhTjYtWENlV3NZVldIeDkxRHVfS1YwR2l2b0tjRzFUcU83V2Z4U2tPNEZIbHJhZVFRUl9mQ1NxRTQ?oc=5",
-      "source": "ETtoday旅遊雲",
-      "brand": "迷客夏",
-      "date": "21 天前"
-    },
-    {
-      "title": "歇腳亭和UG手搖茶助攻 聯發前三季每股賺2.51元 - 自由財經",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZdzdwTWthU0RtM2llNDM4LW9hMHIxaXB4d0wxamNDVTFwT2xTSWxOR093cTd5T3VSNENhUUgtdm0wc1dHYzRfNXFBZGZwd3ZJRjFlWFRVdWlUV3hfN3JF0gFkQVVfeXFMTmZhQ29BdFdIRG96OFFrUHNtVFJhbTlQN2JpV3RIRDlmbVBQTG14ZTB3d3c1cTRWWFVnN1FtVXlfYUwwNndCUDJua1FON3lxYmUyY1h5VEtSVTJ5Rm0tWGdNb3pnTA?oc=5",
-      "source": "自由財經",
-      "brand": "UG 聯發",
-      "date": "24 天前"
     }
   ],
   "buzzMeta": {
-    "generatedAt": "2026-11-30 07:08",
-    "news": 343,
+    "generatedAt": "2026-11-30 07:52",
+    "news": 360,
     "ptt": 28,
     "threads": 60,
     "trendsReal": true,
