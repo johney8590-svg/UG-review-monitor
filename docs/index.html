@@ -49,6 +49,19 @@
   .filters input[type=search]{width:170px}
   .fcount{margin-left:auto;font-size:12px;color:var(--muted)}
 
+  .picker{position:relative}
+  .picker>button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
+  .picker>button.on{border-color:var(--green);color:var(--green);font-weight:600;background:var(--green-bg)}
+  .pick-panel{position:absolute;top:calc(100% + 4px);left:0;z-index:8;width:300px;max-width:92vw;background:#fff;border:1px solid var(--line);
+    border-radius:6px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .pick-panel input[type=search]{width:100%;margin-bottom:8px}
+  .pick-tools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .pick-list{max-height:320px;overflow:auto;border-top:1px solid var(--line2)}
+  .pick-zone{font-size:12px;color:var(--muted);padding:8px 2px 2px;display:flex;justify-content:space-between;align-items:center}
+  .pick-zone a{cursor:pointer;text-decoration:underline}
+  .pick-list label{display:flex;align-items:center;gap:8px;padding:6px 4px;cursor:pointer;border-radius:4px}
+  .pick-list label:hover{background:var(--green-bg)}
+  .pick-list label small{margin-left:auto;color:var(--muted)}
   .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:24px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
   .kpi .label{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -114,7 +127,7 @@
   @media (max-width:900px){ .kpis{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:1fr} }
   @media (max-width:640px){
     .kpis{grid-template-columns:repeat(2,1fr)} .hide-m{display:none}
-    .filters{position:static} .filters select{flex:1 1 45%} .filters input[type=search]{flex:1 1 100%;width:auto}
+    .filters{position:static} .filters select,.picker{flex:1 1 45%} .picker>button{width:100%;text-align:left;min-height:44px} .filters input[type=search]{flex:1 1 100%;width:auto}
     .seg{flex:1 1 100%} .seg button{flex:1;min-height:44px} .fcount{margin-left:0;width:100%}
     .bar-row{grid-template-columns:90px 1fr 32px}
   }
@@ -143,7 +156,17 @@
     <select id="fType" aria-label="直營或加盟">
       <option value="">直營＋加盟</option><option>直營</option><option>加盟</option>
     </select>
-    <select id="fStore" aria-label="門市"></select>
+    <div class="picker" id="storePick">
+      <button type="button" id="storeBtn" aria-haspopup="true">全部門市 ▾</button>
+      <div class="pick-panel" id="storePanel" hidden>
+        <input type="search" id="storeQ" placeholder="輸入店名搜尋，可複選">
+        <div class="pick-tools">
+          <button type="button" class="btn ghost sm" id="storeAll">勾選目前列出的</button>
+          <button type="button" class="btn ghost sm" id="storeNone">全部取消</button>
+        </div>
+        <div class="pick-list" id="storeList"></div>
+      </div>
+    </div>
     <select id="fStars" aria-label="星等">
       <option value="">全部星等</option><option value="neg">負評（1–2★）</option>
       <option value="1">1★</option><option value="2">2★</option><option value="3">3★</option><option value="pos">好評（4–5★）</option>
@@ -246,7 +269,11 @@ function prep(){
   REV=DATA.gReviews.map(r=>({...r,t:r.ts||r.firstSeen||0,cats:catsOf(r.text),
     zone:(SINFO[r.store]||{}).zone||'',type:(SINFO[r.store]||{}).type||''}));
 }
-const storeOK=n=>{const s=SINFO[n]||{};return(!F.z||s.zone===F.z)&&(!F.t||s.type===F.t)&&(!F.s||n===F.s);};
+const selStores=()=>F.s?F.s.split(','):[];
+let _selKey=null,_selSet=null;
+const selSet=()=>{if(_selKey!==F.s){_selKey=F.s;_selSet=new Set(selStores());}return _selSet;};
+const storeOK=n=>{const s=SINFO[n]||{};return(!F.z||s.zone===F.z)&&(!F.t||s.type===F.t)&&(!F.s||selSet().has(n));};
+const storeLabel=()=>{const a=selStores();return !a.length?'全部':a.length<=3?a.map(short).join('、'):`${a.length} 家門市`;};
 const since=()=>F.p==='all'?0:Date.now()/1000-(+F.p)*86400;
 const qOK=r=>{if(!F.q)return true;const q=F.q.toLowerCase();return(r.text||'').toLowerCase().includes(q)||(r.author||'').toLowerCase().includes(q);};
 const starOK=r=>!F.st||(F.st==='neg'?isNeg(r):F.st==='pos'?r.stars>=4:r.stars===+F.st);
@@ -257,22 +284,20 @@ const scoped=()=>{const t0=since();return REV.filter(r=>storeOK(r.store)&&r.t>=t
 function buildControls(){
   const zones=[...new Set(DATA.stores.map(s=>s.zone).filter(Boolean))];
   $('#fZone').innerHTML='<option value="">全部區域</option>'+zones.map(z=>`<option>${esc(z)}</option>`).join('');
-  $('#fStore').innerHTML='<option value="">全部門市</option>'+zones.map(z=>`<optgroup label="${esc(z)}">`+
-    DATA.stores.filter(s=>s.zone===z).map(s=>`<option value="${esc(s.name)}">${esc(short(s.name))}</option>`).join('')+'</optgroup>').join('');
   $('#fCat').innerHTML='<option value="">全部問題分類</option>'+CAT_NAMES.map(c=>`<option>${c}</option>`).join('');
   $('#fPeriod').innerHTML=[['1','24 小時'],['7','7 天'],['30','30 天'],['90','90 天'],['all','全部']]
     .map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
   $('#revSort').innerHTML=[['new','最新'],['low','星等低→高'],['seen','最近抓到']].map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
 }
 function syncControls(){
-  $('#fZone').value=F.z;$('#fType').value=F.t;$('#fStore').value=F.s;$('#fStars').value=F.st;$('#fCat').value=F.c;
+  $('#fZone').value=F.z;$('#fType').value=F.t;renderStorePick();$('#fStars').value=F.st;$('#fCat').value=F.c;
   if(document.activeElement!==$('#fQ'))$('#fQ').value=F.q;
   document.querySelectorAll('#fPeriod button').forEach(b=>b.classList.toggle('active',b.dataset.v===F.p));
   document.querySelectorAll('#revSort button').forEach(b=>b.classList.toggle('active',b.dataset.v===revSort));
 }
 function bindControls(){
   $('#fPeriod').addEventListener('click',e=>{if(e.target.dataset.v)setF('p',e.target.dataset.v);});
-  [['#fZone','z'],['#fType','t'],['#fStore','s'],['#fStars','st'],['#fCat','c']].forEach(([id,k])=>$(id).addEventListener('change',e=>setF(k,e.target.value)));
+  [['#fZone','z'],['#fType','t'],['#fStars','st'],['#fCat','c']].forEach(([id,k])=>$(id).addEventListener('change',e=>setF(k,e.target.value)));
   let tm;$('#fQ').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>setF('q',e.target.value.trim()),250);});
   $('#fClear').addEventListener('click',()=>{Object.assign(F,{p:'30',z:'',t:'',s:'',st:'',c:'',q:''});$('#fQ').value='';revShown=30;writeHash();syncControls();render();});
   $('#revSort').addEventListener('click',e=>{if(e.target.dataset.v){revSort=e.target.dataset.v;revShown=30;syncControls();renderReviews();}});
@@ -282,6 +307,30 @@ function bindControls(){
   $('#revExportBtn').addEventListener('click',exportReviews);
   document.addEventListener('click',e=>{const el=e.target.closest('[data-set]');if(!el)return;
     const [k,v]=el.dataset.set.split('=');setF(k,F[k]===v?'':v);});
+  /* 門市複選 */
+  $('#storeBtn').addEventListener('click',()=>{const p=$('#storePanel');p.hidden=!p.hidden;if(!p.hidden){$('#storeQ').value='';renderStorePick();$('#storeQ').focus();}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#storePick'))$('#storePanel').hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#storePanel').hidden=true;});
+  $('#storeQ').addEventListener('input',renderStorePick);
+  $('#storeList').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const set=new Set(selStores());
+    e.target.checked?set.add(e.target.value):set.delete(e.target.value);setF('s',[...set].join(','));});
+  $('#storeList').addEventListener('click',e=>{const z=e.target.dataset.zone;if(z==null)return;
+    const set=new Set(selStores());pickVisible().filter(x=>x.zone===z).forEach(x=>set.add(x.name));setF('s',[...set].join(','));});
+  $('#storeAll').addEventListener('click',()=>{const set=new Set(selStores());pickVisible().forEach(x=>set.add(x.name));setF('s',[...set].join(','));});
+  $('#storeNone').addEventListener('click',()=>setF('s',''));
+}
+
+/* 門市複選面板：會跟著「區域／直營加盟」篩選縮小名單，輸入文字可搜尋 */
+function pickVisible(){const q=($('#storeQ').value||'').trim().toLowerCase();
+  return DATA.stores.filter(x=>(!F.z||x.zone===F.z)&&(!F.t||x.type===F.t)&&(!q||x.name.toLowerCase().includes(q)));}
+function renderStorePick(){
+  const sel=selSet(), n=sel.size, btn=$('#storeBtn');
+  btn.textContent=(n?(n===1?short([...sel][0]):`已選 ${n} 家門市`):'全部門市')+' ▾';btn.classList.toggle('on',n>0);
+  if($('#storePanel').hidden)return;
+  const vis=pickVisible(), zones=[...new Set(vis.map(x=>x.zone))];
+  $('#storeList').innerHTML=zones.map(z=>`<div class="pick-zone"><span>${esc(z||'未分區')}</span><a data-zone="${esc(z)}">全選此區</a></div>`+
+    vis.filter(x=>x.zone===z).map(x=>`<label><input type="checkbox" value="${esc(x.name)}" ${sel.has(x.name)?'checked':''}>${esc(short(x.name))}<small>${esc(x.type||'')}</small></label>`).join('')).join('')
+    ||'<div class="empty">找不到符合的門市</div>';
 }
 
 /* ───── 資料狀態 ───── */
@@ -409,7 +458,7 @@ function revListData(){
 function filterSheet(){
   const pl=F.p==='all'?'全部期間':F.p==='1'?'近24小時':`近${F.p}天`;
   const stL={'':'全部',neg:'負評（1–2★）',pos:'好評（4–5★）','1':'1★','2':'2★','3':'3★'}[F.st];
-  return [['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s||'全部'],['星等',stL],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
+  return [['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['星等',stL],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
     ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
 }
 function exportReviews(){
@@ -422,7 +471,7 @@ function exportReviews(){
   const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[5,10,6,18,6,12,12,18,80,14,40].map(w=>({wch:w}));
   XLSX.utils.book_append_sheet(wb,ws,'評論列表');
   const w2=XLSX.utils.json_to_sheet(filterSheet());w2['!cols']=[{wch:14},{wch:30}];XLSX.utils.book_append_sheet(wb,w2,'篩選條件');
-  const tag=[F.z,F.t,F.s&&short(F.s),F.st&&{neg:'負評',pos:'好評'}[F.st]||F.st&&F.st+'星',F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  const tag=[F.z,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.st&&{neg:'負評',pos:'好評'}[F.st]||F.st&&F.st+'星',F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
   XLSX.writeFile(wb,`UG評論列表_${list.length}則${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
 function renderReviews(){
@@ -455,7 +504,7 @@ function exportXlsx(){
   const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),'問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author}));
   const zones=[...new Set(det.map(r=>r.zone))];
   const s3=CAT_NAMES.map(c=>{const row={'問題分類':c,'合計':0};zones.forEach(z=>{const n=det.filter(r=>r.zone===z&&r.cats.includes(c)).length;row[z]=n;row['合計']+=n;});return row;}).sort((a,b)=>b['合計']-a['合計']);
-  const s4=[['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s||'全部'],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
+  const s4=[['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
     ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
   const wb=XLSX.utils.book_new();
   const add=(r,name,w)=>{const ws=XLSX.utils.json_to_sheet(r.length?r:[{'說明':'這個條件下沒有資料'}]);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name);};
@@ -463,7 +512,7 @@ function exportXlsx(){
   add(s2,'負評明細',[10,6,18,6,12,18,80,14]);
   add(s3,'問題分類統計',[16,8,...zones.map(()=>12)]);
   add(s4,'篩選條件',[14,30]);
-  const tag=[F.z,F.t,F.s&&short(F.s),F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  const tag=[F.z,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
   XLSX.writeFile(wb,`UG負評輔導_${pl}${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
 
@@ -479,7 +528,7 @@ async function load(manual){
       DATA={stores:d.stores||[],gReviews:d.gReviews||[],negEvents:d.negEvents||[],meta:d.meta||{},today:d.today};
       prep();
       if(!built){buildControls();bindControls();built=true;}
-      if(F.s&&!SINFO[F.s])F.s='';
+      F.s=selStores().filter(n=>SINFO[n]).join(',');
       syncControls();render();
       if(manual||changed&&DATA.meta.updatedAt&&load.once)toast('已載入最新資料');
     }else{renderStatus();if(manual)toast('目前已經是最新資料');}
