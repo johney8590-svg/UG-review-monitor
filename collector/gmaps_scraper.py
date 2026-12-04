@@ -134,6 +134,24 @@ def _browser_ctx():
     return _PW["ctx"]
 
 
+def _debug_dump(page, query):
+    """SCRAPE_DEBUG=1 時，把失敗頁面截圖與帳號狀態存到 debug/，方便判斷是否被登出。"""
+    import os, pathlib
+    if not os.environ.get("SCRAPE_DEBUG"):
+        return
+    d = pathlib.Path("debug"); d.mkdir(exist_ok=True)
+    safe = re.sub(r"[^\w]", "_", query)[:40]
+    try:
+        page.screenshot(path=str(d / f"{safe}.png"), full_page=False)
+        acct = page.evaluate("""() => [...document.querySelectorAll('a[aria-label],button[aria-label]')]
+            .map(e => e.getAttribute('aria-label')).filter(t => /帳戶|Account|登入|Sign in/.test(t)).slice(0,5)""")
+        limited = page.evaluate("() => document.body.innerText.includes('只顯示部分內容')")
+        sort_btns = page.evaluate("""() => [...document.querySelectorAll('button')].filter(b => /排序/.test(b.getAttribute('aria-label')||b.innerText)).map(b => (b.getAttribute('aria-label')||'') + '|' + b.innerText.trim()).slice(0,5)""")
+        print(f"    🔎 帳號元素={acct} 部分內容檢視={limited} 排序按鈕={sort_btns}", flush=True)
+    except Exception as e:
+        print(f"    🔎 debug 失敗：{e}", flush=True)
+
+
 def scrape_place(query, limit=20, headless=True):
     r = scrape_place_full(query, limit)
     return r["rating"], r["total"], r["reviews"], r["place_id"]
@@ -211,6 +229,7 @@ def scrape_place_full(query, limit=20):
                     page.wait_for_timeout(1500)
                     if attempt:
                         print(f"    ⚠ 「{query}」排序最新失敗：{str(e)[:80]}", flush=True)
+                        _debug_dump(page, query)
 
         # 需要更多才捲動（未登入時 Google 只給約 5 則，捲了也沒用）
         for _ in range(3 if logged_in else 0):

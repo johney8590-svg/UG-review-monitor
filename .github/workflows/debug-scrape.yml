@@ -1,0 +1,35 @@
+name: debug-scrape
+
+on:
+  workflow_dispatch:
+    inputs:
+      stores:
+        description: "只抓這幾家（逗號分隔，部分店名即可）"
+        default: "信義虎林,汐止中興,平鎮中豐"
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: 除錯抓取（不 commit）
+        env:
+          SCRAPE_WORKERS: "1"
+          SCRAPE_DEBUG: "1"
+          SCRAPE_ONLY: ${{ inputs.stores }}
+          GMAPS_COOKIES: ${{ secrets.GMAPS_COOKIES }}
+        run: python collector/google_reviews.py || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: debug-screens
+          path: debug/
+          if-no-files-found: ignore

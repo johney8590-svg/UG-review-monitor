@@ -208,6 +208,9 @@ def collect_google():
     stores_out, reviews_out, snapshot = [], [], {}
 
     all_stores = _load_stores()
+    only = [x.strip() for x in os.environ.get("SCRAPE_ONLY", "").split(",") if x.strip()]
+    if only:   # 除錯：只抓指定門市，且不寫回資料
+        all_stores = [s for s in all_stores if any(o in s["name"] for o in only)]
     prefetched = _prefetch_scraper(all_stores)
     hists = {}
     for i, s in enumerate(all_stores, 1):
