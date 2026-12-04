@@ -195,7 +195,10 @@
   <section>
     <div class="sec-head">
       <h2>評論列表<span class="hint" id="revHint"></span></h2>
-      <div class="seg" id="revSort"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="seg" id="revSort"></div>
+        <button class="btn" id="revExportBtn">⬇ 匯出評論列表</button>
+      </div>
     </div>
     <div class="card" id="revList"></div>
     <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="moreBtn" hidden>載入更多</button></div>
@@ -276,6 +279,7 @@ function bindControls(){
   $('#moreBtn').addEventListener('click',()=>{revShown+=30;renderReviews();});
   $('#reloadBtn').addEventListener('click',()=>load(true));
   $('#exportBtn').addEventListener('click',exportXlsx);
+  $('#revExportBtn').addEventListener('click',exportReviews);
   document.addEventListener('click',e=>{const el=e.target.closest('[data-set]');if(!el)return;
     const [k,v]=el.dataset.set.split('=');setF(k,F[k]===v?'':v);});
 }
@@ -395,11 +399,34 @@ function renderZones(){
 
 /* ───── 評論列表 ───── */
 function hl(t){const s=esc(t);if(!F.q)return s;const q=esc(F.q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(q,'gi'),m=>`<mark>${m}</mark>`);}
-function renderReviews(){
-  const now=Date.now()/1000, list=scoped().filter(starOK);
+function revListData(){
+  const list=scoped().filter(starOK);
   if(revSort==='new')list.sort((a,b)=>b.t-a.t||(b.firstSeen||0)-(a.firstSeen||0));
   else if(revSort==='low')list.sort((a,b)=>a.stars-b.stars||b.t-a.t);
   else list.sort((a,b)=>(b.firstSeen||0)-(a.firstSeen||0)||b.t-a.t);
+  return list;
+}
+function filterSheet(){
+  const pl=F.p==='all'?'全部期間':F.p==='1'?'近24小時':`近${F.p}天`;
+  const stL={'':'全部',neg:'負評（1–2★）',pos:'好評（4–5★）','1':'1★','2':'2★','3':'3★'}[F.st];
+  return [['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s||'全部'],['星等',stL],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
+    ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
+}
+function exportReviews(){
+  if(typeof XLSX==='undefined'){toast('Excel 元件還在載入，請過幾秒再按一次');return;}
+  const list=revListData();
+  if(!list.length){toast('這個條件下沒有評論可以匯出');return;}
+  const rows=list.map((r,i)=>({'#':i+1,'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),
+    '系統抓到日期':fmtD(r.firstSeen),'問題分類':isNeg(r)?r.cats.join('、'):'','評論內容':r.text,'評論者':r.author,'Google 地圖':mapUrl(r.store)}));
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[5,10,6,18,6,12,12,18,80,14,40].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb,ws,'評論列表');
+  const w2=XLSX.utils.json_to_sheet(filterSheet());w2['!cols']=[{wch:14},{wch:30}];XLSX.utils.book_append_sheet(wb,w2,'篩選條件');
+  const tag=[F.z,F.t,F.s&&short(F.s),F.st&&{neg:'負評',pos:'好評'}[F.st]||F.st&&F.st+'星',F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  XLSX.writeFile(wb,`UG評論列表_${list.length}則${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
+}
+function renderReviews(){
+  const now=Date.now()/1000, list=revListData();
   $('#revHint').textContent=`符合條件 ${list.length} 則`;
   $('#fCount').textContent=`符合條件：${list.length} 則評論`;
   $('#revList').innerHTML=list.slice(0,revShown).map(r=>`
