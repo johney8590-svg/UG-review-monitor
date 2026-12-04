@@ -196,7 +196,7 @@ def _prefetch_scraper(stores):
         if li:
             print(f"✅ 以爬蟲帳號登入：{li}/{len(ok)} 店為登入狀態（可抓最新評論）", flush=True)
         else:
-            print("❌ 有設定 GMAPS_COOKIES 但沒有登入成功（cookies 可能過期），本次以未登入模式抓取", flush=True)
+            print("❌ 有設定 GMAPS_COOKIES 但沒有登入成功（Google 已讓這組 cookies 失效），本次以未登入模式抓取", flush=True)
     return out
 
 
@@ -255,11 +255,11 @@ def collect_google():
         })
 
         for r in reviews:
-            if not r["text"]:
-                continue
+            if not r["text"] and not (0 < r["stars"] <= 2):
+                continue   # 只評星沒寫字的好評略過；1–2★ 就算沒寫字也要留，才知道誰給了負評
             reviews_out.append({
                 "store": name, "stars": r["stars"], "date": _rel_date(r["ts"]),
-                "author": r["author"], "text": r["text"], "ts": r["ts"],
+                "author": r["author"], "text": r["text"] or "（只給星等，未留文字）", "ts": r["ts"],
                 "id": r.get("id"),
             })
 

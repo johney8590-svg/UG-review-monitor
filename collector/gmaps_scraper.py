@@ -182,7 +182,11 @@ def scrape_place_full(query, limit=20):
             cid = str(int(m.group(2), 16))
 
         # 未登入時右上角有「登入」連結（ServiceLogin）；有登入就沒有
-        logged_in = bool(_PW.get("has_login")) and page.query_selector('a[href*="ServiceLogin"]') is None
+        # 未登入的特徵：右上角有「登入」按鈕、或頁面顯示「只顯示部分內容」
+        signin_btn = page.evaluate("""() => [...document.querySelectorAll('a,button')].some(e =>
+            /^(登入|Sign in)$/.test((e.getAttribute('aria-label') || e.innerText || '').trim()))""")
+        limited = page.evaluate("() => document.body.innerText.includes('只顯示部分內容')")
+        logged_in = bool(_PW.get("has_login")) and not signin_btn and not limited
         _PW["logged_in"] = logged_in
 
         # 各星級評論數：aria-label 形如「1 星級、44 則評論」

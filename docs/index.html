@@ -761,7 +761,7 @@ function renderNegAlert(){
         <span class="rev-date">新增 ${e.count} 則・偵測於 ${ago(e.detectedAt)}</span>
         <span class="neg-flag">負評</span>
       </div>
-      <div class="rev-text">${e.text?e.text:'內文需登入 Google 才看得到，請點下方連結查看最新評論。'}</div>
+      <div class="rev-text">${e.text?e.text:'系統這次沒抓到這則評論的內容，請點下方連結到 Google 地圖查看。'}</div>
       ${e.url?`<div class="rev-author"><a href="${e.url}" target="_blank" rel="noopener">在 Google 地圖查看 →</a></div>`:''}
     </div>`).join(''):'<div class="sub">最近 72 小時沒有新的 1–2 星評論。</div>';
 }
