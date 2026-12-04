@@ -273,7 +273,7 @@ def collect_google():
                 # 詳細欄位（爬蟲才有；None 代表這則不是用新版爬蟲抓的，狀態未知）
                 "reply": r.get("reply"), "replyDate": r.get("replyDate"),
                 "guide": r.get("guide"), "rvCount": r.get("rvCount"),
-                "photos": r.get("photos"), "sub": r.get("sub"), "edited": r.get("edited"),
+                "sub": r.get("sub"), "edited": r.get("edited"),
             })
 
     if not snapshot:
@@ -316,7 +316,9 @@ def _merge_reviews(old, new, keep_days=90):
             r["firstSeen"] = min(prev.get("firstSeen", first_seen), first_seen)
             r["ts"] = r.get("ts") or prev.get("ts")
             r["id"] = r.get("id") or prev.get("id")
-            for k in ("reply", "replyDate", "guide", "rvCount", "photos", "sub", "edited"):
+            if len(prev.get("text") or "") > len(r.get("text") or "") and not (prev.get("text") or "").startswith("（"):
+                r["text"] = prev["text"]   # 這次只抓到截斷版，保留之前較完整的內文
+            for k in ("reply", "replyDate", "guide", "rvCount", "sub", "edited"):
                 if r.get(k) is None and prev.get(k) is not None:
                     r[k] = prev[k]
             merged[merged.index(prev)] = r

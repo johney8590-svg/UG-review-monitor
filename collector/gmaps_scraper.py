@@ -153,8 +153,6 @@ def _debug_dump(page, query):
 
 
 _GRAB_JS = r"""() => {
-  // 只展開評論卡片裡的「更多」；頁面最下方的「顯示更多」會跳出登入視窗，不能點
-  document.querySelectorAll('div.jftiEf button.w8nwRe').forEach(b => { try { b.click(); } catch (e) {} });
   return [...document.querySelectorAll('div.jftiEf')].map(c => {
     const q = sel => c.querySelector(sel);
     const all = c.innerText || '';
@@ -184,7 +182,6 @@ _GRAB_JS = r"""() => {
       reply, replyDate,
       guide: /在地嚮導/.test(info),
       rvCount: +((info.match(/([\d,]+)\s*則評論/) || [])[1] || '0').replace(/,/g, ''),
-      photos: c.querySelectorAll('button.Tya61d').length,
       sub,
     };
   });
@@ -194,6 +191,11 @@ _GRAB_JS = r"""() => {
 def _grab_cards(page):
     """把目前頁面上看得到的評論卡片一次抓成 dict（含業主回覆、評論者資訊、細項評分、照片數）。"""
     out = []
+    # 只展開評論卡片裡的「更多」；頁面最下方的「顯示更多」會跳出登入視窗，不能點
+    n = page.evaluate("""() => { const b = [...document.querySelectorAll(
+        'div.jftiEf button.w8nwRe, div.jftiEf button[aria-label="顯示更多"]')]; b.forEach(x => { try { x.click(); } catch (e) {} }); return b.length; }""")
+    if n:
+        page.wait_for_timeout(700)
     for r in page.evaluate(_GRAB_JS):
         date_txt = re.sub(r"^上次編輯：", "", r.pop("dateTxt") or "")
         r["stars"] = _stars_from_label(r.pop("starLabel") or "")
@@ -271,7 +273,7 @@ def scrape_place_full(query, limit=20):
             overview_cards = _grab_cards(page)
             topics = page.evaluate("""() => [...document.querySelectorAll('[role="radio"][aria-label]')]
                 .map(e => (e.getAttribute('aria-label') || '').match(/有\\s*([\\d,]+)\\s*則評論提到(.+)/))
-                .filter(Boolean).map(m => ({t: m[2].trim(), n: parseInt(m[1].replace(/,/g, ''))}))""")
+                .filter(Boolean).map(m => ({t: m[2].trim(), n: parseInt(m[1].replace(/,/g, ''))})).filter(x => !['但','也','都','很'].includes(x.t))""")
         except Exception:
             overview_cards = []
 
