@@ -152,6 +152,57 @@ def _debug_dump(page, query):
         print(f"    🔎 debug 失敗：{e}", flush=True)
 
 
+_GRAB_JS = r"""() => {
+  // 只展開評論卡片裡的「更多」；頁面最下方的「顯示更多」會跳出登入視窗，不能點
+  document.querySelectorAll('div.jftiEf button.w8nwRe').forEach(b => { try { b.click(); } catch (e) {} });
+  return [...document.querySelectorAll('div.jftiEf')].map(c => {
+    const q = sel => c.querySelector(sel);
+    const all = c.innerText || '';
+    const starEl = q('span.kvMYJc, [role="img"][aria-label*="星"]');
+    const replyBox = q('.CDe7pd');
+    let reply = '', replyDate = '';
+    if (replyBox) {
+      reply = (replyBox.querySelector('.wiI7pd')?.innerText || '').trim();
+      replyDate = (replyBox.querySelector('.DZSIDd')?.innerText || '').trim();
+    }
+    if (!reply) {   // 備援：用文字切
+      const m = all.match(/業主回應\s*([^\n]*)\n+([\s\S]+)$/);
+      if (m) { replyDate = m[1].trim(); reply = m[2].trim(); }
+    }
+    const textEl = [...c.querySelectorAll('span.wiI7pd')].find(e => !replyBox || !replyBox.contains(e));
+    const info = (q('.RfnDt')?.innerText || '');
+    const sub = {};
+    for (const m of all.matchAll(/(餐點|服務|氣氛)：\s*(\d)/g)) sub[m[1]] = +m[2];
+    const dateTxt = (q('span.rsqaWe, .xRkPPb')?.innerText || '').trim();
+    return {
+      id: c.getAttribute('data-review-id'),
+      author: (q('.d4r55')?.innerText || '').trim() || '匿名',
+      starLabel: starEl ? starEl.getAttribute('aria-label') : '',
+      text: (textEl?.innerText || '').trim(),
+      dateTxt,
+      edited: /編輯/.test(dateTxt),
+      reply, replyDate,
+      guide: /在地嚮導/.test(info),
+      rvCount: +((info.match(/([\d,]+)\s*則評論/) || [])[1] || '0').replace(/,/g, ''),
+      photos: c.querySelectorAll('button.Tya61d').length,
+      sub,
+    };
+  });
+}"""
+
+
+def _grab_cards(page):
+    """把目前頁面上看得到的評論卡片一次抓成 dict（含業主回覆、評論者資訊、細項評分、照片數）。"""
+    out = []
+    for r in page.evaluate(_GRAB_JS):
+        date_txt = re.sub(r"^上次編輯：", "", r.pop("dateTxt") or "")
+        r["stars"] = _stars_from_label(r.pop("starLabel") or "")
+        r["ts"] = _rel_to_ts(date_txt) if date_txt else 0
+        r["replyDate"] = re.sub(r"^業主回應\s*", "", r.get("replyDate") or "")
+        out.append(r)
+    return out
+
+
 def scrape_place(query, limit=20, headless=True):
     r = scrape_place_full(query, limit)
     return r["rating"], r["total"], r["reviews"], r["place_id"]
@@ -162,6 +213,7 @@ def scrape_place_full(query, limit=20):
     星等、總評論數、各星級評論數（用來偵測新 1 星）、看得到的幾則評論。
     ⚠ Google 未登入只給少量評論、不能排序最新，所以「新負評」靠各星級數量的變化偵測。"""
     rating, total, reviews, place_id, hist, cid = None, 0, [], None, {}, None
+    topics, overview_cards = [], []
     page = _browser_ctx().new_page()
     page.set_default_timeout(12000)
     try:
@@ -213,6 +265,16 @@ def scrape_place_full(query, limit=20):
             if mt:
                 total = int(mt.group(1).replace(",", ""))
 
+        # 先抓「總覽」頁看得到的評論（跟「評論」分頁的不完全一樣，兩邊合併能多拿幾則）與評論常見主題
+        seen = set()
+        try:
+            overview_cards = _grab_cards(page)
+            topics = page.evaluate("""() => [...document.querySelectorAll('[role="radio"][aria-label]')]
+                .map(e => (e.getAttribute('aria-label') || '').match(/有\\s*([\\d,]+)\\s*則評論提到(.+)/))
+                .filter(Boolean).map(m => ({t: m[2].trim(), n: parseInt(m[1].replace(/,/g, ''))}))""")
+        except Exception:
+            overview_cards = []
+
         # 「評論」分頁（用 innerText 完全等於「評論」，避免點到別的 tab）
         tab = page.locator('button[role="tab"]', has_text=re.compile(r"^\s*評論\s*$"))
         if tab.count():
@@ -247,30 +309,13 @@ def scrape_place_full(query, limit=20):
                 page.mouse.wheel(0, 4000)
             page.wait_for_timeout(1500)
 
-        for more in page.query_selector_all('button.w8nwRe, button[aria-label*="顯示更多"]'):
-            try:
-                more.click(timeout=1500)
-            except Exception:
-                pass
-
-        seen = set()
-        # 只選外層 div.jftiEf（內層 div 也有 data-review-id，會造成重複）
-        for c in page.query_selector_all('div.jftiEf'):
-            rid = c.get_attribute("data-review-id")
-            author_el = c.query_selector('.d4r55')
-            author = (author_el.inner_text().strip() if author_el else "") or "匿名"
-            star_el = c.query_selector('span.kvMYJc, [role="img"][aria-label*="星"]')
-            stars = _stars_from_label(star_el.get_attribute("aria-label")) if star_el else 0
-            text_el = c.query_selector('span.wiI7pd')
-            text = text_el.inner_text().strip() if text_el else ""
-            date_el = c.query_selector('span.rsqaWe, .xRkPPb')
-            ts = _rel_to_ts(date_el.inner_text()) if date_el else 0
-            key = rid or (author, stars, text[:60])
+        for r in overview_cards + _grab_cards(page):
+            key = r.get("id") or (r["author"], r["stars"], r["text"][:60])
             if key in seen:
                 continue
             seen.add(key)
-            reviews.append({"stars": stars, "text": text, "author": author, "ts": ts, "id": rid})
-            if len(reviews) >= limit:
+            reviews.append(r)
+            if len(reviews) >= limit + len(overview_cards):
                 break
     except Exception as e:
         print(f"  ⚠️ 抓「{query}」失敗：{str(e)[:120]}", flush=True)
@@ -283,7 +328,7 @@ def scrape_place_full(query, limit=20):
     if total == 0 and reviews:
         total = len(reviews)
     return {"rating": rating, "total": total, "reviews": reviews,
-            "place_id": place_id or query, "hist": hist, "cid": cid,
+            "place_id": place_id or query, "hist": hist, "cid": cid, "topics": topics,
             "logged_in": bool(_PW.get("logged_in"))}
 
 

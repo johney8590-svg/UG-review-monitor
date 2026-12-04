@@ -174,7 +174,11 @@ def _scrape_one(query):
     except ImportError:
         from collector.gmaps_scraper import scrape_place_full
     try:
-        return query, scrape_place_full(query, limit=20)
+        res = scrape_place_full(query, limit=20)
+        if os.environ.get("SCRAPE_DEBUG"):
+            print("DEBUG", json.dumps({"topics": res.get("topics"), "n": len(res["reviews"]),
+                                       "reviews": res["reviews"][:8]}, ensure_ascii=False)[:3500], flush=True)
+        return query, res
     except Exception as e:
         return query, RuntimeError(str(e))
 
@@ -227,7 +231,7 @@ def collect_google():
                 if isinstance(res, Exception):
                     raise res
                 rating, count, reviews, pid = res["rating"], res["total"], res["reviews"], res["place_id"]
-                hists[name] = {"hist": res.get("hist") or {}, "cid": res.get("cid")}
+                hists[name] = {"hist": res.get("hist") or {}, "cid": res.get("cid"), "topics": res.get("topics") or []}
             else:
                 rating, count, reviews, pid = fetch_reviews(query)
         except Exception as e:
@@ -256,6 +260,7 @@ def collect_google():
             "dRating": d_rating, "newToday": new_today, "neg": neg_count,
             "zone": s.get("zone", ""), "type": s.get("type", ""),
             "hist": {str(k): v for k, v in h.items()},   # 各星級累計評論數（輔導分析用）
+            "topics": (hists.get(name) or {}).get("topics") or [],   # Google 整理的「評論常提到」主題
         })
 
         for r in reviews:
@@ -265,6 +270,10 @@ def collect_google():
                 "store": name, "stars": r["stars"], "date": _rel_date(r["ts"]),
                 "author": r["author"], "text": r["text"] or "（只給星等，未留文字）", "ts": r["ts"],
                 "id": r.get("id"),
+                # 詳細欄位（爬蟲才有；None 代表這則不是用新版爬蟲抓的，狀態未知）
+                "reply": r.get("reply"), "replyDate": r.get("replyDate"),
+                "guide": r.get("guide"), "rvCount": r.get("rvCount"),
+                "photos": r.get("photos"), "sub": r.get("sub"), "edited": r.get("edited"),
             })
 
     if not snapshot:
@@ -307,6 +316,9 @@ def _merge_reviews(old, new, keep_days=90):
             r["firstSeen"] = min(prev.get("firstSeen", first_seen), first_seen)
             r["ts"] = r.get("ts") or prev.get("ts")
             r["id"] = r.get("id") or prev.get("id")
+            for k in ("reply", "replyDate", "guide", "rvCount", "photos", "sub", "edited"):
+                if r.get(k) is None and prev.get(k) is not None:
+                    r[k] = prev[k]
             merged[merged.index(prev)] = r
         else:
             r["firstSeen"] = first_seen
