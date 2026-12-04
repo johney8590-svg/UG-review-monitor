@@ -1313,6 +1313,16 @@
  ],
  "gReviews": [
   {
+   "store": "UG永和永安市場店",
+   "stars": 1,
+   "date": "3 小時前",
+   "author": "姜梅芳",
+   "text": "態度有夠差，老闆要員工訓練一下，找零錢很不耐煩用壓的放在手上，這麼不開心就不要做服務業",
+   "ts": 1796353768,
+   "id": null,
+   "firstSeen": 1796364568
+  },
+  {
    "store": "UG平鎮中豐店",
    "stars": 1,
    "date": "昨天",
@@ -1371,6 +1381,16 @@
    "ts": 1796175577,
    "id": null,
    "firstSeen": 1796348377
+  },
+  {
+   "store": "UG高雄鳳山店",
+   "stars": 1,
+   "date": "3 天前",
+   "author": "TING",
+   "text": "對外送員非常不禮貌，請加強員工禮貌訓練",
+   "ts": 1796105368,
+   "id": null,
+   "firstSeen": 1796364568
   },
   {
    "store": "UG新莊民安店",
@@ -15350,8 +15370,8 @@
    "count": 1,
    "detectedAt": 1796353493,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E6%B0%B8%E5%92%8C%E6%B0%B8%E5%AE%89%E5%B8%82%E5%A0%B4%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "態度有夠差，老闆要員工訓練一下，找零錢很不耐煩用壓的放在手上，這麼不開心就不要做服務業",
+   "author": "姜梅芳",
    "total": 24
   },
   {
@@ -15430,8 +15450,8 @@
    "count": 1,
    "detectedAt": 1796074335,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E9%AB%98%E9%9B%84%E9%B3%B3%E5%B1%B1%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "對外送員非常不禮貌，請加強員工禮貌訓練",
+   "author": "TING",
    "total": 14
   }
  ],
