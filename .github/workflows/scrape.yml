@@ -31,21 +31,12 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: 抓 Google 商家評論
-        continue-on-error: true   # 評論來源全掛時，仍繼續抓輿情並 commit
+        continue-on-error: true   # 抓取全掛時保留舊資料，不讓排程標紅
         env:
           # 目前只用免費爬蟲（不需任何金鑰）。之後若改用 GBP / Places，把對應 secret 加回這裡即可。
           SCRAPE_WORKERS: "6"
           GMAPS_COOKIES: ${{ secrets.GMAPS_COOKIES }}   # 爬蟲專用帳號 pinglunyong2 的登入 cookies
         run: python collector/google_reviews.py
-
-      - name: 抓輿情聲量（新聞／趨勢／PTT，免金鑰）
-        run: python collector/buzz.py
-
-      - name: 產生 AI 內容（選用）
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        if: ${{ env.ANTHROPIC_API_KEY != '' }}
-        run: python collector/ai_report.py
 
       - name: Commit 結果
         run: |

@@ -3,210 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>聯發國際 UG · 輿情監測（Demo）</title>
+<meta name="robots" content="noindex,nofollow">
+<title>UG Google 評論監測</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --green:#2D5016; --green2:#3A6B20; --green-soft:#8DB87A;
+    --green:#2D5016; --green2:#3A6B20; --green-soft:#8DB87A; --green-bg:#F0F5EC;
     --bg:#F8F5F0; --card:#FFFFFF; --ink:#2C2C2C; --muted:#6B6B6B;
     --line:#E8E8E8; --line2:#EBEBEB; --th:#F5F5F5;
-    --up:#28A745; --down:#DC3545; --warn:#FFC107;
+    --up:#28A745; --down:#DC3545; --warn:#FFC107; --warn-ink:#8A6400;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:'Noto Sans TC','微軟正黑體','PingFang TC',sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{font-family:'Noto Sans TC','微軟正黑體','PingFang TC',sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;font-size:14px}
   .num{font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+  a{color:var(--green2)}
+  button,select,input{font-family:inherit;font-size:13px;color:var(--ink)}
 
-  /* header */
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    padding-bottom:14px;border-bottom:2px solid var(--green);flex-wrap:wrap}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding-bottom:14px;border-bottom:2px solid var(--green)}
   .brand{display:flex;align-items:baseline;gap:10px}
-  .logo{width:22px;height:22px;border-radius:4px;background:var(--green);
-    display:inline-block;position:relative;top:3px}
+  .logo{width:22px;height:22px;border-radius:4px;background:var(--green);display:inline-block;position:relative;top:3px}
   h1{font-size:22px;font-weight:600;color:var(--green);letter-spacing:.5px}
   .sub{font-size:13px;color:var(--muted)}
-  .demo-tag{font-size:11px;font-weight:600;color:var(--green);border:1px solid var(--green-soft);
-    border-radius:4px;padding:2px 7px;background:#F0F5EC}
+  .status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);
+    background:#fff;border-radius:4px;padding:4px 9px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.ok{background:var(--up)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--down)}
+  .btn{background:var(--green);color:#fff;border:none;border-radius:4px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:36px}
+  .btn.ghost{background:transparent;border:1px solid var(--green);color:var(--green)}
+  .btn.sm{padding:4px 10px;min-height:30px;font-size:12px}
 
-  /* kpi row */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 14px}
+  /* 篩選列 */
+  .filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);
+    display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+  .seg button{border:none;background:#fff;padding:7px 11px;cursor:pointer;color:var(--muted);border-right:1px solid var(--line);min-height:34px}
+  .seg button:last-child{border-right:none}
+  .seg button.active{background:var(--green-bg);color:var(--green);font-weight:600}
+  .filters select,.filters input[type=search]{border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 9px;min-height:34px;max-width:100%}
+  .filters input[type=search]{width:170px}
+  .fcount{margin-left:auto;font-size:12px;color:var(--muted)}
+
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:24px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
   .kpi .label{font-size:12px;color:var(--muted);margin-bottom:6px}
-  .kpi .val{font-size:24px;font-weight:700}
-  .kpi .delta{font-size:12px;font-weight:600;margin-top:2px}
-  .up{color:var(--up)} .down{color:var(--down)} .warnc{color:#B8860B}
+  .kpi .val{font-size:24px;font-weight:700;line-height:1.2}
+  .kpi .delta{font-size:12px;color:var(--muted);margin-top:4px}
+  .down{color:var(--down)} .up{color:var(--up)}
 
-  section{margin-bottom:26px}
-  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  section{margin-bottom:28px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   h2{font-size:17px;font-weight:600}
   h2 .hint{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
-
   .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .empty{color:var(--muted);font-size:13px;padding:8px 0}
 
-  /* heat board (signature) */
-  .heat-row{border-bottom:1px solid var(--line2);padding:12px 0;cursor:pointer}
-  .heat-row:last-child{border-bottom:none}
-  .heat-top{display:flex;align-items:center;gap:12px}
-  .rank{font-family:'Inter';font-weight:700;color:var(--muted);width:20px;font-size:14px}
-  .bname{font-weight:600;min-width:120px}
-  .bname .self{font-size:11px;color:#fff;background:var(--green);border-radius:3px;padding:1px 6px;margin-left:6px;font-weight:600}
-  .bar-wrap{flex:1;height:8px;background:#EEE9E1;border-radius:4px;overflow:hidden}
-  .bar{height:100%;background:var(--green-soft)}
-  .heat-row.is-self .bar{background:var(--green)}
-  .score{font-family:'Inter';font-weight:700;font-size:18px;width:42px;text-align:right}
-  .rdelta{font-family:'Inter';font-size:12px;font-weight:600;width:52px;text-align:right}
-  .breakdown{display:none;margin-top:10px;padding:12px 14px;background:#FAFAF7;border:1px solid var(--line2);border-radius:6px}
-  .heat-row.open .breakdown{display:block}
-  .sig{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
-  .sig .sn{width:128px;color:var(--muted)}
-  .sig .sb{flex:1;height:6px;background:#ECECEC;border-radius:3px;overflow:hidden}
-  .sig .sf{height:100%;background:var(--green-soft)}
-  .sig .sv{width:32px;text-align:right;font-family:'Inter';font-weight:600}
-  .sent{font-size:12px;color:var(--muted);margin-top:8px}
-  .sent b.p{color:var(--up)} .sent b.n{color:var(--down)}
-
-  /* AI report */
-  .ai-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:6px;padding:16px 18px}
-  .ai-out{white-space:pre-wrap;font-size:14px;line-height:1.7;margin-top:12px;color:var(--ink)}
-  .ai-empty{color:var(--muted);font-size:13px;margin-top:10px}
-
-  /* keywords */
-  .kw-group{margin-bottom:12px}
-  .kw-label{font-size:13px;color:var(--muted);margin-bottom:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;
-    background:#F0F5EC;border:1px solid var(--green-soft);color:var(--green);
-    border-radius:4px;padding:4px 8px}
-  .chip.comp{background:#FBF1E8;border-color:#E2B98A;color:#9A5B1E}
-  .chip.promo{background:#F3F0F8;border-color:#C3B2DC;color:#5B3E86}
-  .chip x{cursor:pointer;font-weight:700;font-style:normal;opacity:.55}
-  .chip x:hover{opacity:1}
-  .kw-add{display:flex;gap:8px;margin-top:6px}
-  input,select{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:7px 9px;color:var(--ink);background:#fff}
-  input{flex:1;min-width:0}
-
-  .btn{background:var(--green);color:#fff;border:none;border-radius:4px;
-    padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
-  .btn:hover{background:var(--green2)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.ghost{background:transparent;border:1px solid var(--green);color:var(--green)}
-  .btn.sm{padding:7px 11px;font-size:13px}
-
-  /* alerts */
-  .alert{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px}
-  .alert:last-child{border-bottom:none}
-  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex-shrink:0}
-  .dot.r{background:var(--down)} .dot.y{background:var(--warn)} .dot.g{background:var(--up)}
-  .alert .at{font-size:12px;color:var(--muted);margin-top:2px}
-
-  /* watchlist */
-  .wl{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-    padding:11px 0;border-bottom:1px solid var(--line2)}
-  .wl:last-child{border-bottom:none}
-  .wl a{color:var(--green);text-decoration:none;font-weight:600;font-size:14px}
-  .wl a:hover{text-decoration:underline}
-  .wl .meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .wl-rm{cursor:pointer;color:var(--muted);font-size:13px;border:none;background:none}
-  .wl-rm:hover{color:var(--down)}
-  .wl-add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .wl-add input{flex:1 1 160px}
-
-  /* SOV */
-  .sov-bar{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-  .sov-seg{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap}
-  .sov-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
-  .sov-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
-
-  /* trace timeline */
-  .trace{margin-top:6px;border-left:2px solid var(--green-soft);padding-left:14px}
-  .trace-item{position:relative;padding:8px 0}
-  .trace-item::before{content:'';position:absolute;left:-21px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--green-soft);border:2px solid #fff}
-  .trace-item.origin::before{background:var(--down)}
-  .trace-t{font-size:12px;color:var(--muted)}
-  .trace-x{font-size:13px}
-  .trace-x b{color:var(--green)}
-  .badge{font-size:11px;font-weight:600;border-radius:3px;padding:1px 6px;margin-left:6px}
-  .badge.org{background:#FBE9E9;color:var(--down)} .badge.amp{background:#F0F5EC;color:var(--green)}
-
-  /* VOC themes */
-  .voc-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)}
-  .voc-item:last-child{border-bottom:none}
-  .voc-cnt{font-family:'Inter';font-weight:700;font-size:18px;color:var(--down);min-width:34px;text-align:right}
-  .voc-name{font-weight:600;font-size:14px}
-  .voc-sample{font-size:12px;color:var(--muted);margin-top:2px}
-  .voc-share{font-size:11px;color:var(--muted)}
-
-  /* crisis reply */
-  .neg-item{padding:12px 0;border-bottom:1px solid var(--line2)}
-  .neg-item:last-child{border-bottom:none}
-  .neg-q{font-size:14px}
-  .neg-meta{font-size:12px;color:var(--muted);margin:3px 0 8px}
-  .reply-box{background:#FAFAF7;border:1px solid var(--line2);border-radius:6px;padding:11px 13px;margin-top:8px;font-size:13px;line-height:1.7;white-space:pre-wrap;display:none}
-
-  /* image recog */
-  .img-up{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-  .img-prev{width:120px;height:120px;border:1px solid var(--line);border-radius:6px;object-fit:cover;background:#FAFAF7;display:none}
-  .img-res{flex:1;min-width:200px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--ink)}
-  .file-lbl{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:4px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
-
-  /* GEO */
-  .geo-list{margin-top:10px}
-  .geo-row{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2);font-size:14px}
-  .geo-row:last-child{border-bottom:none}
-  .geo-rank{font-family:'Inter';font-weight:700;color:var(--muted);width:22px}
-  .geo-hit{color:var(--green);font-weight:700}
-  .geo-verdict{margin-top:10px;font-weight:600}
-
-  /* tabs */
-  .tabs{display:flex;gap:4px;margin:16px 0 4px;border-bottom:1px solid var(--line)}
-  .tab{background:none;border:none;font-family:inherit;font-size:15px;font-weight:600;
-    color:var(--muted);padding:9px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-  .tab.active{color:var(--green);border-bottom-color:var(--green)}
-  .tab-panel[hidden]{display:none}
-  .note-g{font-size:12px;color:var(--muted);margin:14px 0 4px}
-
-  /* google table */
-  .gtable{width:100%;border-collapse:collapse;font-size:13px}
-  .gtable th{background:#F5F5F5;font-weight:600;color:#444;text-align:left;padding:10px 12px;white-space:nowrap}
-  .gtable td{padding:10px 12px;border-top:1px solid var(--line2)}
-  .gtable tbody tr:nth-child(even){background:#FAFAFA}
-  .gtable .st{font-weight:600}
-  .gtable .rt{font-family:'Inter';font-weight:700}
-  .stars{color:#E0A800;letter-spacing:1px;font-size:13px}
-  .stars .e{color:#DDD}
-
-  .sort-bar,.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-  .filter-bar{justify-content:space-between}
-  .fgroup{display:flex;gap:6px;flex-wrap:wrap}
-  .sort-btn,.fbtn{font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;
-    color:var(--muted);border-radius:4px;padding:5px 10px;cursor:pointer}
-  .sort-btn.active,.fbtn.active{border-color:var(--green);color:var(--green);background:#F0F5EC;font-weight:600}
-
-  /* review feed */
-  .rev{padding:13px 2px;border-bottom:1px solid var(--line2)}
+  /* 評論 */
+  .rev{padding:12px 0;border-bottom:1px solid var(--line2)}
   .rev:last-child{border-bottom:none}
-  .rev.neg{border-left:3px solid var(--down);padding-left:11px;background:#FDF7F7}
-  .rev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .rev-store{font-weight:600;font-size:13px}
+  .rev.neg{border-left:3px solid var(--down);padding-left:12px}
+  .rev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .stars{color:#E0A800;letter-spacing:1px;font-size:14px;white-space:nowrap}
+  .stars i{color:#DDD;font-style:normal}
+  .rev-store{font-weight:600;cursor:pointer}
+  .rev-store:hover{color:var(--green);text-decoration:underline}
   .rev-date{font-size:12px;color:var(--muted)}
-  .rev-text{font-size:14px;margin-top:5px}
-  .rev-author{font-size:12px;color:var(--muted);margin-top:3px}
-  .neg-flag{font-size:11px;font-weight:600;color:#fff;background:var(--down);border-radius:3px;padding:1px 6px}
+  .rev-text{white-space:pre-wrap;word-break:break-word}
+  .rev-foot{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--muted);background:#FAFAFA}
+  .tag.new{border-color:var(--down);color:var(--down);background:#FDF3F4;font-weight:600}
+  mark{background:#FFF3CD;padding:0 1px}
 
-  .foot{font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
-  .foot b{color:var(--ink)}
+  /* 表格 */
+  .tbl-wrap{background:var(--card);border:1px solid var(--line2);border-radius:6px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:var(--th);font-weight:600;color:#444;text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line2)}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable:hover{color:var(--green)}
+  th.active{color:var(--green)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tbody tr:nth-child(even){background:#FAFAFA}
+  tbody tr.click{cursor:pointer}
+  tbody tr.click:hover{background:var(--green-bg)}
+  td.r,th.r{text-align:right}
+  .st{font-weight:600;white-space:nowrap}
 
-  @media (max-width:600px){
-    .kpis{grid-template-columns:repeat(2,1fr)}
-    .bname{min-width:84px;font-size:14px}
-    .heat-top{gap:8px}
-    .rdelta{width:44px}
+  /* 長條 */
+  .bar-row{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;padding:6px 4px;cursor:pointer;border-radius:4px}
+  .bar-row:hover,.bar-row.active{background:var(--green-bg)}
+  .bar-track{height:8px;background:#EEE9E1;border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--green-soft)}
+  .bar-row.active .bar-fill{background:var(--green)}
+  .days{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:8px}
+  .day{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .day b{width:100%;max-width:22px;background:var(--down);border-radius:2px 2px 0 0;opacity:.8;min-height:0}
+  .day span{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .day em{font-size:10px;font-style:normal;color:var(--ink);font-family:'Inter'}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;
+    padding:8px 16px;border-radius:4px;font-size:13px;display:none;z-index:9}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .banner{border:1px solid var(--warn);background:#FFF9E6;color:var(--warn-ink);border-radius:6px;padding:10px 14px;margin:14px 0 0;font-size:13px}
+
+  @media (max-width:900px){ .kpis{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:1fr} }
+  @media (max-width:640px){
+    .kpis{grid-template-columns:repeat(2,1fr)} .hide-m{display:none}
+    .filters{position:static} .filters select{flex:1 1 45%} .filters input[type=search]{flex:1 1 100%;width:auto}
+    .seg{flex:1 1 100%} .seg button{flex:1;min-height:44px} .fcount{margin-left:0;width:100%}
+    .bar-row{grid-template-columns:90px 1fr 32px}
   }
 </style>
 </head>
@@ -214,816 +124,346 @@
 <div class="wrap">
 
   <header>
-    <div class="brand">
-      <span class="logo"></span>
-      <div>
-        <h1>UG 輿情監測</h1>
-        <div class="sub">聯發國際 · 手搖飲品牌與競品聲量觀測</div>
-      </div>
+    <div>
+      <div class="brand"><span class="logo"></span><h1>UG Google 評論監測</h1></div>
+      <div class="sub">聯發國際 · 全門市 Google 商家評論與負評追蹤</div>
     </div>
-    <div style="text-align:right">
-      <span class="demo-tag">每日自動更新</span>
-      <div class="sub" id="today" style="margin-top:6px"></div>
-      <button class="btn" id="pptBtn" style="margin-top:8px">⬇ 匯出簡報</button>
+    <div class="status">
+      <span class="pill" id="stFresh"><span class="dot"></span><span>載入中…</span></span>
+      <span class="pill" id="stMode"></span>
+      <span class="pill num" id="stCover"></span>
+      <button class="btn ghost sm" id="reloadBtn">重新整理</button>
     </div>
   </header>
+  <div id="banner"></div>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="buzz">輿情總覽</button>
-    <button class="tab" data-tab="google">Google 商家</button>
-  </nav>
-
-  <div id="tab-buzz" class="tab-panel">
-
-  <div class="kpis">
-    <div class="kpi"><div class="label">UG 聲量熱度</div><div class="val num">63</div><div class="delta up">▲ +7 較昨日</div></div>
-    <div class="kpi"><div class="label">同業排名</div><div class="val num">3<span style="font-size:14px;color:var(--muted)"> / 6</span></div><div class="delta up">▲ 升 1 名</div></div>
-    <div class="kpi"><div class="label">淨情緒 P/N</div><div class="val num">1.8</div><div class="delta down">▼ 負評升溫</div></div>
-    <div class="kpi"><div class="label">今日預警</div><div class="val num">3</div><div class="delta warnc">─ 1 紅 1 黃 1 綠</div></div>
+  <div class="filters">
+    <div class="seg" id="fPeriod"></div>
+    <select id="fZone" aria-label="區域"></select>
+    <select id="fType" aria-label="直營或加盟">
+      <option value="">直營＋加盟</option><option>直營</option><option>加盟</option>
+    </select>
+    <select id="fStore" aria-label="門市"></select>
+    <select id="fStars" aria-label="星等">
+      <option value="">全部星等</option><option value="neg">負評（1–2★）</option>
+      <option value="1">1★</option><option value="2">2★</option><option value="3">3★</option><option value="pos">好評（4–5★）</option>
+    </select>
+    <select id="fCat" aria-label="問題分類"></select>
+    <input type="search" id="fQ" placeholder="搜尋評論內容／評論者">
+    <button class="btn ghost sm" id="fClear">清除篩選</button>
+    <span class="fcount" id="fCount"></span>
   </div>
 
-  <!-- 1. 綜合熱度指數（signature） -->
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="sec-head"><h2>新負評警示<span class="hint" id="alertHint"></span></h2></div>
+    <div class="card" id="alerts"></div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <div class="sec-head"><h2>負評問題分類<span class="hint">點一下只看該類</span></h2></div>
+      <div class="card" id="cats"></div>
+    </div>
+    <div>
+      <div class="sec-head"><h2>每日新增負評<span class="hint">依各店 1–2★ 數量變化偵測</span></h2></div>
+      <div class="card"><div class="days" id="days"></div><div class="note" id="daysNote"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>區域比較<span class="hint">點一下只看該區</span></h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>區域</th><th class="r">門市數</th><th class="r">平均星等</th><th class="r">期間負評</th><th class="r">每店平均</th><th class="r">累計負評占比</th><th class="hide-m">最常見問題</th></tr></thead>
+      <tbody id="zoneBody"></tbody>
+    </table></div>
+  </section>
+
   <section>
     <div class="sec-head">
-      <h2>綜合聲量熱度榜<span class="hint">點任一品牌看指數怎麼算出來的</span></h2>
+      <h2>門市負評排行<span class="hint">點表頭排序 · 點門市只看該店</span></h2>
+      <button class="btn" id="exportBtn">⬇ 匯出 Excel</button>
     </div>
-    <div class="card" id="heatBoard"></div>
-    <div class="sub" style="margin-top:8px">
-      熱度 = 各來源訊號各自正規化 0–100 後加權合成（新聞 40% · 搜尋趨勢 35% · 社群/論壇 25%）。
-      新聞與搜尋趨勢為真實資料；FB/IG/Threads 公開互動無免費來源，暫標「估計」。
-    </div>
-    <div class="sub" id="buzzMeta" style="margin-top:4px;color:var(--muted)"></div>
-  </section>
-
-  <!-- 2. AI 日報 -->
-  <section>
-    <div class="sec-head"><h2>AI 營運日報<span class="hint">用今天的資料即時產出</span></h2></div>
-    <div class="ai-card">
-      <button class="btn" id="genBtn">產生今日 AI 日報</button>
-      <div class="ai-empty" id="aiEmpty">按上面按鈕，Claude 會用上方熱度榜＋預警資料，寫一份營運總監視角的 BLUF 日報。</div>
-      <div class="ai-out" id="aiOut" style="display:none"></div>
-    </div>
-  </section>
-
-  <!-- 3. 關鍵字監測 -->
-  <section>
-    <div class="sec-head"><h2>監測關鍵字<span class="hint">隨時增刪 · 上線後存進 config</span></h2></div>
-    <div class="card" id="kwCard"></div>
-  </section>
-
-  <!-- 4. 預警 -->
-  <section>
-    <div class="sec-head"><h2>即時預警<span class="hint">命中門檻就推 LINE</span></h2></div>
-    <div class="card" id="alertCard"></div>
-  </section>
-
-  <!-- 5. 我的觀測清單 -->
-  <section>
-    <div class="sec-head"><h2>我的觀測清單<span class="hint">釘選重要文章／連結</span></h2></div>
-    <div class="card">
-      <div id="wlList"></div>
-      <div class="wl-add">
-        <input id="wlTitle" placeholder="標題（例：競品 Threads 爆文）">
-        <input id="wlUrl" placeholder="連結 URL">
-        <button class="btn sm" id="wlAdd">釘選</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. 競品聲量份額 SOV + 傳播溯源 -->
-  <section>
-    <div class="sec-head"><h2>競品聲量份額（SOV）<span class="hint">誰占走了今天的注意力</span></h2></div>
-    <div class="card">
-      <div class="sov-bar" id="sovBar"></div>
-      <div class="sov-legend" id="sovLegend"></div>
-    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr id="storeHead"></tr></thead>
+      <tbody id="storeBody"></tbody>
+    </table></div>
+    <div class="note">「期間負評」＝系統抓到、評論日期在期間內且符合篩選的 1–2★；「累計負評占比」＝Google 上該店全部 1–2★ ÷ 全部評論數。</div>
   </section>
 
   <section>
-    <div class="sec-head"><h2>傳播溯源<span class="hint">競品爆紅那篇，從哪裡開始</span></h2></div>
-    <div class="card">
-      <div class="sub" style="margin-bottom:6px">事件：<b>迷客夏「買一送一」</b>近 6 小時聲量 +210%</div>
-      <div class="trace" id="traceList"></div>
+    <div class="sec-head">
+      <h2>評論列表<span class="hint" id="revHint"></span></h2>
+      <div class="seg" id="revSort"></div>
     </div>
+    <div class="card" id="revList"></div>
+    <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="moreBtn" hidden>載入更多</button></div>
   </section>
-
-  <!-- 7. VOC 負評主題聚類 -->
-  <section>
-    <div class="sec-head"><h2>UG 負評主題聚類（VOC）<span class="hint">負評自動分群 → 餵門市改善</span></h2></div>
-    <div class="card">
-      <div id="vocList"></div>
-      <button class="btn ghost sm" id="vocBtn" style="margin-top:12px">用 Claude 重新分群</button>
-    </div>
-  </section>
-
-  <!-- 8. 危機應對話術 -->
-  <section>
-    <div class="sec-head"><h2>應對話術產生器<span class="hint">店長一鍵生成回覆草稿</span></h2></div>
-    <div class="card" id="negCard"></div>
-  </section>
-
-  <!-- 9. 圖像／Logo 識別 -->
-  <section>
-    <div class="sec-head"><h2>圖像／品牌識別<span class="hint">只貼飲料照、沒寫品牌也認得出</span></h2></div>
-    <div class="card">
-      <div class="img-up">
-        <div>
-          <label class="file-lbl" for="imgFile">選一張飲料照片</label>
-          <input type="file" id="imgFile" accept="image/*" style="display:none">
-          <img class="img-prev" id="imgPrev">
-        </div>
-        <div class="img-res" id="imgRes">上傳一張手搖飲照片，Claude 會試著判斷品牌、品項與杯身特徵——這就是大廠「多模態識別」的概念，用在你最常見的「只貼照片不寫字」貼文上。</div>
-      </div>
-      <button class="btn sm" id="imgBtn" style="margin-top:12px" disabled>辨識品牌</button>
-    </div>
-  </section>
-
-  <!-- 10. 週報 + GEO -->
-  <section>
-    <div class="sec-head"><h2>自動週報<span class="hint">把七天濃縮成一頁</span></h2></div>
-    <div class="ai-card">
-      <button class="btn" id="weekBtn">產生本週週報</button>
-      <div class="ai-out" id="weekOut" style="display:none"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>AI 搜尋可見度（GEO）<span class="hint">有人問 AI「推薦手搖飲」，UG 上榜嗎</span></h2></div>
-    <div class="ai-card">
-      <button class="btn" id="geoBtn">檢查 AI 是否推薦 UG</button>
-      <div id="geoOut" style="display:none">
-        <div class="sub" style="margin-top:12px">問題：<b id="geoQ"></b></div>
-        <div class="geo-list" id="geoList"></div>
-        <div class="geo-verdict" id="geoVerdict"></div>
-      </div>
-    </div>
-  </section>
-
-  </div><!-- /tab-buzz -->
-
-  <!-- ===== Google 商家分頁 ===== -->
-  <div id="tab-google" class="tab-panel" hidden>
-
-    <div class="note-g">自動納入所有「UG＋分店名」的 Google 商家（示意 12 家）。資料來自你的 Outscraper 收集器；每日快照相減算出星數變化。</div>
-
-    <div class="kpis">
-      <div class="kpi"><div class="label">監測門市</div><div class="val num" id="gStoreCount">—</div><div class="delta">UG ⬩⬩店</div></div>
-      <div class="kpi"><div class="label">平均星等</div><div class="val num" id="gAvg">—</div><div class="delta" id="gAvgD"></div></div>
-      <div class="kpi"><div class="label">今日新增評論</div><div class="val num" id="gNew">—</div><div class="delta">全門市合計</div></div>
-      <div class="kpi"><div class="label">24 小時新負評</div><div class="val num down" id="gNeg">—</div><div class="delta">≤ 2★・依首次抓到時間</div></div>
-    </div>
-
-    <section id="negAlertSec">
-      <div class="sec-head"><h2>新負評警示<span class="hint" id="negAlertMeta">1–2★・依系統首次抓到時間・72 小時內</span></h2></div>
-      <div class="card" id="negAlert"></div>
-    </section>
-
-    <section>
-      <div class="sec-head"><h2>各門市星等與每日變化<span class="hint">點按鈕排序</span></h2></div>
-      <div class="sort-bar" id="storeSort"></div>
-      <div class="card" style="padding:0;overflow-x:auto">
-        <table class="gtable">
-          <thead><tr><th>門市</th><th>星等</th><th>評論數</th><th>今日★變化</th><th>今日新增</th><th>近 30 天負評</th></tr></thead>
-          <tbody id="storeBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head"><h2>負評輔導分析<span class="hint">依門市彙整 1–2★ · 匯出 Excel 給督導輔導</span></h2></div>
-      <div class="filter-bar">
-        <div class="fgroup" id="negPeriod"></div>
-        <div class="fgroup" id="negZone"></div>
-        <div class="fgroup" id="negType"></div>
-        <button class="btn" id="negExportBtn" style="margin-left:auto">⬇ 匯出負評 Excel</button>
-      </div>
-      <div class="card" style="padding:0;overflow-x:auto">
-        <table class="gtable">
-          <thead><tr><th>#</th><th>門市</th><th>區域</th><th>類型</th><th>星等</th><th>期間負評</th><th>1★ / 2★</th><th>累計負評占比</th><th>主要問題</th><th>最近一則負評</th></tr></thead>
-          <tbody id="negRankBody"></tbody>
-        </table>
-      </div>
-      <div class="sub" style="margin-top:6px">「期間負評」＝系統抓到、評論日期在期間內的 1–2★；「累計負評占比」＝Google 上該店全部 1–2★ ÷ 全部評論數。</div>
-    </section>
-
-    <section>
-      <div class="sec-head"><h2>評論動態<span class="hint">篩星級 · 排序 · 看負評</span></h2></div>
-      <div class="filter-bar">
-        <div class="fgroup" id="starFilter"></div>
-        <div class="fgroup" id="reviewSort"></div>
-      </div>
-      <div class="card" id="reviewFeed"></div>
-    </section>
-
-  </div><!-- /tab-google -->
-
-  <div class="foot">
-    <b>架構說明：</b><br>
-    ① <b>前端</b>：本頁是純靜態，只讀 <b>docs/data/dashboard.json</b>，由 GitHub Pages 服務。<br>
-    ② <b>資料更新</b>：<b>collector/</b> 在 GitHub Action 內每天跑，抓 Google 商家評論＋競品聲量，算出熱度／VOC／快照差異，寫回 dashboard.json 並 commit。<br>
-    ③ <b>金鑰</b>：OUTSCRAPER_API_KEY 與 ANTHROPIC_API_KEY 都存成 GitHub Secret，只在 Action 內使用，<b>絕不進瀏覽器</b>。AI 日報／週報／VOC／GEO 皆由排程預先產生、寫入 json，前端只顯示。<br>
-    ④ <b>互動式 AI</b>（即時圖像識別、店長即時生成回覆）需持有金鑰的小後端（GAS／Cloud Function）；本頁預留位置，設定後端網址即可啟用。
-  </div>
 
 </div>
+<div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-// 內建種子＝離線後備；正式資料由 data/dashboard.json 覆蓋（見檔尾 init()）
-const SEED = {
-  today: new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'}),
-  brands: [
-    {name:'迷客夏', self:false, score:81, d:+4, news:88, trends:84, reviews:70, social:82, pos:62, neg:24},
-    {name:'50嵐',   self:false, score:74, d:-2, news:70, trends:80, reviews:72, social:74, pos:58, neg:22},
-    {name:'UG 聯發', self:true,  score:63, d:+7, news:52, trends:58, reviews:78, social:64, pos:55, neg:31},
-    {name:'可不可熟成紅茶', self:false, score:59, d:+1, news:56, trends:60, reviews:64, social:55, pos:60, neg:18},
-    {name:'一沐日', self:false, score:48, d:+5, news:44, trends:52, reviews:50, social:46, pos:57, neg:20},
-    {name:'清心福全', self:false, score:41, d:-3, news:40, trends:42, reviews:46, social:38, pos:52, neg:25},
-  ],
-  keywords: {
-    brand:['UG','聯發','Unigreen','聯發國際'],
-    competitor:['迷客夏','50嵐','可不可','一沐日','清心'],
-    promo:['買一送一','第二杯','新品','聯名','加價購'],
-  },
-  alerts: [
-    {lv:'r', txt:'競品「迷客夏」優惠詞「買一送一」命中暴增 +210%（近 6 小時），來源集中 Threads。', at:'今天 13:20'},
-    {lv:'y', txt:'UG 負面聲量較昨日 +35%，關鍵字集中在「等太久」「出餐慢」。', at:'今天 11:05'},
-    {lv:'g', txt:'UG 聲量熱度升至同業第 3（昨日第 4），帶動詞為新品「桂花烏龍」。', at:'今天 09:40'},
-  ],
-  watchlist: [
-    {title:'Dcard 美食板：手搖飲新品討論串', url:'https://www.dcard.tw/f/food', meta:'論壇 · 38 則回應'},
-    {title:'競品「迷客夏」買一送一 Threads 爆文', url:'https://www.threads.net', meta:'Threads · 估互動高'},
-  ],
-  // 近 30 天 UG 負評（示意），給 VOC 分群用
-  vocReviews: [
-    '尖峰時段等超過 20 分鐘，前面才 5 杯','現場只有一個人在做，出餐有夠慢','排隊排到天荒地老，下次不來了',
-    '正常甜喝起來超甜，根本不準','說微糖結果甜到不行','甜度完全沒按我點的',
-    '比別家貴 5 塊，料卻比較少','一杯快 70 真的偏貴','CP 值不如隔壁迷客夏',
-    '珍珠是冷的、不 Q','茶味很淡像在喝糖水','新品桂花烏龍香氣不錯但偏甜',
-    '店員臉很臭，問個問題還被白眼','態度可以再好一點','點錯還怪客人',
-  ],
-  // 需要回覆的負面貼文／評論（示意）
-  negPosts: [
-    {src:'Google 評論 · 中山店 ★2', txt:'等了快半小時才拿到，店員忙到沒空回應，飲料還做錯口味，體驗很差。'},
-    {src:'Threads · 公開貼文', txt:'UG 桂花烏龍甜到爆，說了微糖也沒用，這糖度標示根本參考用的吧。'},
-  ],
-  // 傳播溯源（示意）
-  trace: [
-    {t:'今天 07:42', x:'競品官方 IG 限動首發「買一送一」', tag:'origin'},
-    {t:'今天 08:15', x:'美食帳 @drink_taipei 轉成貼文', tag:'amp'},
-    {t:'今天 09:50', x:'Threads 用戶實拍排隊照，引爆討論串', tag:'amp'},
-    {t:'今天 11:30', x:'Dcard 美食板出現比較文', tag:'amp'},
-  ],
-  // Google 商家：各門市（示意 12 家）。dRating＝今日平均星等變化
-  stores: [
-    {name:'UG 中山店', rating:4.3, reviews:842, dRating:+0.02, newToday:6, neg:11},
-    {name:'UG 板橋店', rating:3.9, reviews:1203, dRating:-0.05, newToday:9, neg:23},
-    {name:'UG 信義店', rating:4.6, reviews:567, dRating:+0.01, newToday:3, neg:5},
-    {name:'UG 西門店', rating:4.1, reviews:1580, dRating:+0.04, newToday:12, neg:18},
-    {name:'UG 士林店', rating:4.4, reviews:733, dRating:0.0, newToday:4, neg:8},
-    {name:'UG 永和店', rating:3.7, reviews:498, dRating:-0.08, newToday:5, neg:19},
-    {name:'UG 新莊店', rating:4.2, reviews:611, dRating:+0.03, newToday:4, neg:9},
-    {name:'UG 三重店', rating:4.0, reviews:455, dRating:-0.02, newToday:2, neg:12},
-    {name:'UG 松山店', rating:4.5, reviews:690, dRating:+0.05, newToday:7, neg:6},
-    {name:'UG 大安店', rating:4.7, reviews:521, dRating:+0.02, newToday:3, neg:4},
-    {name:'UG 中和店', rating:3.8, reviews:402, dRating:-0.06, newToday:4, neg:16},
-    {name:'UG 蘆洲店', rating:4.2, reviews:377, dRating:+0.01, newToday:2, neg:7},
-  ],
-  // Google 評論（示意）
-  gReviews: [
-    {store:'UG 永和店', stars:1, date:'今天', author:'A.Lin', text:'等了快半小時，店員忙到沒空理人，飲料還做錯口味，太誇張。'},
-    {store:'UG 板橋店', stars:2, date:'今天', author:'小魚', text:'說微糖結果甜到不行，甜度標示根本參考用的。'},
-    {store:'UG 信義店', stars:5, date:'今天', author:'Kevin C.', text:'桂花烏龍很香，店員服務也親切，會再來。'},
-    {store:'UG 西門店', stars:4, date:'昨天', author:'婷婷', text:'整體不錯，尖峰時段要等一下但可接受。'},
-    {store:'UG 中和店', stars:1, date:'昨天', author:'阿德', text:'珍珠是冷的不 Q，茶味很淡，價格又不便宜。'},
-    {store:'UG 大安店', stars:5, date:'昨天', author:'Wei', text:'這家品質很穩，每次來都不踩雷。'},
-    {store:'UG 板橋店', stars:2, date:'2 天前', author:'J.H.', text:'點錯飲料還被店員白眼，態度需要加強。'},
-    {store:'UG 松山店', stars:4, date:'2 天前', author:'Mei', text:'新品好喝，包裝也用心，扣一星是排隊有點久。'},
-    {store:'UG 士林店', stars:3, date:'2 天前', author:'Tony', text:'中規中矩，沒有特別驚艷也沒地雷。'},
-    {store:'UG 中山店', stars:5, date:'3 天前', author:'Sandy', text:'店員記得我常點的，很有溫度，推。'},
-    {store:'UG 三重店', stars:2, date:'3 天前', author:'阿凱', text:'比隔壁貴五塊料卻比較少，CP 值偏低。'},
-    {store:'UG 新莊店', stars:4, date:'3 天前', author:'Lily', text:'好喝，但希望甜度能做更準一點。'},
-    {store:'UG 永和店', stars:1, date:'4 天前', author:'Ben', text:'現場只有一個人做，出餐有夠慢，下次不來了。'},
-    {store:'UG 信義店', stars:5, date:'4 天前', author:'Grace', text:'乾淨明亮，飲料穩定，值得這個星等。'},
-  ],
-};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA={stores:[],gReviews:[],negEvents:[],meta:{}};
+let REV=[], SINFO={};
+const F={p:'30',z:'',t:'',s:'',st:'',c:'',q:''};
+let storeSort={k:'n',dir:-1}, revSort='new', revShown=30;
 
-let STATE = SEED;
-const WEIGHTS = {news:.30, trends:.25, reviews:.25, social:.20};
-const SIGNAMES = {news:'Google 新聞命中', trends:'Google 搜尋趨勢', reviews:'Google 評論增量', social:'社群互動（估計）'};
-const $ = s => document.querySelector(s);
-
-document.getElementById('today').textContent = STATE.today;
-
-function deltaTag(d){
-  if(d>0) return `<span class="up">▲ +${d}</span>`;
-  if(d<0) return `<span class="down">▼ ${d}</span>`;
-  return `<span class="warnc">─ 0</span>`;
-}
-
-function renderHeat(){
-  const sorted=[...STATE.brands].sort((a,b)=>b.score-a.score);
-  const max=Math.max(...sorted.map(b=>b.score));
-  $('#heatBoard').innerHTML = sorted.map((b,i)=>{
-    const sigs=['news','trends','reviews','social'].map(k=>`
-      <div class="sig"><span class="sn">${SIGNAMES[k]}</span>
-        <span class="sb"><span class="sf" style="width:${b[k]}%"></span></span>
-        <span class="sv num">${b[k]}</span></div>`).join('');
-    return `<div class="heat-row ${b.self?'is-self':''}" data-i="${i}">
-      <div class="heat-top">
-        <span class="rank num">${i+1}</span>
-        <span class="bname">${b.name}${b.self?'<span class="self">自家</span>':''}${b.estimated?'<span class="self" style="background:#B8860B" title="社群互動/情緒為估計">估計</span>':''}</span>
-        <span class="bar-wrap"><span class="bar" style="width:${b.score/max*100}%"></span></span>
-        <span class="score num">${b.score}</span>
-        <span class="rdelta">${deltaTag(b.d)}</span>
-      </div>
-      <div class="breakdown">
-        ${sigs}
-        <div class="sent">情緒 · 正面 <b class="p">${b.pos==null?'—':b.pos+'%'}</b> ／ 負面 <b class="n">${b.neg==null?'—':b.neg+'%'}</b>
-        ｜加權合成熱度 <b class="num">${b.score}</b></div>
-      </div>
-    </div>`;
-  }).join('');
-  document.querySelectorAll('.heat-row').forEach(r=>{
-    r.addEventListener('click',()=>r.classList.toggle('open'));
-  });
-}
-
-function renderKw(){
-  const cls={brand:'',competitor:'comp',promo:'promo'};
-  const label={brand:'品牌詞（自家）',competitor:'競品詞',promo:'優惠／活動詞'};
-  $('#kwCard').innerHTML = Object.keys(STATE.keywords).map(g=>`
-    <div class="kw-group">
-      <div class="kw-label">${label[g]}</div>
-      <div class="chips">
-        ${STATE.keywords[g].map(k=>`<span class="chip ${cls[g]}">${k}<x data-g="${g}" data-k="${k}">×</x></span>`).join('')}
-      </div>
-      <div class="kw-add">
-        <input placeholder="新增${label[g]}…" data-add="${g}">
-        <button class="btn ghost sm" data-addbtn="${g}">加入</button>
-      </div>
-    </div>`).join('');
-  document.querySelectorAll('.chip x').forEach(x=>x.addEventListener('click',e=>{
-    const {g,k}=e.target.dataset;
-    STATE.keywords[g]=STATE.keywords[g].filter(v=>v!==k); renderKw();
-  }));
-  document.querySelectorAll('[data-addbtn]').forEach(btn=>btn.addEventListener('click',e=>{
-    const g=e.target.dataset.addbtn;
-    const inp=document.querySelector(`[data-add="${g}"]`);
-    const v=inp.value.trim();
-    if(v && !STATE.keywords[g].includes(v)){STATE.keywords[g].push(v); renderKw();}
-  }));
-}
-
-function renderAlerts(){
-  $('#alertCard').innerHTML = STATE.alerts.map(a=>`
-    <div class="alert"><span class="dot ${a.lv}"></span>
-      <div><div>${a.txt}</div><div class="at">${a.at}</div></div></div>`).join('');
-}
-
-function renderWatch(){
-  $('#wlList').innerHTML = STATE.watchlist.length? STATE.watchlist.map((w,i)=>`
-    <div class="wl"><div><a href="${w.url}" target="_blank" rel="noopener">${w.title}</a>
-      <div class="meta">${w.meta||w.url}</div></div>
-      <button class="wl-rm" data-i="${i}">移除</button></div>`).join('')
-    : '<div class="sub">還沒有釘選任何連結。</div>';
-  document.querySelectorAll('.wl-rm').forEach(b=>b.addEventListener('click',e=>{
-    STATE.watchlist.splice(+e.target.dataset.i,1); renderWatch();
-  }));
-}
-$('#wlAdd').addEventListener('click',()=>{
-  const t=$('#wlTitle').value.trim(), u=$('#wlUrl').value.trim();
-  if(!t) return;
-  STATE.watchlist.push({title:t,url:u||'#',meta:u||'自訂'});
-  $('#wlTitle').value=''; $('#wlUrl').value=''; renderWatch();
-});
-
-// ---- AI 日報：呼叫 Claude（demo 用，瀏覽器端；上線移到 GitHub Action）----
-function buildContext(){
-  const b=[...STATE.brands].sort((x,y)=>y.score-x.score)
-    .map((x,i)=>`${i+1}. ${x.name}${x.self?'(自家)':''} 熱度${x.score}(較昨日${x.d>0?'+':''}${x.d}) 正${x.pos}%/負${x.neg}%`).join('\n');
-  const al=STATE.alerts.map(a=>`[${a.lv==='r'?'高':a.lv==='y'?'中':'低'}] ${a.txt}`).join('\n');
-  return `今日手搖飲品牌聲量熱度榜（0-100）：\n${b}\n\n今日預警：\n${al}\n\n監測競品詞：${STATE.keywords.competitor.join('、')}`;
-}
-
-$('#genBtn').addEventListener('click', ()=>{
-  const out=$('#aiOut'), empty=$('#aiEmpty');
-  empty.style.display='none'; out.style.display='block';
-  out.textContent = (STATE.ai && STATE.ai.daily) ? STATE.ai.daily
-    : '（今日尚無 AI 日報——由每日排程在 GitHub Action 內以 ANTHROPIC_API_KEY 產生並寫入 dashboard.json）';
-});
-
-// ===== 上線版不在瀏覽器呼叫模型（金鑰絕不進前端）=====
-// AI 內容（日報／週報／VOC 分群／應對話術／GEO）由 GitHub Action 內的 collector 預先產生，寫入 dashboard.json。
-async function callClaude(){ return '（此內容由每日排程產生，請見 dashboard.json 的 ai 欄位）'; }
-
-// ----- 6. SOV -----
-const SOVCOL=['#8DB87A','#B7C9A8','#C9B79C','#D8C4A0','#BFC2BA','#A9B6A0'];
-function renderSOV(){
-  const total=STATE.brands.reduce((s,b)=>s+b.score,0);
-  const sorted=[...STATE.brands].sort((a,b)=>b.score-a.score);
-  let ci=0;
-  $('#sovBar').innerHTML=sorted.map(b=>{
-    const pct=b.score/total*100, col=b.self?'#2D5016':SOVCOL[ci++%SOVCOL.length];
-    return `<span class="sov-seg" style="width:${pct}%;background:${col}" title="${b.name} ${pct.toFixed(1)}%">${pct>9?b.name.slice(0,3):''}</span>`;
-  }).join('');
-  ci=0;
-  $('#sovLegend').innerHTML=sorted.map(b=>{
-    const pct=(b.score/total*100).toFixed(1), col=b.self?'#2D5016':SOVCOL[ci++%SOVCOL.length];
-    return `<span><i style="background:${col}"></i>${b.name} ${pct}%</span>`;
-  }).join('');
-}
-
-// ----- 傳播溯源 -----
-function renderTrace(){
-  $('#traceList').innerHTML=STATE.trace.map(t=>{
-    const label=`${t.x}<span class="badge ${t.tag==='origin'?'org':'amp'}">${t.tag==='origin'?'首發源頭':'放大節點'}</span>`;
-    const body=t.url?`<a href="${t.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${label} ↗</a>`:label;
-    return `<div class="trace-item ${t.tag==='origin'?'origin':''}">
-      <div class="trace-t">${t.t}</div>
-      <div class="trace-x">${body}</div>
-    </div>`;
-  }).join('');
-}
-
-// ----- 7. VOC 聚類 -----
-let vocClusters=[
-  {name:'出餐慢／等待過久', count:3, sample:'等了快半小時才拿到，前面沒幾杯'},
-  {name:'甜度不準', count:3, sample:'點微糖卻甜到不行，標示像參考用'},
-  {name:'價格偏高／CP 值', count:3, sample:'比隔壁貴，料卻比較少'},
-  {name:'產品口感（珍珠冷、茶味淡）', count:3, sample:'珍珠是冷的不 Q，茶味淡像糖水'},
-  {name:'服務態度', count:3, sample:'店員臉臭，問問題被白眼'},
-];
-function renderVOC(){
-  const data=(STATE.voc_clusters && STATE.voc_clusters.length)? STATE.voc_clusters : vocClusters;
-  const total=data.reduce((s,c)=>s+(c.count||0),0)||1;
-  $('#vocList').innerHTML=data.map(c=>`
-    <div class="voc-item">
-      <span class="voc-cnt num">${c.count}</span>
-      <div><div class="voc-name">${c.name} <span class="voc-share">· ${(c.count/total*100).toFixed(0)}%</span></div>
-      <div class="voc-sample">代表：「${c.sample}」</div></div>
-    </div>`).join('');
-}
-// 分群由每日排程在 Action 內產生，前端不重算
-(function(){ const b=$('#vocBtn'); if(b) b.style.display='none'; })();
-
-// ----- 8. 應對話術 -----
-function renderNeg(){
-  $('#negCard').innerHTML=STATE.negPosts.map((p,i)=>`
-    <div class="neg-item">
-      <div class="neg-q">「${p.txt}」</div>
-      <div class="neg-meta">${p.src}</div>
-      <button class="btn ghost sm" data-reply="${i}">產生回覆草稿</button>
-      <div class="reply-box" id="reply${i}"></div>
-    </div>`).join('');
-  document.querySelectorAll('[data-reply]').forEach(b=>b.addEventListener('click',e=>{
-    const i=e.target.dataset.reply, box=$('#reply'+i), p=STATE.negPosts[i];
-    box.style.display='block';
-    box.textContent = (p && p.reply) ? p.reply
-      : '（回覆草稿由每日排程在 Action 內產生並寫入 dashboard.json；若要店長即時生成，需接一支小後端 GAS／Cloud Function）';
-  }));
-}
-
-// ----- 9. 圖像識別 -----
-let imgData=null, imgMime=null;
-$('#imgFile').addEventListener('change',e=>{
-  const f=e.target.files[0]; if(!f) return;
-  imgMime=f.type;
-  const r=new FileReader();
-  r.onload=()=>{ $('#imgPrev').src=r.result; $('#imgPrev').style.display='block'; imgData=r.result.split(',')[1]; $('#imgBtn').disabled=false; };
-  r.readAsDataURL(f);
-});
-$('#imgBtn').addEventListener('click',()=>{
-  const res=$('#imgRes');
-  res.textContent='圖像識別需要呼叫視覺模型＝需要金鑰，不能放在純前端。建議接一支小後端（GAS／Cloud Function）持有金鑰，前端把圖片送過去、拿回結果。設定後端網址後即可啟用。';
-});
-
-// ----- 10. 週報 -----
-$('#weekBtn').addEventListener('click',()=>{
-  const out=$('#weekOut'); out.style.display='block';
-  out.textContent = (STATE.ai && STATE.ai.weekly) ? STATE.ai.weekly
-    : '（本週尚無週報——由每週排程在 GitHub Action 內產生並寫入 dashboard.json）';
-});
-
-// ----- GEO 可見度 -----
-$('#geoBtn').addEventListener('click',()=>{
-  const g=STATE.ai && STATE.ai.geo;
-  $('#geoOut').style.display='block';
-  const re=/UG|聯發|unigreen/i;
-  if(g && Array.isArray(g.list)){
-    $('#geoQ').textContent=g.q||'推薦台北手搖飲品牌';
-    const hit=g.list.findIndex(n=>re.test(n));
-    $('#geoList').innerHTML=g.list.map((n,i)=>`<div class="geo-row"><span class="geo-rank num">${i+1}</span><span class="${re.test(n)?'geo-hit':''}">${n}</span></div>`).join('');
-    $('#geoVerdict').innerHTML = hit>=0?`<span class="up">✓ UG 有上榜（第 ${hit+1} 名）</span>`:`<span class="down">✗ UG 未被 AI 提到——這就是 GEO 要追的缺口</span>`;
-  }else{
-    $('#geoQ').textContent='—';
-    $('#geoList').innerHTML='';
-    $('#geoVerdict').textContent='（GEO 結果由每日排程輪詢多個 AI 引擎後寫入 dashboard.json）';
-  }
-});
-
-// ===== 分頁切換 =====
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  t.classList.add('active');
-  const id=t.dataset.tab;
-  document.getElementById('tab-buzz').hidden   = id!=='buzz';
-  document.getElementById('tab-google').hidden = id!=='google';
-  window.scrollTo({top:0,behavior:'smooth'});
-}));
-
-// ===== Google 商家分頁 =====
-function starStr(n){let s='';for(let i=1;i<=5;i++)s+=i<=n?'★':'<span class="e">★</span>';return s;}
-
-function gKpis(){
-  const s=STATE.stores;
-  $('#gStoreCount').textContent=s.length;
-  const avg=s.reduce((a,b)=>a+b.rating*b.reviews,0)/s.reduce((a,b)=>a+b.reviews,0);
-  $('#gAvg').textContent=avg.toFixed(2);
-  const dAvg=s.reduce((a,b)=>a+b.dRating,0)/s.length;
-  $('#gAvgD').innerHTML = dAvg>0?`<span class="up">▲ +${dAvg.toFixed(3)} 今日</span>`
-    : dAvg<0?`<span class="down">▼ ${dAvg.toFixed(3)} 今日</span>`:'<span class="warnc">─ 持平</span>';
-  $('#gNew').textContent=s.reduce((a,b)=>a+b.newToday,0);
-  const now=Date.now()/1000;
-  $('#gNeg').textContent=(STATE.negEvents||[]).filter(e=>now-e.detectedAt<86400).reduce((a,e)=>a+e.count,0);
-  renderNegAlert();
-}
-function renderNegAlert(){
-  const now=Date.now()/1000, ev=(STATE.negEvents||[]).filter(e=>now-e.detectedAt<72*3600);
-  const ago=t=>{const m=Math.floor((now-t)/60);return m<60?`${Math.max(m,1)} 分鐘前`:m<1440?`${Math.floor(m/60)} 小時前`:`${Math.floor(m/1440)} 天前`;};
-  $('#negAlertMeta').textContent=`1–2★・每小時比對各店星級數量・72 小時內 ${ev.reduce((a,e)=>a+e.count,0)} 則`;
-  $('#negAlert').innerHTML=ev.length?ev.map(e=>`
-    <div class="rev neg">
-      <div class="rev-top">
-        <span class="stars">${starStr(e.stars)}</span>
-        <span class="rev-store">${e.store}</span>
-        <span class="rev-date">新增 ${e.count} 則・偵測於 ${ago(e.detectedAt)}</span>
-        <span class="neg-flag">負評</span>
-      </div>
-      <div class="rev-text">${e.text?e.text:'系統這次沒抓到這則評論的內容，請點下方連結到 Google 地圖查看。'}</div>
-      ${e.url?`<div class="rev-author"><a href="${e.url}" target="_blank" rel="noopener">在 Google 地圖查看 →</a></div>`:''}
-    </div>`).join(''):'<div class="sub">最近 72 小時沒有新的 1–2 星評論。</div>';
-}
-
-const storeSorts=[{k:'rating',label:'依星等'},{k:'reviews',label:'依評論數'},{k:'dRating',label:'依今日變化'},{k:'neg',label:'依負評數'}];
-let storeSortK='rating', storeSortDir='desc';
-function renderStoreSort(){
-  $('#storeSort').innerHTML=storeSorts.map(s=>{
-    const active=s.k===storeSortK, arrow=active?(storeSortDir==='desc'?' ↓':' ↑'):'';
-    return `<button class="sort-btn ${active?'active':''}" data-k="${s.k}">${s.label}${arrow}</button>`;
-  }).join('');
-  document.querySelectorAll('#storeSort .sort-btn').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.k;
-    if(k===storeSortK) storeSortDir=storeSortDir==='desc'?'asc':'desc';
-    else {storeSortK=k; storeSortDir='desc';}
-    renderStoreSort(); renderStores();
-  }));
-}
-function renderStores(){
-  const rows=[...STATE.stores].sort((a,b)=>{const d=a[storeSortK]-b[storeSortK];return storeSortDir==='desc'?-d:d;});
-  $('#storeBody').innerHTML=rows.map(s=>{
-    const dd=s.dRating>0?`<span class="up">▲ +${s.dRating.toFixed(2)}</span>`
-      :s.dRating<0?`<span class="down">▼ ${s.dRating.toFixed(2)}</span>`:'<span class="warnc">─ 0.00</span>';
-    return `<tr>
-      <td class="st">${s.name}</td>
-      <td class="rt">${s.rating.toFixed(1)} <span class="stars">${starStr(Math.round(s.rating))}</span></td>
-      <td class="num">${s.reviews.toLocaleString()}</td>
-      <td>${dd}</td>
-      <td class="num">${s.newToday}</td>
-      <td class="num" style="color:var(--down);font-weight:600">${s.neg}</td>
-    </tr>`;
-  }).join('');
-}
-
-const starOpts=[{v:'all',l:'全部'},{v:'neg',l:'只看負評 ≤2★'},{v:5,l:'5★'},{v:4,l:'4★'},{v:3,l:'3★'},{v:2,l:'2★'},{v:1,l:'1★'}];
-const revSorts=[{v:'newest',l:'最新'},{v:'low',l:'星等低→高'},{v:'high',l:'星等高→低'}];
-let starF='all', revSort='newest';
-function renderFilters(){
-  $('#starFilter').innerHTML=starOpts.map(o=>`<button class="fbtn ${o.v===starF?'active':''}" data-v="${o.v}">${o.l}</button>`).join('');
-  $('#reviewSort').innerHTML=revSorts.map(o=>`<button class="fbtn ${o.v===revSort?'active':''}" data-s="${o.v}">${o.l}</button>`).join('');
-  document.querySelectorAll('#starFilter .fbtn').forEach(b=>b.addEventListener('click',()=>{
-    const v=b.dataset.v; starF=(v==='all'||v==='neg')?v:+v; renderFilters(); renderReviews();
-  }));
-  document.querySelectorAll('#reviewSort .fbtn').forEach(b=>b.addEventListener('click',()=>{
-    revSort=b.dataset.s; renderFilters(); renderReviews();
-  }));
-}
-function renderReviews(){
-  let list=[...STATE.gReviews];
-  if(starF==='neg') list=list.filter(r=>r.stars<=2);
-  else if(starF!=='all') list=list.filter(r=>r.stars===starF);
-  if(revSort==='newest') list.sort((a,b)=>(b.ts||0)-(a.ts||0)||(b.firstSeen||0)-(a.firstSeen||0));
-  else if(revSort==='low') list.sort((a,b)=>a.stars-b.stars);
-  else list.sort((a,b)=>b.stars-a.stars);
-  $('#reviewFeed').innerHTML = list.length? list.map(r=>`
-    <div class="rev ${r.stars<=2?'neg':''}">
-      <div class="rev-top">
-        <span class="stars">${starStr(r.stars)}</span>
-        <span class="rev-store">${r.store}</span>
-        <span class="rev-date">${r.date}</span>
-        ${r.stars<=2?'<span class="neg-flag">負評</span>':''}
-      </div>
-      <div class="rev-text">${r.text}</div>
-      <div class="rev-author">— ${r.author}</div>
-    </div>`).join('') : '<div class="sub">這個條件下沒有評論。</div>';
-}
-/* ───────── 負評輔導分析 ───────── */
-const NEG_CATS=[
-  ['服務態度',/態度|不耐|擺臉|臉色|口氣|兇|不理|聊天|禮貌|敷衍|冷漠|服務差|服務很差|白眼|嗆/],
-  ['出餐錯誤',/做錯|弄錯|給錯|拿錯|漏|少給|沒給|少了|錯誤|不對|搞錯/],
-  ['等待效率',/等了|等很久|久|慢|效率|排隊|拖|分鐘/],
-  ['飲品品質',/難喝|好水|太水|很水|偏水|淡|太甜|不甜|苦|酸|味道|品質|冰塊|珍珠|口感|不好喝|茶味|奶味|走味/],
-  ['衛生安全',/衛生|蟲|頭髮|異物|髒|拉肚子|腹瀉|異味|過期|發霉|塑膠/],
-  ['電話/線上/外送',/電話|忙線|線上|點餐系統|系統|外送|uber|foodpanda|熊貓|app|APP|預訂|訂單/i],
+const CATS=[
+  ['服務態度',/態度|不耐|擺臉|臉色|口氣|兇|不理|聊天|禮貌|敷衍|冷漠|服務差|服務很差|白眼|嗆|心情/],
+  ['出餐錯誤',/做錯|弄錯|給錯|拿錯|漏|少給|沒給|少了|錯誤|不對|搞錯|點成|做成|貼錯/],
+  ['等待效率',/等了|等很久|等好久|久|慢|效率|排隊|拖|分鐘/],
+  ['飲品品質',/難喝|好水|太水|很水|偏水|淡|太甜|不甜|苦|酸|味道|品質|冰塊|珍珠|口感|不好喝|茶味|奶味|走味|沒有奶|加了水/],
+  ['衛生安全',/衛生|蟲|頭髮|異物|髒|拉肚子|腹瀉|異味|過期|發霉|塑膠|胃痛|不舒服/],
+  ['電話/線上/外送',/電話|忙線|線上|點餐系統|系統|外送|uber|foodpanda|熊貓|app|預訂|訂單/i],
   ['價格/活動',/價格|貴|活動|優惠|買一送一|卷|券|點數|會員|集點/],
 ];
-const negCats=t=>{const c=NEG_CATS.filter(([,re])=>re.test(t||'')).map(([n])=>n);return c.length?c:['其他'];};
-let negP=30, negZ='all', negT='all';
-function negData(){
-  const now=Date.now()/1000, since=now-negP*86400;
-  const sInfo={}; (STATE.stores||[]).forEach(s=>sInfo[s.name]=s);
-  const okStore=n=>{const s=sInfo[n]||{};return (negZ==='all'||s.zone===negZ)&&(negT==='all'||s.type===negT);};
-  const det=(STATE.gReviews||[]).filter(r=>r.stars>0&&r.stars<=2&&(r.ts||r.firstSeen||0)>=since&&okStore(r.store))
-    .map(r=>({...r,cats:negCats(r.text),zone:(sInfo[r.store]||{}).zone||'',type:(sInfo[r.store]||{}).type||''}))
-    .sort((a,b)=>(b.ts||0)-(a.ts||0));
-  const by={};
-  (STATE.stores||[]).filter(s=>okStore(s.name)).forEach(s=>{
-    const h=s.hist||{}, tot=Object.values(h).reduce((a,b)=>a+b,0)||s.reviews||0, n12=(h['1']||0)+(h['2']||0);
-    by[s.name]={store:s.name,zone:s.zone||'',type:s.type||'',rating:s.rating,reviews:s.reviews,
-      h1:h['1']||0,h2:h['2']||0,ratio:tot?n12/tot:0,n:0,n1:0,n2:0,cats:{},last:0};
-  });
-  det.forEach(r=>{const b=by[r.store];if(!b)return;b.n++;r.stars===1?b.n1++:b.n2++;
-    r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);});
-  // 最近一則負評：不受期間限制，從所有抓到的評論裡找
-  (STATE.gReviews||[]).forEach(r=>{const b=by[r.store];if(!b||!(r.stars>0&&r.stars<=2))return;
-    const t=r.ts||r.firstSeen||0; if(t>b.last){b.last=t;b.lastStars=r.stars;b.lastText=r.text||'';}});
-  const rank=Object.values(by).map(b=>({...b,top:Object.entries(b.cats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,n])=>`${c}(${n})`).join('、')}))
-    .sort((a,b)=>b.n-a.n||b.ratio-a.ratio);
-  return {det,rank};
+const catsOf=t=>{const c=CATS.filter(([,re])=>re.test(t||'')).map(([n])=>n);return c.length?c:['其他'];};
+const CAT_NAMES=[...CATS.map(c=>c[0]),'其他'];
+const isNeg=r=>r.stars>0&&r.stars<=2;
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+const mapUrl=name=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name);
+const fmtD=t=>t?new Date(t*1000).toLocaleDateString('zh-TW'):'';
+const ago=t=>{const m=Math.floor((Date.now()/1000-t)/60);
+  return m<1?'剛剛':m<60?`${m} 分鐘前`:m<1440?`${Math.floor(m/60)} 小時前`:`${Math.floor(m/1440)} 天前`;};
+const short=n=>n.replace(/^UG\s*/,'');
+
+/* ───── 篩選狀態（存在網址 #，可以直接分享連結） ───── */
+function readHash(){new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{if(k in F)F[k]=v;});}
+function writeHash(){const u=new URLSearchParams();Object.entries(F).forEach(([k,v])=>{if(v&&!(k==='p'&&v==='30'))u.set(k,v);});
+  history.replaceState(null,'','#'+u.toString());}
+function setF(k,v){F[k]=v;revShown=30;writeHash();syncControls();render();}
+
+function prep(){
+  SINFO={};DATA.stores.forEach(s=>SINFO[s.name]=s);
+  REV=DATA.gReviews.map(r=>({...r,t:r.ts||r.firstSeen||0,cats:catsOf(r.text),
+    zone:(SINFO[r.store]||{}).zone||'',type:(SINFO[r.store]||{}).type||''}));
 }
-function renderNegFilters(){
-  const mk=(id,opts,cur,set)=>{$(id).innerHTML=opts.map(([v,l])=>`<button class="fbtn ${v===cur?'active':''}" data-v="${v}">${l}</button>`).join('');
-    document.querySelectorAll(id+' .fbtn').forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v);renderNegFilters();renderNegRank();}));};
-  mk('#negPeriod',[['7','近 7 天'],['30','近 30 天'],['90','近 90 天']],String(negP),v=>negP=+v);
-  const zones=[...new Set((STATE.stores||[]).map(s=>s.zone).filter(Boolean))];
-  mk('#negZone',[['all','全部區域'],...zones.map(z=>[z,z])],negZ,v=>negZ=v);
-  mk('#negType',[['all','直營＋加盟'],['直營','直營'],['加盟','加盟']],negT,v=>negT=v);
+const storeOK=n=>{const s=SINFO[n]||{};return(!F.z||s.zone===F.z)&&(!F.t||s.type===F.t)&&(!F.s||n===F.s);};
+const since=()=>F.p==='all'?0:Date.now()/1000-(+F.p)*86400;
+const qOK=r=>{if(!F.q)return true;const q=F.q.toLowerCase();return(r.text||'').toLowerCase().includes(q)||(r.author||'').toLowerCase().includes(q);};
+const starOK=r=>!F.st||(F.st==='neg'?isNeg(r):F.st==='pos'?r.stars>=4:r.stars===+F.st);
+/* 基本範圍：門市＋期間＋分類＋關鍵字（星等另外套，排行與分類統計固定只看負評） */
+const scoped=()=>{const t0=since();return REV.filter(r=>storeOK(r.store)&&r.t>=t0&&(!F.c||r.cats.includes(F.c))&&qOK(r));};
+
+/* ───── 控制項 ───── */
+function buildControls(){
+  const zones=[...new Set(DATA.stores.map(s=>s.zone).filter(Boolean))];
+  $('#fZone').innerHTML='<option value="">全部區域</option>'+zones.map(z=>`<option>${esc(z)}</option>`).join('');
+  $('#fStore').innerHTML='<option value="">全部門市</option>'+zones.map(z=>`<optgroup label="${esc(z)}">`+
+    DATA.stores.filter(s=>s.zone===z).map(s=>`<option value="${esc(s.name)}">${esc(short(s.name))}</option>`).join('')+'</optgroup>').join('');
+  $('#fCat').innerHTML='<option value="">全部問題分類</option>'+CAT_NAMES.map(c=>`<option>${c}</option>`).join('');
+  $('#fPeriod').innerHTML=[['1','24 小時'],['7','7 天'],['30','30 天'],['90','90 天'],['all','全部']]
+    .map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
+  $('#revSort').innerHTML=[['new','最新'],['low','星等低→高'],['seen','最近抓到']].map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
 }
-function renderNegRank(){
-  const {rank}=negData();
-  $('#negRankBody').innerHTML=rank.map((b,i)=>`<tr>
-    <td class="num">${i+1}</td><td class="st">${b.store}</td><td>${b.zone}</td><td>${b.type}</td>
-    <td class="rt">${b.rating!=null?b.rating.toFixed(1):'—'}</td>
-    <td class="num" style="color:var(--down);font-weight:600">${b.n}</td>
-    <td class="num">${b.n1} / ${b.n2}</td>
-    <td class="num">${(b.ratio*100).toFixed(1)}%</td>
-    <td>${b.top||'—'}</td>
-    <td class="sub">${b.last?new Date(b.last*1000).toLocaleDateString('zh-TW')+'・'+b.lastStars+'★':'尚未抓到'}</td></tr>`).join('')||'<tr><td colspan="10" class="sub">沒有資料</td></tr>';
+function syncControls(){
+  $('#fZone').value=F.z;$('#fType').value=F.t;$('#fStore').value=F.s;$('#fStars').value=F.st;$('#fCat').value=F.c;
+  if(document.activeElement!==$('#fQ'))$('#fQ').value=F.q;
+  document.querySelectorAll('#fPeriod button').forEach(b=>b.classList.toggle('active',b.dataset.v===F.p));
+  document.querySelectorAll('#revSort button').forEach(b=>b.classList.toggle('active',b.dataset.v===revSort));
 }
-function exportNeg(){
-  if(typeof XLSX==='undefined'){alert('Excel 元件還在載入，請過幾秒再按一次。');return;}
-  const {det,rank}=negData();
-  const d=t=>t?new Date(t*1000).toLocaleDateString('zh-TW'):'';
-  const s1=rank.map((b,i)=>({'排名':i+1,'區域':b.zone,'類型':b.type,'門市':b.store,'Google星等':b.rating,
-    '累計評論數':b.reviews,'累計1★':b.h1,'累計2★':b.h2,'累計負評占比':+(b.ratio*100).toFixed(1),
-    [`近${negP}天負評`]:b.n,[`近${negP}天1★`]:b.n1,[`近${negP}天2★`]:b.n2,'主要問題':b.top,'最近一則負評日期':b.last?d(b.last):'系統尚未抓到負評',
-    '最近一則負評星等':b.lastStars||'','最近一則負評內容':b.lastText||''}));
-  const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':d(r.ts),
-    '問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author}));
+function bindControls(){
+  $('#fPeriod').addEventListener('click',e=>{if(e.target.dataset.v)setF('p',e.target.dataset.v);});
+  [['#fZone','z'],['#fType','t'],['#fStore','s'],['#fStars','st'],['#fCat','c']].forEach(([id,k])=>$(id).addEventListener('change',e=>setF(k,e.target.value)));
+  let tm;$('#fQ').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>setF('q',e.target.value.trim()),250);});
+  $('#fClear').addEventListener('click',()=>{Object.assign(F,{p:'30',z:'',t:'',s:'',st:'',c:'',q:''});$('#fQ').value='';revShown=30;writeHash();syncControls();render();});
+  $('#revSort').addEventListener('click',e=>{if(e.target.dataset.v){revSort=e.target.dataset.v;revShown=30;syncControls();renderReviews();}});
+  $('#moreBtn').addEventListener('click',()=>{revShown+=30;renderReviews();});
+  $('#reloadBtn').addEventListener('click',()=>load(true));
+  $('#exportBtn').addEventListener('click',exportXlsx);
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-set]');if(!el)return;
+    const [k,v]=el.dataset.set.split('=');setF(k,F[k]===v?'':v);});
+}
+
+/* ───── 資料狀態 ───── */
+function renderStatus(){
+  const m=DATA.meta||{},now=Date.now()/1000,age=m.updatedAt?now-m.updatedAt:Infinity;
+  const cls=age<3*3600?'ok':age<26*3600?'warn':'bad';
+  $('#stFresh').innerHTML=`<span class="dot ${cls}"></span><span>資料更新於 ${m.updatedAt?ago(m.updatedAt):'未知'}</span>`;
+  $('#stFresh').title=m.updatedAt?new Date(m.updatedAt*1000).toLocaleString('zh-TW'):'';
+  $('#stMode').textContent=m.loggedIn?'已登入抓取（含最新評論內容）':'未登入抓取（每店約 5 則）';
+  $('#stCover').textContent=`門市 ${m.storesOk??DATA.stores.length}/${m.storesTotal??DATA.stores.length}`;
+  $('#stCover').title=(m.failed||[]).length?'這次沒抓到：'+m.failed.join('、'):'全部抓到';
+  const msgs=[];
+  if(cls==='bad')msgs.push('資料已經超過一天沒有更新，排程可能停了。');
+  if(m.updatedAt&&!m.loggedIn)msgs.push('目前是未登入抓取：新負評仍會偵測到（靠各店 1–2★ 數量變化），但評論內容可能要點連結到 Google 地圖看。');
+  $('#banner').innerHTML=msgs.length?`<div class="banner">${msgs.join('<br>')}</div>`:'';
+}
+
+/* ───── KPI ───── */
+function renderKpis(){
+  const stores=DATA.stores.filter(s=>storeOK(s.name)), sc=scoped(), negs=sc.filter(isNeg), now=Date.now()/1000;
+  const rated=stores.filter(s=>s.rating!=null), avg=rated.length?rated.reduce((a,s)=>a+s.rating,0)/rated.length:null;
+  let h12=0,ht=0;stores.forEach(s=>{const h=s.hist||{};h12+=(h['1']||0)+(h['2']||0);ht+=Object.values(h).reduce((a,b)=>a+b,0);});
+  const ev24=(DATA.negEvents||[]).filter(e=>storeOK(e.store)&&now-e.detectedAt<86400).reduce((a,e)=>a+e.count,0);
+  const pl=F.p==='all'?'全部期間':F.p==='1'?'24 小時內':`近 ${F.p} 天`;
+  const k=[
+    ['門市數',stores.length,F.z||F.t||F.s?'符合篩選':'全部監測門市',''],
+    ['平均星等',avg!=null?avg.toFixed(2):'—','Google 商家星等',''],
+    ['24 小時新負評',ev24,'依星級數量變化偵測',ev24?'down':''],
+    ['期間負評',negs.length,pl+'・1–2★',negs.length?'down':''],
+    ['期間評論',sc.length,sc.length?`負評占 ${(negs.length/sc.length*100).toFixed(0)}%`:pl,''],
+    ['累計負評占比',ht?(h12/ht*100).toFixed(1)+'%':'—',`1–2★ ${h12.toLocaleString()} ／ ${ht.toLocaleString()} 則`,''],
+  ];
+  $('#kpis').innerHTML=k.map(([l,v,d,c])=>`<div class="kpi"><div class="label">${l}</div><div class="val num ${c}">${v}</div><div class="delta">${esc(d)}</div></div>`).join('');
+}
+
+/* ───── 新負評警示 ───── */
+function renderAlerts(){
+  const now=Date.now()/1000, ev=(DATA.negEvents||[]).filter(e=>storeOK(e.store)&&now-e.detectedAt<72*3600);
+  $('#alertHint').textContent=`72 小時內 ${ev.reduce((a,e)=>a+e.count,0)} 則`;
+  $('#alerts').innerHTML=ev.length?ev.map(e=>`
+    <div class="rev neg">
+      <div class="rev-top"><span class="stars">${starStr(e.stars)}</span>
+        <span class="rev-store" data-set="s=${esc(e.store)}">${esc(e.store)}</span>
+        <span class="rev-date">新增 ${e.count} 則・${ago(e.detectedAt)}偵測到</span></div>
+      <div class="rev-text">${e.text?esc(e.text):'<span class="sub">這次沒抓到這則評論的內容，請到 Google 地圖查看。</span>'}</div>
+      <div class="rev-foot">${e.author?'— '+esc(e.author):''}<a href="${esc(e.url||mapUrl(e.store))}" target="_blank" rel="noopener">在 Google 地圖查看 →</a></div>
+    </div>`).join(''):'<div class="empty">最近 72 小時沒有新的 1–2★ 評論。</div>';
+}
+
+/* ───── 問題分類 ───── */
+function renderCats(){
+  const t0=since(), negs=REV.filter(r=>storeOK(r.store)&&r.t>=t0&&isNeg(r)&&qOK(r));   // 不套分類篩選，才能互相比較
+  const cnt={};CAT_NAMES.forEach(c=>cnt[c]=0);negs.forEach(r=>r.cats.forEach(c=>cnt[c]++));
+  const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]), max=Math.max(1,...rows.map(r=>r[1]));
+  $('#cats').innerHTML=negs.length?rows.map(([c,n])=>`<div class="bar-row ${F.c===c?'active':''}" data-set="c=${c}">
+    <span>${c}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${n/max*100}%"></span></span>
+    <span class="num" style="text-align:right;font-weight:600">${n}</span></div>`).join('')+
+    `<div class="note">共 ${negs.length} 則負評；一則可能同時屬於多類，以關鍵字自動判斷。</div>`:'<div class="empty">這個條件下沒有負評。</div>';
+}
+
+/* ───── 每日新增負評 ───── */
+function renderDays(){
+  const ev=(DATA.negEvents||[]).filter(e=>storeOK(e.store));
+  const key=t=>{const d=new Date(t*1000);return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;};
+  const by={};ev.forEach(e=>by[key(e.detectedAt)]=(by[key(e.detectedAt)]||0)+e.count);
+  const first=ev.length?Math.min(...ev.map(e=>e.detectedAt)):Date.now()/1000;
+  const n=Math.min(30,Math.max(7,Math.ceil((Date.now()/1000-first)/86400)+1)), days=[];
+  for(let i=n-1;i>=0;i--){const t=Date.now()/1000-i*86400,d=new Date(t*1000);days.push({l:`${d.getMonth()+1}/${d.getDate()}`,v:by[key(t)]||0});}
+  const max=Math.max(1,...days.map(d=>d.v));
+  $('#days').innerHTML=days.map((d,i)=>`<div class="day" title="${d.l}：${d.v} 則"><em>${d.v||''}</em><b style="height:${d.v/max*80}%"></b><span>${n<=14||i%3===0||i===n-1?d.l:'&nbsp;'}</span></div>`).join('');
+  $('#daysNote').textContent='從 11/30 開始記錄；以系統偵測到的日期計算。';
+}
+
+/* ───── 門市彙總 ───── */
+function storeRows(){
+  const negs=scoped().filter(isNeg), by={};
+  DATA.stores.filter(s=>storeOK(s.name)).forEach(s=>{const h=s.hist||{},tot=Object.values(h).reduce((a,b)=>a+b,0);
+    by[s.name]={store:s.name,zone:s.zone||'',type:s.type||'',rating:s.rating,reviews:s.reviews||tot,h1:h['1']||0,h2:h['2']||0,
+      tot,ratio:tot?((h['1']||0)+(h['2']||0))/tot:0,n:0,n1:0,n2:0,cats:{},last:0,lastStars:'',lastText:''};});
+  negs.forEach(r=>{const b=by[r.store];if(!b)return;b.n++;r.stars===1?b.n1++:b.n2++;r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);});
+  REV.forEach(r=>{const b=by[r.store];if(!b||!isNeg(r))return;if(r.t>b.last){b.last=r.t;b.lastStars=r.stars;b.lastText=r.text||'';}});
+  return Object.values(by).map(b=>({...b,top:Object.entries(b.cats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,n])=>`${c}(${n})`).join('、')}));
+}
+const STORE_COLS=[['store','門市',''],['zone','區域','hide-m'],['type','類型','hide-m'],['rating','星等','r'],['reviews','評論數','r hide-m'],
+  ['n','期間負評','r'],['ratio','累計負評占比','r'],['top','主要問題','hide-m'],['last','最近一則負評','hide-m']];
+function renderStores(){
+  const {k,dir}=storeSort;
+  const rows=storeRows().sort((a,b)=>{const x=a[k],y=b[k];
+    return (typeof x==='string'?x.localeCompare(y,'zh-Hant'):((x??-1)-(y??-1)))*dir||b.n-a.n||b.ratio-a.ratio;});
+  $('#storeHead').innerHTML='<th class="r">#</th>'+STORE_COLS.map(([key,l,c])=>key==='top'?`<th class="${c}">${l}</th>`:
+    `<th class="sortable ${c} ${k===key?'active':''}" data-sort="${key}">${l}${k===key?(dir<0?' ▼':' ▲'):''}</th>`).join('');
+  $('#storeBody').innerHTML=rows.map((b,i)=>`<tr class="click" data-set="s=${esc(b.store)}">
+    <td class="r num">${i+1}</td><td class="st">${esc(short(b.store))}</td><td class="hide-m">${esc(b.zone)}</td><td class="hide-m">${esc(b.type)}</td>
+    <td class="r num">${b.rating!=null?b.rating.toFixed(1):'—'}</td><td class="r num hide-m">${(b.reviews||0).toLocaleString()}</td>
+    <td class="r num" style="font-weight:600;${b.n?'color:var(--down)':''}">${b.n}${b.n?` <span class="sub">(${b.n1}/${b.n2})</span>`:''}</td>
+    <td class="r num">${(b.ratio*100).toFixed(1)}%</td><td class="hide-m">${esc(b.top)||'—'}</td>
+    <td class="hide-m sub">${b.last?fmtD(b.last)+'・'+b.lastStars+'★':'尚未抓到'}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">沒有符合的門市</td></tr>';
+  return rows;
+}
+$('#storeHead').addEventListener('click',e=>{const k=e.target.dataset.sort;if(!k)return;
+  storeSort=storeSort.k===k?{k,dir:-storeSort.dir}:{k,dir:(k==='store'||k==='zone'||k==='type'||k==='rating')?1:-1};renderStores();});
+
+/* ───── 區域比較 ───── */
+function renderZones(){
+  const rows=storeRows(), z={};
+  rows.forEach(b=>{const o=z[b.zone]=z[b.zone]||{zone:b.zone,k:0,rs:0,rn:0,n:0,h12:0,ht:0,cats:{}};
+    o.k++;if(b.rating!=null){o.rs+=b.rating;o.rn++;}o.n+=b.n;o.h12+=b.h1+b.h2;o.ht+=b.tot;
+    Object.entries(b.cats).forEach(([c,n])=>o.cats[c]=(o.cats[c]||0)+n);});
+  $('#zoneBody').innerHTML=Object.values(z).sort((a,b)=>b.n/b.k-a.n/a.k).map(o=>`<tr class="click" data-set="z=${esc(o.zone)}">
+    <td class="st">${esc(o.zone)||'—'}</td><td class="r num">${o.k}</td><td class="r num">${o.rn?(o.rs/o.rn).toFixed(2):'—'}</td>
+    <td class="r num" style="font-weight:600">${o.n}</td><td class="r num">${(o.n/o.k).toFixed(1)}</td>
+    <td class="r num">${o.ht?(o.h12/o.ht*100).toFixed(1)+'%':'—'}</td>
+    <td class="hide-m">${Object.entries(o.cats).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([c,n])=>`${c}(${n})`).join('、')||'—'}</td></tr>`).join('');
+}
+
+/* ───── 評論列表 ───── */
+function hl(t){const s=esc(t);if(!F.q)return s;const q=esc(F.q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(q,'gi'),m=>`<mark>${m}</mark>`);}
+function renderReviews(){
+  const now=Date.now()/1000, list=scoped().filter(starOK);
+  if(revSort==='new')list.sort((a,b)=>b.t-a.t||(b.firstSeen||0)-(a.firstSeen||0));
+  else if(revSort==='low')list.sort((a,b)=>a.stars-b.stars||b.t-a.t);
+  else list.sort((a,b)=>(b.firstSeen||0)-(a.firstSeen||0)||b.t-a.t);
+  $('#revHint').textContent=`符合條件 ${list.length} 則`;
+  $('#fCount').textContent=`符合條件：${list.length} 則評論`;
+  $('#revList').innerHTML=list.slice(0,revShown).map(r=>`
+    <div class="rev ${isNeg(r)?'neg':''}">
+      <div class="rev-top"><span class="stars">${starStr(r.stars)}</span>
+        <span class="rev-store" data-set="s=${esc(r.store)}">${esc(r.store)}</span>
+        <span class="rev-date">${esc(r.date||fmtD(r.t))}</span>
+        ${r.firstSeen&&now-r.firstSeen<86400?'<span class="tag new">24h 內抓到</span>':''}</div>
+      <div class="rev-text">${hl(r.text)}</div>
+      <div class="rev-foot"><span>— ${hl(r.author||'匿名')}</span>
+        ${isNeg(r)?r.cats.map(c=>`<span class="tag">${c}</span>`).join(''):''}
+        <a href="${mapUrl(r.store)}" target="_blank" rel="noopener">Google 地圖 →</a></div>
+    </div>`).join('')||'<div class="empty">沒有符合條件的評論。</div>';
+  $('#moreBtn').hidden=list.length<=revShown;
+  $('#moreBtn').textContent=`載入更多（還有 ${Math.max(0,list.length-revShown)} 則）`;
+}
+
+/* ───── 匯出 ───── */
+function exportXlsx(){
+  if(typeof XLSX==='undefined'){toast('Excel 元件還在載入，請過幾秒再按一次');return;}
+  const pl=F.p==='all'?'全部期間':F.p==='1'?'近24小時':`近${F.p}天`;
+  const rows=storeRows().sort((a,b)=>b.n-a.n||b.ratio-a.ratio), det=scoped().filter(isNeg).sort((a,b)=>b.t-a.t);
+  const s1=rows.map((b,i)=>({'排名':i+1,'區域':b.zone,'類型':b.type,'門市':b.store,'Google星等':b.rating,'累計評論數':b.reviews,
+    '累計1★':b.h1,'累計2★':b.h2,'累計負評占比%':+(b.ratio*100).toFixed(1),[`${pl}負評`]:b.n,[`${pl}1★`]:b.n1,[`${pl}2★`]:b.n2,'主要問題':b.top,
+    '最近一則負評日期':b.last?fmtD(b.last):'系統尚未抓到負評','最近一則負評星等':b.lastStars,'最近一則負評內容':b.lastText}));
+  const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),'問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author}));
   const zones=[...new Set(det.map(r=>r.zone))];
-  const s3=[...NEG_CATS.map(c=>c[0]),'其他'].map(c=>{const row={'問題分類':c,'合計':0};
-    zones.forEach(z=>{const n=det.filter(r=>r.zone===z&&r.cats.includes(c)).length;row[z]=n;row['合計']+=n;});return row;})
-    .sort((a,b)=>b['合計']-a['合計']);
+  const s3=CAT_NAMES.map(c=>{const row={'問題分類':c,'合計':0};zones.forEach(z=>{const n=det.filter(r=>r.zone===z&&r.cats.includes(c)).length;row[z]=n;row['合計']+=n;});return row;}).sort((a,b)=>b['合計']-a['合計']);
+  const s4=[['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s||'全部'],['問題分類',F.c||'全部'],['關鍵字',F.q||'（無）'],
+    ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
   const wb=XLSX.utils.book_new();
-  const add=(rows,name,widths)=>{const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'說明':'這個條件下沒有負評'}]);
-    if(widths) ws['!cols']=widths.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,ws,name);};
+  const add=(r,name,w)=>{const ws=XLSX.utils.json_to_sheet(r.length?r:[{'說明':'這個條件下沒有資料'}]);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name);};
   add(s1,'門市負評彙總',[6,10,6,18,10,10,8,8,12,10,9,9,36,16,10,60]);
   add(s2,'負評明細',[10,6,18,6,12,18,80,14]);
   add(s3,'問題分類統計',[16,8,...zones.map(()=>12)]);
-  const tag=[negZ==='all'?'':negZ,negT==='all'?'':negT].filter(Boolean).join('_');
-  XLSX.writeFile(wb,`UG負評輔導_近${negP}天${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
+  add(s4,'篩選條件',[14,30]);
+  const tag=[F.z,F.t,F.s&&short(F.s),F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  XLSX.writeFile(wb,`UG負評輔導_${pl}${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
-function initGoogle(){ gKpis(); renderStoreSort(); renderStores(); renderNegFilters(); renderNegRank(); renderFilters(); renderReviews(); }
-document.getElementById('negExportBtn').addEventListener('click', exportNeg);
 
-/* ───────── 一鍵匯出簡報（PPTX，純前端、用 dashboard.json 資料） ───────── */
-function exportPPTX(){
-  if(typeof PptxGenJS === 'undefined'){ alert('簡報元件還在載入，請過幾秒再按一次。'); return; }
-  const btn=document.getElementById('pptBtn'), old=btn.textContent;
-  btn.disabled=true; btn.textContent='產生中…';
-
-  const GREEN='2D5016', INK='2C2C2C', MUTED='6B6B6B', LINE='E8E8E8', TH='F5F5F5',
-        RED='DC3545', UP='28A745', WARN='B8860B', BG='F8F5F0', FONT='Microsoft JhengHei';
-  const today = STATE.today || '';
-  const hc = t => ({text:t, options:{fill:{color:TH}, color:'444444', bold:true}});
-  const dc = (t,color,bold) => ({text:String(t), options:{color:color||INK, bold:!!bold}});
-  const delta = d => d>0 ? '▲ +'+d : (d<0 ? '▼ '+d : '─ 0');
-  const stamp = () => { const d=new Date(); const p=n=>('0'+n).slice(-2);
-    return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()); };
-
+/* ───── 載入與自動更新 ───── */
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600);}
+function render(){renderStatus();renderKpis();renderAlerts();renderCats();renderDays();renderZones();renderStores();renderReviews();}
+let built=false;
+async function load(manual){
   try{
-    const pptx = new PptxGenJS();
-    pptx.defineLayout({name:'UG', width:13.33, height:7.5});
-    pptx.layout='UG'; pptx.author='UG 輿情監測'; pptx.company='聯發國際';
-
-    const heading = (s,txt) => {
-      s.background={color:'FFFFFF'};
-      s.addText(txt,{x:0.5,y:0.38,w:12.3,h:0.7,fontFace:FONT,fontSize:24,bold:true,color:GREEN});
-      s.addShape(pptx.ShapeType.line,{x:0.5,y:1.18,w:12.3,h:0,line:{color:LINE,width:1}});
-      s.addText('UG 輿情監測 · 聯發國際',{x:0.5,y:7.05,w:8,h:0.3,fontFace:FONT,fontSize:9,color:MUTED});
-      s.addText(today,{x:9.0,y:7.05,w:3.83,h:0.3,align:'right',fontFace:FONT,fontSize:9,color:MUTED});
-    };
-    const storeTable = (title, list) => {
-      const s=pptx.addSlide(); heading(s,title);
-      const rows=[['排名','門市','星等','評論數','今日新增','負評'].map(hc)];
-      list.forEach((x,i)=>rows.push([
-        dc(i+1), dc(x.name, x.name&&x.name.indexOf('UG')===0?INK:INK),
-        dc((x.rating!=null?x.rating:'-'), x.rating>=4.3?UP:(x.rating&&x.rating<4?RED:INK), true),
-        dc(x.reviews!=null?x.reviews:'-'), dc((x.newToday>0?'+'+x.newToday:(x.newToday||0)), x.newToday>0?UP:MUTED),
-        dc(x.neg||0, x.neg>0?RED:MUTED)
-      ]));
-      s.addTable(rows,{x:0.5,y:1.4,w:12.3,fontFace:FONT,fontSize:13,align:'center',valign:'middle',
-        rowH:0.4, border:{type:'solid',color:LINE,pt:1}, colW:[1.3,5.0,1.8,2.0,1.6,1.6]});
-    };
-
-    // 1. 封面
-    const c=pptx.addSlide(); c.background={color:BG};
-    c.addText('UG 輿情監測簡報',{x:0.8,y:2.5,w:11.7,h:1.0,fontFace:FONT,fontSize:40,bold:true,color:GREEN});
-    c.addText('聯發國際 · 手搖飲品牌與競品聲量觀測',{x:0.8,y:3.65,w:11.7,h:0.5,fontFace:FONT,fontSize:18,color:INK});
-    c.addText(today,{x:0.8,y:4.25,w:11.7,h:0.4,fontFace:FONT,fontSize:14,color:MUTED});
-
-    // 2. 綜合聲量熱度榜
-    const brands=(STATE.brands||[]).slice().sort((a,b)=>b.score-a.score);
-    if(brands.length){
-      const s=pptx.addSlide(); heading(s,'綜合聲量熱度榜');
-      const rows=[['排名','品牌','熱度','較昨日','正面%','負面%'].map(hc)];
-      brands.forEach((b,i)=>rows.push([
-        dc(i+1), dc(b.name+(b.self?'（自家）':''), b.self?GREEN:INK, b.self),
-        dc(b.score, INK, true), dc(delta(b.d), b.d>0?UP:(b.d<0?RED:WARN)),
-        dc(b.pos!=null?b.pos+'%':'-'), dc(b.neg!=null?b.neg+'%':'-')
-      ]));
-      s.addTable(rows,{x:0.5,y:1.4,w:12.3,fontFace:FONT,fontSize:14,align:'center',valign:'middle',
-        rowH:0.5, border:{type:'solid',color:LINE,pt:1}, colW:[1.5,4.3,1.8,2.2,1.5,1.5]});
-    }
-
-    // 3. 即時預警
-    const alerts=STATE.alerts||[];
-    if(alerts.length){
-      const s=pptx.addSlide(); heading(s,'即時預警');
-      let y=1.5;
-      alerts.forEach(a=>{
-        const col=a.lv==='r'?RED:(a.lv==='y'?WARN:UP);
-        s.addShape(pptx.ShapeType.rect,{x:0.5,y:y,w:0.12,h:0.85,fill:{color:col}});
-        s.addText(a.txt||'',{x:0.8,y:y,w:11.8,h:0.55,fontFace:FONT,fontSize:14,color:INK,valign:'top'});
-        s.addText(a.at||'',{x:0.8,y:y+0.55,w:11.8,h:0.28,fontFace:FONT,fontSize:10,color:MUTED});
-        y+=1.05;
-      });
-    }
-
-    // 4-5. Google 門市星等排行（前 / 後）
-    const stores=(STATE.stores||[]).filter(x=>x.rating!=null);
-    if(stores.length){
-      const byR=stores.slice().sort((a,b)=>b.rating-a.rating);
-      storeTable('Google 門市星等排行 · 前 12 名', byR.slice(0,12));
-      storeTable('需關注 · 星等最低 12 名', byR.slice().reverse().slice(0,12));
-    }
-
-    // 6. 近期負評摘要
-    const negs=(STATE.gReviews||[]).filter(r=>r.stars>0&&r.stars<=2).slice(0,8);
-    if(negs.length){
-      const s=pptx.addSlide(); heading(s,'近期負評摘要');
-      let y=1.5;
-      negs.forEach(r=>{
-        s.addText([
-          {text:'★'+r.stars+'  ',options:{color:RED,bold:true}},
-          {text:(r.store||'')+'  ',options:{color:GREEN,bold:true}},
-          {text:r.text||'',options:{color:INK}}
-        ],{x:0.5,y:y,w:12.3,h:0.6,fontFace:FONT,fontSize:13,valign:'top'});
-        y+=0.66;
-      });
-    }
-
-    pptx.writeFile({fileName:'UG輿情簡報_'+stamp()+'.pptx'})
-      .then(()=>{ btn.disabled=false; btn.textContent=old; })
-      .catch(e=>{ btn.disabled=false; btn.textContent=old; alert('匯出失敗：'+e); });
-  }catch(e){
-    btn.disabled=false; btn.textContent=old; alert('匯出失敗：'+e);
-  }
+    const d=await fetch('data/dashboard.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+    const changed=(d.meta?.updatedAt||d.today)!==(DATA.meta?.updatedAt||DATA.today);
+    if(changed||!built){
+      DATA={stores:d.stores||[],gReviews:d.gReviews||[],negEvents:d.negEvents||[],meta:d.meta||{},today:d.today};
+      prep();
+      if(!built){buildControls();bindControls();built=true;}
+      if(F.s&&!SINFO[F.s])F.s='';
+      syncControls();render();
+      if(manual||changed&&DATA.meta.updatedAt&&load.once)toast('已載入最新資料');
+    }else{renderStatus();if(manual)toast('目前已經是最新資料');}
+    load.once=true;
+  }catch(e){$('#stFresh').innerHTML='<span class="dot bad"></span><span>資料載入失敗</span>';if(manual)toast('載入失敗，請稍後再試');}
 }
-document.getElementById('pptBtn').addEventListener('click', exportPPTX);
-
-async function init(){
-  try{
-    const r=await fetch('data/dashboard.json',{cache:'no-store'});
-    if(r.ok){ const j=await r.json(); STATE=Object.assign({}, SEED, j); }
-  }catch(e){ /* 載入失敗就用內建 SEED */ }
-  document.getElementById('today').textContent = STATE.today || SEED.today;
-  var bm=STATE.buzzMeta, bmEl=document.getElementById('buzzMeta');
-  if(bm && bmEl){ bmEl.textContent='輿情資料更新：'+(bm.generatedAt||'')+'｜真實新聞 '+(bm.news||0)+' 則'+(bm.pttReal?('、PTT '+(bm.ptt||0)+' 篇'):'')+(bm.trendsReal?'、含 Google Trends':'（Trends 本次被限流）'); }
-  renderHeat(); renderKw(); renderAlerts(); renderWatch(); renderSOV(); renderTrace(); renderVOC(); renderNeg(); initGoogle();
-}
-init();
+readHash();
+load();
+setInterval(()=>load(false),5*60*1000);   // 每 5 分鐘自動看有沒有新資料
+setInterval(renderStatus,60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false);});
 </script>
 </body>
 </html>

@@ -165,6 +165,9 @@ def _rel_date(ts):
     return {0: "今天", 1: "昨天"}.get(days, f"{days} 天前")
 
 
+RUN_META = {}   # 這次執行的狀態（給儀表板顯示資料新鮮度）
+
+
 def _scrape_one(query):
     try:
         from gmaps_scraper import scrape_place_full
@@ -192,6 +195,7 @@ def _prefetch_scraper(stores):
                 print(f"  …已完成 {n}/{len(queries)}", flush=True)
     ok = [r for r in out.values() if isinstance(r, dict)]
     li = sum(1 for r in ok if r.get("logged_in"))
+    RUN_META.update(loggedIn=li, source="scraper")
     if os.environ.get("GMAPS_COOKIES"):
         if li:
             print(f"✅ 以爬蟲帳號登入：{li}/{len(ok)} 店為登入狀態（可抓最新評論）", flush=True)
@@ -327,7 +331,7 @@ def _merge_reviews(old, new, keep_days=90):
 HIST_STATE = ROOT / "docs" / "data" / "star_hist.json"
 
 
-def _detect_neg_events(hists, old_events, reviews, keep_days=14):
+def _detect_neg_events(hists, old_events, reviews, keep_days=120):
     """比對各店「各星級評論數」與上一次執行，1–2 星數量增加 → 產生新負評事件。
     Google 未登入看不到最新評論內文，但星級數量看得到，所以這是免費又即時的偵測方式。"""
     now = int(datetime.datetime.now().timestamp())
@@ -360,17 +364,30 @@ def _detect_neg_events(hists, old_events, reviews, keep_days=14):
     return events
 
 
+KEEP_KEYS = ("stores", "gReviews", "negEvents", "meta", "today")
+
+
 def merge_into_dashboard():
-    """獨立執行：把 google 段併進現有 dashboard.json。"""
+    """抓取並更新 docs/data/dashboard.json（只保留 Google 評論相關資料）。"""
     dash_path = ROOT / "docs" / "data" / "dashboard.json"
     dash = json.loads(dash_path.read_text(encoding="utf-8")) if dash_path.exists() else {}
+    dash = {k: v for k, v in dash.items() if k in KEEP_KEYS}   # 清掉舊的輿情欄位
     old_reviews = dash.get("gReviews") or []
+    expected = [s["name"] for s in _load_stores()]
     dash.update(_collect_reviews())
     dash["gReviews"] = _merge_reviews(old_reviews, dash.get("gReviews") or [])
     hists = dash.pop("_hists", None) or {}
     dash["negEvents"] = _detect_neg_events(hists, dash.get("negEvents") or [], dash["gReviews"])
-    dash["today"] = datetime.datetime.now().strftime("%Y年%m月%d日")
-    dash_path.write_text(json.dumps(dash, ensure_ascii=False, indent=2), encoding="utf-8")
+    got = {s["name"] for s in dash.get("stores") or []}
+    now = datetime.datetime.now()
+    dash["meta"] = {
+        "updatedAt": int(now.timestamp()),
+        "loggedIn": RUN_META.get("loggedIn", 0),
+        "storesOk": len(got), "storesTotal": len(expected),
+        "failed": [n for n in expected if n not in got],
+    }
+    dash["today"] = now.strftime("%Y年%m月%d日")
+    dash_path.write_text(json.dumps(dash, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已更新 {dash_path}")
 
 
