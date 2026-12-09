@@ -268,7 +268,7 @@ def collect_google():
         stores_out.append({
             "name": name, "rating": rating, "reviews": count,
             "dRating": d_rating, "newToday": new_today, "neg": neg_count,
-            "zone": s.get("zone", ""), "type": s.get("type", ""),
+            "zone": s.get("zone", ""), "type": s.get("type", ""), "supervisor": s.get("supervisor", ""),
             "hist": {str(k): v for k, v in h.items()},   # 各星級累計評論數（輔導分析用）
             "topics": (hists.get(name) or {}).get("topics") or [],   # Google 整理的「評論常提到」主題
         })

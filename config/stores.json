@@ -7,7 +7,8 @@
    "address": "台北市大安區忠孝東路四段181巷13號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-07-07"
+   "openDate": "2024-07-07",
+   "supervisor": "Benson"
   },
   {
    "name": "UG信義虎林店",
@@ -15,7 +16,8 @@
    "address": "台北市信義區虎林街133號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-07-22"
+   "openDate": "2024-07-22",
+   "supervisor": "Diana"
   },
   {
    "name": "UG信義永吉店",
@@ -23,7 +25,8 @@
    "address": "台北市信義區永吉路30巷114號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-08-22"
+   "openDate": "2024-08-22",
+   "supervisor": "Benson"
   },
   {
    "name": "UG羅東民權店",
@@ -31,7 +34,8 @@
    "address": "宜蘭縣羅東鎮民權路55號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-10-06"
+   "openDate": "2024-10-06",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG站前南陽店",
@@ -39,7 +43,8 @@
    "address": "臺北市中正區南陽街11 號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-10-15"
+   "openDate": "2024-10-15",
+   "supervisor": "Benson"
   },
   {
    "name": "UG士林捷運店",
@@ -47,7 +52,8 @@
    "address": "台北市士林區中正路235巷22號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-10-21"
+   "openDate": "2024-10-21",
+   "supervisor": "Benson"
   },
   {
    "name": "UG台北大巨蛋店",
@@ -55,7 +61,8 @@
    "address": "台北市信義區忠孝東路四段515號C區B1_櫃位4_B1105",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2024-11-08"
+   "openDate": "2024-11-08",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG林口長庚店",
@@ -63,7 +70,8 @@
    "address": "桃園市龜山區復興北路51號",
    "zone": "桃竹苗",
    "type": "直營",
-   "openDate": "2024-12-02"
+   "openDate": "2024-12-02",
+   "supervisor": "Benson"
   },
   {
    "name": "UG中山南西店",
@@ -71,7 +79,8 @@
    "address": "台北市大同區南京西路18巷6弄1-3號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2025-12-13"
+   "openDate": "2025-12-13",
+   "supervisor": "Diana"
   },
   {
    "name": "UG宜蘭礁溪店",
@@ -79,7 +88,8 @@
    "address": "宜蘭縣礁溪鄉礁溪路五段80號",
    "zone": "北北基宜花",
    "type": "直營",
-   "openDate": "2026-03-28"
+   "openDate": "2026-03-28",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG新店民權店",
@@ -87,7 +97,8 @@
    "address": "新北市新店區民權路96號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-03-31"
+   "openDate": "2025-03-31",
+   "supervisor": "Diana"
   },
   {
    "name": "UG嘉義文化店",
@@ -95,7 +106,8 @@
    "address": "嘉義市西區文化路167號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-04-04"
+   "openDate": "2025-04-04",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG高雄巨蛋店",
@@ -103,7 +115,8 @@
    "address": "高雄市左營區富民路428號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-04-05"
+   "openDate": "2025-04-05",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG台中逢甲店",
@@ -111,7 +124,8 @@
    "address": "台中市西屯區西屯路二段272號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-04-08"
+   "openDate": "2025-04-08",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG台中勤美店",
@@ -119,7 +133,8 @@
    "address": "台中市西區美村路一段135號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-04-19"
+   "openDate": "2025-04-19",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG台南民生店",
@@ -127,7 +142,8 @@
    "address": "台南市中西區民生路二段120號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-05-05"
+   "openDate": "2025-05-05",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG中壢新生店",
@@ -135,7 +151,8 @@
    "address": "桃園市中壢區新生路136號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-05-17"
+   "openDate": "2025-05-17",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台北西湖店",
@@ -143,7 +160,8 @@
    "address": "台北市內湖區內湖路一段395號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-05-23"
+   "openDate": "2025-05-23",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG新竹清大店",
@@ -151,7 +169,8 @@
    "address": "新竹市東區建新路38號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-05-29"
+   "openDate": "2025-05-29",
+   "supervisor": "Jill"
   },
   {
    "name": "UG斗六中山店",
@@ -159,7 +178,8 @@
    "address": "雲林縣斗六市中山路299之1號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-06-05"
+   "openDate": "2025-06-05",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG中壢中原店",
@@ -167,7 +187,8 @@
    "address": "桃園市中壢區中北路184號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-06-20"
+   "openDate": "2025-06-20",
+   "supervisor": "Jill"
   },
   {
    "name": "UG蘆洲光華店",
@@ -175,7 +196,8 @@
    "address": "新北市蘆洲區光華路89號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-06-23"
+   "openDate": "2025-06-23",
+   "supervisor": "Benson"
   },
   {
    "name": "UG中和南勢角店",
@@ -183,7 +205,8 @@
    "address": "新北市中和區興南路一段67號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-06-26"
+   "openDate": "2025-06-26",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG信義通化店",
@@ -191,7 +214,8 @@
    "address": "台北市大安區信義路四段256號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-06-30"
+   "openDate": "2025-06-30",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG新莊幸福店",
@@ -199,7 +223,8 @@
    "address": "新北市新莊區中和街131號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-07-03"
+   "openDate": "2025-07-03",
+   "supervisor": "Benson"
   },
   {
    "name": "UG板橋中正店",
@@ -207,7 +232,8 @@
    "address": "新北市板橋區中正路271號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-07-25"
+   "openDate": "2025-07-25",
+   "supervisor": "Diana"
   },
   {
    "name": "UG土城學府店",
@@ -215,7 +241,8 @@
    "address": "新北市土城區學府路一段175號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-07-31"
+   "openDate": "2025-07-31",
+   "supervisor": "Diana"
   },
   {
    "name": "UG台中大里店",
@@ -223,7 +250,8 @@
    "address": "台中市大里區大明路241號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-07-31"
+   "openDate": "2025-07-31",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG汐止中興店",
@@ -231,7 +259,8 @@
    "address": "新北市汐止區中興路111號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-08-11"
+   "openDate": "2025-08-11",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG新竹民生店",
@@ -239,7 +268,8 @@
    "address": "新竹市東區民生路228號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-08-13"
+   "openDate": "2025-08-13",
+   "supervisor": "Jill"
   },
   {
    "name": "UG桃園南崁店",
@@ -247,7 +277,8 @@
    "address": "桃園市蘆竹區南崁路282號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-08-15"
+   "openDate": "2025-08-15",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台北大安店",
@@ -255,7 +286,8 @@
    "address": "台北市大安區大安路一段11號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-08-22"
+   "openDate": "2025-08-22",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG台北萬芳店",
@@ -263,7 +295,8 @@
    "address": "台北市文山區興隆路三段112巷2弄5號1樓",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-08-25"
+   "openDate": "2025-08-25",
+   "supervisor": "Diana"
   },
   {
    "name": "UG三重正義店",
@@ -271,7 +304,8 @@
    "address": "新北市三重區正義北路26號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-08-29"
+   "openDate": "2025-08-29",
+   "supervisor": "Benson"
   },
   {
    "name": "UG台中東山店",
@@ -279,7 +313,8 @@
    "address": "台中市北屯區東山路一段238號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-09-01"
+   "openDate": "2025-09-01",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG高雄美麗島店",
@@ -287,7 +322,8 @@
    "address": "高雄市新興區中山一路181號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-09-05"
+   "openDate": "2025-09-05",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG桃園中正店",
@@ -295,7 +331,8 @@
    "address": "桃園市桃園區中正路481號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-09-12"
+   "openDate": "2025-09-12",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台中北平店",
@@ -303,7 +340,8 @@
    "address": "台中市北屯區北平路三段107號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-09-30"
+   "openDate": "2025-09-30",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG中山大直店",
@@ -312,7 +350,8 @@
    "zone": "北北基宜花",
    "type": "加盟",
    "openDate": "2025-10-16",
-   "closed": true
+   "closed": true,
+   "supervisor": ""
   },
   {
    "name": "UG彰化彰基店",
@@ -320,7 +359,8 @@
    "address": "彰化縣彰化市中山路二段227號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-10-23"
+   "openDate": "2025-10-23",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG永和永安市場店",
@@ -328,7 +368,8 @@
    "address": "新北市中和區中和路416號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-10-27"
+   "openDate": "2025-10-27",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG竹北博愛店",
@@ -336,7 +377,8 @@
    "address": "新竹縣竹北市博愛街340號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-10-30"
+   "openDate": "2025-10-30",
+   "supervisor": "Jill"
   },
   {
    "name": "UG彰化員林店",
@@ -344,7 +386,8 @@
    "address": "彰化縣員林市中山路一段762號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-10-31"
+   "openDate": "2025-10-31",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG台北石牌店",
@@ -352,7 +395,8 @@
    "address": "台北市北投區石牌路二段85號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-11-06"
+   "openDate": "2025-11-06",
+   "supervisor": "Benson"
   },
   {
    "name": "UG苗栗頭份店",
@@ -360,7 +404,8 @@
    "address": "苗栗縣頭份市建國路156號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-11-07"
+   "openDate": "2025-11-07",
+   "supervisor": "Jill"
   },
   {
    "name": "UG桃園藝文店",
@@ -368,7 +413,8 @@
    "address": "桃園市桃園區南平路400號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2025-11-14"
+   "openDate": "2025-11-14",
+   "supervisor": "Jill"
   },
   {
    "name": "UG高雄瑞隆店",
@@ -376,7 +422,8 @@
    "address": "高雄市前鎮區瑞隆路338號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2025-11-21"
+   "openDate": "2025-11-21",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG台中東海店",
@@ -384,7 +431,8 @@
    "address": "台中市龍井區台灣大道五段3巷70號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-11-24"
+   "openDate": "2025-11-24",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG南投復興店",
@@ -392,7 +440,8 @@
    "address": "南投縣南投市復興路192號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-12-01"
+   "openDate": "2025-12-01",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG北投光明店",
@@ -400,7 +449,8 @@
    "address": "台北市北投區光明路215號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2025-12-26"
+   "openDate": "2025-12-26",
+   "supervisor": "Benson"
   },
   {
    "name": "UG台中黎明店",
@@ -408,7 +458,8 @@
    "address": "台中市南屯區黎明路二段321號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2025-12-30"
+   "openDate": "2025-12-30",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG新竹金山店",
@@ -416,7 +467,8 @@
    "address": "新竹市東區金山八街43號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-01-08"
+   "openDate": "2026-01-08",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台中豐原店",
@@ -424,7 +476,8 @@
    "address": "台中市豐原區中正路189號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-01-09"
+   "openDate": "2026-01-09",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG基隆廟口店",
@@ -432,7 +485,8 @@
    "address": "基隆市仁愛區愛三路54號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2026-01-12"
+   "openDate": "2026-01-12",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG台南永康店",
@@ -440,7 +494,8 @@
    "address": "台南市永康區中華路519號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-01-23"
+   "openDate": "2026-01-23",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG台中中科店",
@@ -448,7 +503,8 @@
    "address": "台中市西屯區西屯路三段155之9號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-02-06"
+   "openDate": "2026-02-06",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG楊梅大成店",
@@ -456,7 +512,8 @@
    "address": "桃園市楊梅區大成路137號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-03-10"
+   "openDate": "2026-03-10",
+   "supervisor": "Jill"
   },
   {
    "name": "UG竹北勝利店",
@@ -464,7 +521,8 @@
    "address": "新竹縣竹北市勝利二路119號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-03-13"
+   "openDate": "2026-03-13",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台南東寧店",
@@ -472,7 +530,8 @@
    "address": "台南市東區東寧路441號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-03-20"
+   "openDate": "2026-03-20",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG台中太平店",
@@ -480,7 +539,8 @@
    "address": "台中市太平區樹孝路76-17號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-03-23"
+   "openDate": "2026-03-23",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG內壢忠孝店",
@@ -488,7 +548,8 @@
    "address": "桃園市中壢區忠孝路131號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-03-28"
+   "openDate": "2026-03-28",
+   "supervisor": "Jill"
   },
   {
    "name": "UG台中大甲店",
@@ -496,7 +557,8 @@
    "address": "台中市大甲區雁門路1-1號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-04-20"
+   "openDate": "2026-04-20",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG虎尾林森店",
@@ -504,7 +566,8 @@
    "address": "雲林縣虎尾鎮林森路二段128號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-05-08"
+   "openDate": "2026-05-08",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG樹林中山店",
@@ -512,7 +575,8 @@
    "address": "新北市樹林區中山路一段33號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2026-05-13"
+   "openDate": "2026-05-13",
+   "supervisor": "Benson"
   },
   {
    "name": "UG新竹新豐店",
@@ -520,7 +584,8 @@
    "address": "新竹縣新豐鄉建興路一段146-12號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-05-28"
+   "openDate": "2026-05-28",
+   "supervisor": "Jill"
   },
   {
    "name": "UG桃園龍潭店",
@@ -528,7 +593,8 @@
    "address": "桃園市龍潭區北龍路93號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-06-11"
+   "openDate": "2026-06-11",
+   "supervisor": "Benson"
   },
   {
    "name": "UG花蓮中山店",
@@ -536,7 +602,8 @@
    "address": "花蓮縣花蓮市中山路259號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2026-06-12"
+   "openDate": "2026-06-12",
+   "supervisor": "Ivory"
   },
   {
    "name": "UG高雄鳳山店",
@@ -544,7 +611,8 @@
    "address": "高雄市鳳山區濱山街6-1號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-06-24"
+   "openDate": "2026-06-24",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG台中沙鹿店",
@@ -552,7 +620,8 @@
    "address": "台中市沙鹿區中山路234號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-06-30"
+   "openDate": "2026-06-30",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG屏東民生店",
@@ -560,7 +629,8 @@
    "address": "屏東縣屏東市民生路307號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-07-12"
+   "openDate": "2026-07-12",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG泰山明志店",
@@ -568,7 +638,8 @@
    "address": "新北市泰山區明志路三段193號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2026-07-24"
+   "openDate": "2026-07-24",
+   "supervisor": "Diana"
   },
   {
    "name": "UG苗栗府前店",
@@ -576,7 +647,8 @@
    "address": "苗栗縣苗栗市府前路144號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-07-30"
+   "openDate": "2026-07-30",
+   "supervisor": "Jill"
   },
   {
    "name": "UG平鎮中豐店",
@@ -584,7 +656,8 @@
    "address": "桃園市平鎮區中豐路南勢二段152號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-08-07"
+   "openDate": "2026-08-07",
+   "supervisor": "Benson"
   },
   {
    "name": "UG彰化鹿港店",
@@ -592,7 +665,8 @@
    "address": "彰化縣鹿港鎮中山路201號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-08-21"
+   "openDate": "2026-08-21",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG南投埔里店",
@@ -600,7 +674,8 @@
    "address": "南投縣埔里鎮中正路321號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-09-07"
+   "openDate": "2026-09-07",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG台南新營店",
@@ -608,7 +683,8 @@
    "address": "台南市新營區民權路90號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-09-30"
+   "openDate": "2026-09-30",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG南投草屯店",
@@ -616,7 +692,8 @@
    "address": "南投縣草屯鎮太平路二段276號",
    "zone": "中彰投",
    "type": "加盟",
-   "openDate": "2026-10-22"
+   "openDate": "2026-10-22",
+   "supervisor": "Joyce"
   },
   {
    "name": "UG新莊民安店",
@@ -624,7 +701,8 @@
    "address": "新北市新莊區民安西路41號",
    "zone": "北北基宜花",
    "type": "加盟",
-   "openDate": "2026-11-19"
+   "openDate": "2026-11-19",
+   "supervisor": "Benson"
   },
   {
    "name": "UG高雄楠梓店",
@@ -632,7 +710,8 @@
    "address": "高雄市楠梓區德賢路263號",
    "zone": "雲嘉南高屏",
    "type": "加盟",
-   "openDate": "2026-12-18"
+   "openDate": "2026-12-18",
+   "supervisor": "Lydia"
   },
   {
    "name": "UG八德廣福店",
@@ -640,7 +719,8 @@
    "address": "桃園市八德區廣福路123號",
    "zone": "桃竹苗",
    "type": "加盟",
-   "openDate": "2026-12-24"
+   "openDate": "2026-12-24",
+   "supervisor": ""
   }
  ]
 }

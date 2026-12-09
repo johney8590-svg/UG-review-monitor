@@ -157,6 +157,7 @@
     <select id="fType" aria-label="直營或加盟">
       <option value="">直營＋加盟</option><option>直營</option><option>加盟</option>
     </select>
+    <select id="fSup" aria-label="督導"></select>
     <div class="picker" id="storePick">
       <button type="button" id="storeBtn" aria-haspopup="true">全部門市 ▾</button>
       <div class="pick-panel" id="storePanel" hidden>
@@ -241,7 +242,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA={stores:[],gReviews:[],negEvents:[],meta:{}};
 let REV=[], SINFO={};
-const F={p:'30',z:'',t:'',s:'',st:'',c:'',q:'',r:''};
+const F={p:'30',z:'',t:'',s:'',st:'',c:'',q:'',r:'',u:''};
 let storeSort={k:'n',dir:-1}, revSort='new', revShown=30;
 
 const CATS=[
@@ -272,12 +273,12 @@ function setF(k,v){F[k]=v;revShown=30;writeHash();syncControls();render();}
 function prep(){
   SINFO={};DATA.stores.forEach(s=>SINFO[s.name]=s);
   REV=DATA.gReviews.map(r=>({...r,t:r.ts||r.firstSeen||0,cats:catsOf(r.text),
-    zone:(SINFO[r.store]||{}).zone||'',type:(SINFO[r.store]||{}).type||''}));
+    zone:(SINFO[r.store]||{}).zone||'',type:(SINFO[r.store]||{}).type||'',sup:(SINFO[r.store]||{}).supervisor||''}));
 }
 const selStores=()=>F.s?F.s.split(','):[];
 let _selKey=null,_selSet=null;
 const selSet=()=>{if(_selKey!==F.s){_selKey=F.s;_selSet=new Set(selStores());}return _selSet;};
-const storeOK=n=>{const s=SINFO[n]||{};return(!F.z||s.zone===F.z)&&(!F.t||s.type===F.t)&&(!F.s||selSet().has(n));};
+const storeOK=n=>{const s=SINFO[n]||{};return(!F.z||s.zone===F.z)&&(!F.t||s.type===F.t)&&(!F.u||s.supervisor===F.u)&&(!F.s||selSet().has(n));};
 const storeLabel=()=>{const a=selStores();return !a.length?'全部':a.length<=3?a.map(short).join('、'):`${a.length} 家門市`;};
 const since=()=>F.p==='all'?0:Date.now()/1000-(+F.p)*86400;
 const qOK=r=>{if(!F.q)return true;const q=F.q.toLowerCase();return[r.text,r.author,r.reply].some(x=>(x||'').toLowerCase().includes(q));};
@@ -291,22 +292,24 @@ const scoped=()=>{const t0=since();return REV.filter(r=>storeOK(r.store)&&r.t>=t
 function buildControls(){
   const zones=[...new Set(DATA.stores.map(s=>s.zone).filter(Boolean))];
   $('#fZone').innerHTML='<option value="">全部區域</option>'+zones.map(z=>`<option>${esc(z)}</option>`).join('');
+  const sups=[...new Set(DATA.stores.map(x=>x.supervisor).filter(Boolean))].sort();
+  $('#fSup').innerHTML='<option value="">全部督導</option>'+sups.map(u=>`<option>${esc(u)}</option>`).join('');
   $('#fCat').innerHTML='<option value="">全部問題分類</option>'+CAT_NAMES.map(c=>`<option>${c}</option>`).join('');
   $('#fPeriod').innerHTML=[['1','24 小時'],['7','7 天'],['30','30 天'],['90','90 天'],['all','全部']]
     .map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
   $('#revSort').innerHTML=[['new','最新'],['low','星等低→高'],['seen','最近抓到']].map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
 }
 function syncControls(){
-  $('#fZone').value=F.z;$('#fType').value=F.t;renderStorePick();$('#fStars').value=F.st;$('#fCat').value=F.c;$('#fReply').value=F.r;
+  $('#fZone').value=F.z;$('#fType').value=F.t;$('#fSup').value=F.u;renderStorePick();$('#fStars').value=F.st;$('#fCat').value=F.c;$('#fReply').value=F.r;
   if(document.activeElement!==$('#fQ'))$('#fQ').value=F.q;
   document.querySelectorAll('#fPeriod button').forEach(b=>b.classList.toggle('active',b.dataset.v===F.p));
   document.querySelectorAll('#revSort button').forEach(b=>b.classList.toggle('active',b.dataset.v===revSort));
 }
 function bindControls(){
   $('#fPeriod').addEventListener('click',e=>{if(e.target.dataset.v)setF('p',e.target.dataset.v);});
-  [['#fZone','z'],['#fType','t'],['#fStars','st'],['#fCat','c'],['#fReply','r']].forEach(([id,k])=>$(id).addEventListener('change',e=>setF(k,e.target.value)));
+  [['#fZone','z'],['#fType','t'],['#fSup','u'],['#fStars','st'],['#fCat','c'],['#fReply','r']].forEach(([id,k])=>$(id).addEventListener('change',e=>setF(k,e.target.value)));
   let tm;$('#fQ').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>setF('q',e.target.value.trim()),250);});
-  $('#fClear').addEventListener('click',()=>{Object.assign(F,{p:'30',z:'',t:'',s:'',st:'',c:'',q:'',r:''});$('#fQ').value='';revShown=30;writeHash();syncControls();render();});
+  $('#fClear').addEventListener('click',()=>{Object.assign(F,{p:'30',z:'',t:'',s:'',st:'',c:'',q:'',r:'',u:''});$('#fQ').value='';revShown=30;writeHash();syncControls();render();});
   $('#revSort').addEventListener('click',e=>{if(e.target.dataset.v){revSort=e.target.dataset.v;revShown=30;syncControls();renderReviews();}});
   $('#moreBtn').addEventListener('click',()=>{revShown+=30;renderReviews();});
   $('#reloadBtn').addEventListener('click',()=>load(true));
@@ -329,7 +332,7 @@ function bindControls(){
 
 /* 門市複選面板：會跟著「區域／直營加盟」篩選縮小名單，輸入文字可搜尋 */
 function pickVisible(){const q=($('#storeQ').value||'').trim().toLowerCase();
-  return DATA.stores.filter(x=>(!F.z||x.zone===F.z)&&(!F.t||x.type===F.t)&&(!q||x.name.toLowerCase().includes(q)));}
+  return DATA.stores.filter(x=>(!F.z||x.zone===F.z)&&(!F.t||x.type===F.t)&&(!F.u||x.supervisor===F.u)&&(!q||x.name.toLowerCase().includes(q)));}
 function renderStorePick(){
   const sel=selSet(), n=sel.size, btn=$('#storeBtn');
   btn.textContent=(n?(n===1?short([...sel][0]):`已選 ${n} 家門市`):'全部門市')+' ▾';btn.classList.toggle('on',n>0);
@@ -421,13 +424,13 @@ function renderDays(){
 function storeRows(){
   const negs=scoped().filter(isNeg), by={};
   DATA.stores.filter(s=>storeOK(s.name)).forEach(s=>{const h=s.hist||{},tot=Object.values(h).reduce((a,b)=>a+b,0);
-    by[s.name]={store:s.name,zone:s.zone||'',type:s.type||'',rating:s.rating,reviews:s.reviews||tot,h1:h['1']||0,h2:h['2']||0,
+    by[s.name]={store:s.name,zone:s.zone||'',sup:s.supervisor||'',type:s.type||'',rating:s.rating,reviews:s.reviews||tot,h1:h['1']||0,h2:h['2']||0,
       tot,ratio:tot?((h['1']||0)+(h['2']||0))/tot:0,n:0,n1:0,n2:0,rk:0,ry:0,cats:{},last:0,lastStars:'',lastText:''};});
   negs.forEach(r=>{const b=by[r.store];if(!b)return;b.n++;r.stars===1?b.n1++:b.n2++;if(replyKnown(r)){b.rk++;if(r.reply)b.ry++;}r.cats.forEach(c=>b.cats[c]=(b.cats[c]||0)+1);});
   REV.forEach(r=>{const b=by[r.store];if(!b||!isNeg(r))return;if(r.t>b.last){b.last=r.t;b.lastStars=r.stars;b.lastText=r.text||'';}});
   return Object.values(by).map(b=>({...b,top:Object.entries(b.cats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,n])=>`${c}(${n})`).join('、')}));
 }
-const STORE_COLS=[['store','門市',''],['zone','區域','hide-m'],['type','類型','hide-m'],['rating','星等','r'],['reviews','評論數','r hide-m'],
+const STORE_COLS=[['store','門市',''],['zone','區域','hide-m'],['sup','督導','hide-m'],['type','類型','hide-m'],['rating','星等','r'],['reviews','評論數','r hide-m'],
   ['n','期間負評','r'],['ry','負評已回覆','r hide-m'],['ratio','累計負評占比','r'],['top','主要問題','hide-m'],['last','最近一則負評','hide-m']];
 function renderStores(){
   const {k,dir}=storeSort;
@@ -436,16 +439,16 @@ function renderStores(){
   $('#storeHead').innerHTML='<th class="r">#</th>'+STORE_COLS.map(([key,l,c])=>key==='top'?`<th class="${c}">${l}</th>`:
     `<th class="sortable ${c} ${k===key?'active':''}" data-sort="${key}">${l}${k===key?(dir<0?' ▼':' ▲'):''}</th>`).join('');
   $('#storeBody').innerHTML=rows.map((b,i)=>`<tr class="click" data-set="s=${esc(b.store)}">
-    <td class="r num">${i+1}</td><td class="st">${esc(short(b.store))}</td><td class="hide-m">${esc(b.zone)}</td><td class="hide-m">${esc(b.type)}</td>
+    <td class="r num">${i+1}</td><td class="st">${esc(short(b.store))}</td><td class="hide-m">${esc(b.zone)}</td><td class="hide-m">${esc(b.sup)||'—'}</td><td class="hide-m">${esc(b.type)}</td>
     <td class="r num">${b.rating!=null?b.rating.toFixed(1):'—'}</td><td class="r num hide-m">${(b.reviews||0).toLocaleString()}</td>
     <td class="r num" style="font-weight:600;${b.n?'color:var(--down)':''}">${b.n}${b.n?` <span class="sub">(${b.n1}/${b.n2})</span>`:''}</td>
     <td class="r num hide-m">${b.rk?`${b.ry}/${b.rk}`:'—'}</td>
     <td class="r num">${(b.ratio*100).toFixed(1)}%</td><td class="hide-m">${esc(b.top)||'—'}</td>
-    <td class="hide-m sub">${b.last?fmtD(b.last)+'・'+b.lastStars+'★':'尚未抓到'}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">沒有符合的門市</td></tr>';
+    <td class="hide-m sub">${b.last?fmtD(b.last)+'・'+b.lastStars+'★':'尚未抓到'}</td></tr>`).join('')||'<tr><td colspan="12" class="empty">沒有符合的門市</td></tr>';
   return rows;
 }
 $('#storeHead').addEventListener('click',e=>{const k=e.target.dataset.sort;if(!k)return;
-  storeSort=storeSort.k===k?{k,dir:-storeSort.dir}:{k,dir:(k==='store'||k==='zone'||k==='type'||k==='rating')?1:-1};renderStores();});
+  storeSort=storeSort.k===k?{k,dir:-storeSort.dir}:{k,dir:(k==='store'||k==='zone'||k==='sup'||k==='type'||k==='rating')?1:-1};renderStores();});
 
 /* ───── 區域比較 ───── */
 function renderZones(){
@@ -472,20 +475,20 @@ function revListData(){
 function filterSheet(){
   const pl=F.p==='all'?'全部期間':F.p==='1'?'近24小時':`近${F.p}天`;
   const stL={'':'全部',neg:'負評（1–2★）',pos:'好評（4–5★）','1':'1★','2':'2★','3':'3★'}[F.st];
-  return [['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['星等',stL],['問題分類',F.c||'全部'],['業主回覆',{'':'全部',y:'已回覆',n:'未回覆'}[F.r]],['關鍵字',F.q||'（無）'],
+  return [['期間',pl],['區域',F.z||'全部'],['督導',F.u||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['星等',stL],['問題分類',F.c||'全部'],['業主回覆',{'':'全部',y:'已回覆',n:'未回覆'}[F.r]],['關鍵字',F.q||'（無）'],
     ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
 }
 function exportReviews(){
   if(typeof XLSX==='undefined'){toast('Excel 元件還在載入，請過幾秒再按一次');return;}
   const list=revListData();
   if(!list.length){toast('這個條件下沒有評論可以匯出');return;}
-  const rows=list.map((r,i)=>({'#':i+1,'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),
+  const rows=list.map((r,i)=>({'#':i+1,'區域':r.zone,'負責督導':r.sup,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),
     '系統抓到日期':fmtD(r.firstSeen),'問題分類':isNeg(r)?r.cats.join('、'):'','評論內容':r.text,'評論者':r.author,'在地嚮導':r.guide?'是':'','評論者累計評論數':r.rvCount||'','餐點':r.sub?.['餐點']??'','服務':r.sub?.['服務']??'','氣氛':r.sub?.['氣氛']??'','業主回覆':replyKnown(r)?(r.reply?'已回覆':'未回覆'):'未知','回覆時間':r.replyDate||'','回覆內容':r.reply||'','Google 地圖':mapUrl(r.store)}));
   const wb=XLSX.utils.book_new();
-  const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[5,10,6,18,6,12,12,18,80,14,8,10,6,6,6,10,12,60,40].map(w=>({wch:w}));
+  const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[5,10,10,6,18,6,12,12,18,80,14,8,10,6,6,6,10,12,60,40].map(w=>({wch:w}));
   XLSX.utils.book_append_sheet(wb,ws,'評論列表');
   const w2=XLSX.utils.json_to_sheet(filterSheet());w2['!cols']=[{wch:14},{wch:30}];XLSX.utils.book_append_sheet(wb,w2,'篩選條件');
-  const tag=[F.z,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.st&&{neg:'負評',pos:'好評'}[F.st]||F.st&&F.st+'星',F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  const tag=[F.z,F.u,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.st&&{neg:'負評',pos:'好評'}[F.st]||F.st&&F.st+'星',F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
   XLSX.writeFile(wb,`UG評論列表_${list.length}則${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
 function renderReviews(){
@@ -516,21 +519,21 @@ function exportXlsx(){
   if(typeof XLSX==='undefined'){toast('Excel 元件還在載入，請過幾秒再按一次');return;}
   const pl=F.p==='all'?'全部期間':F.p==='1'?'近24小時':`近${F.p}天`;
   const rows=storeRows().sort((a,b)=>b.n-a.n||b.ratio-a.ratio), det=scoped().filter(isNeg).sort((a,b)=>b.t-a.t);
-  const s1=rows.map((b,i)=>({'排名':i+1,'區域':b.zone,'類型':b.type,'門市':b.store,'Google星等':b.rating,'累計評論數':b.reviews,
+  const s1=rows.map((b,i)=>({'排名':i+1,'區域':b.zone,'負責督導':b.sup,'類型':b.type,'門市':b.store,'Google星等':b.rating,'累計評論數':b.reviews,
     '累計1★':b.h1,'累計2★':b.h2,'累計負評占比%':+(b.ratio*100).toFixed(1),[`${pl}負評`]:b.n,[`${pl}1★`]:b.n1,[`${pl}2★`]:b.n2,'負評已回覆':b.rk?`${b.ry}/${b.rk}`:'','主要問題':b.top,
     '最近一則負評日期':b.last?fmtD(b.last):'系統尚未抓到負評','最近一則負評星等':b.lastStars,'最近一則負評內容':b.lastText}));
-  const s2=det.map(r=>({'區域':r.zone,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),'問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author,'業主回覆':replyKnown(r)?(r.reply?'已回覆':'未回覆'):'未知','回覆時間':r.replyDate||'','回覆內容':r.reply||''}));
+  const s2=det.map(r=>({'區域':r.zone,'負責督導':r.sup,'類型':r.type,'門市':r.store,'星等':r.stars,'評論日期(約)':fmtD(r.t),'問題分類':r.cats.join('、'),'評論內容':r.text,'評論者':r.author,'業主回覆':replyKnown(r)?(r.reply?'已回覆':'未回覆'):'未知','回覆時間':r.replyDate||'','回覆內容':r.reply||''}));
   const zones=[...new Set(det.map(r=>r.zone))];
   const s3=CAT_NAMES.map(c=>{const row={'問題分類':c,'合計':0};zones.forEach(z=>{const n=det.filter(r=>r.zone===z&&r.cats.includes(c)).length;row[z]=n;row['合計']+=n;});return row;}).sort((a,b)=>b['合計']-a['合計']);
-  const s4=[['期間',pl],['區域',F.z||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['問題分類',F.c||'全部'],['業主回覆',{'':'全部',y:'已回覆',n:'未回覆'}[F.r]],['關鍵字',F.q||'（無）'],
+  const s4=[['期間',pl],['區域',F.z||'全部'],['督導',F.u||'全部'],['類型',F.t||'直營＋加盟'],['門市',F.s?selStores().join('、'):'全部'],['問題分類',F.c||'全部'],['業主回覆',{'':'全部',y:'已回覆',n:'未回覆'}[F.r]],['關鍵字',F.q||'（無）'],
     ['資料更新時間',DATA.meta?.updatedAt?new Date(DATA.meta.updatedAt*1000).toLocaleString('zh-TW'):''],['匯出時間',new Date().toLocaleString('zh-TW')]].map(([a,b])=>({'項目':a,'內容':b}));
   const wb=XLSX.utils.book_new();
   const add=(r,name,w)=>{const ws=XLSX.utils.json_to_sheet(r.length?r:[{'說明':'這個條件下沒有資料'}]);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name);};
-  add(s1,'門市負評彙總',[6,10,6,18,10,10,8,8,12,10,9,9,10,36,16,10,60]);
-  add(s2,'負評明細',[10,6,18,6,12,18,80,14,10,12,60]);
+  add(s1,'門市負評彙總',[6,10,10,6,18,10,10,8,8,12,10,9,9,10,36,16,10,60]);
+  add(s2,'負評明細',[10,10,6,18,6,12,18,80,14,10,12,60]);
   add(s3,'問題分類統計',[16,8,...zones.map(()=>12)]);
   add(s4,'篩選條件',[14,30]);
-  const tag=[F.z,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
+  const tag=[F.z,F.u,F.t,F.s&&storeLabel().replace(/、/g,'+').replace(/ /g,''),F.c&&F.c.replace(/\//g,'')].filter(Boolean).join('_');
   XLSX.writeFile(wb,`UG負評輔導_${pl}${tag?'_'+tag:''}_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
 
