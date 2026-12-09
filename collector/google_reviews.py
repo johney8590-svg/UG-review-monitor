@@ -24,7 +24,8 @@ def _load_stores():
         stores = json.load(f)["stores"]
     today = datetime.date.today().isoformat()
     # 尚未開幕的店（openDate 在未來）先不抓，開幕當天自動加入
-    return [s for s in stores if not s.get("openDate") or s["openDate"] <= today]
+    # 已歇業（closed）的店不抓
+    return [s for s in stores if not s.get("closed") and (not s.get("openDate") or s["openDate"] <= today)]
 
 
 def _fetch_outscraper(query, limit):
@@ -165,6 +166,10 @@ def _rel_date(ts):
     return {0: "今天", 1: "昨天"}.get(days, f"{days} 天前")
 
 
+def _norm(n):
+    return (n or "").replace(" ", "").replace("UG", "").replace("店", "")
+
+
 RUN_META = {}   # 這次執行的狀態（給儀表板顯示資料新鮮度）
 
 
@@ -220,6 +225,7 @@ def collect_google():
     if only:   # 除錯：只抓指定門市，且不寫回資料
         all_stores = [s for s in all_stores if any(o in s["name"] for o in only)]
     prefetched = _prefetch_scraper(all_stores)
+    other_names = {_norm(x["name"]) for x in json.load(open(STORES_CFG, encoding="utf-8"))["stores"]}
     hists = {}
     for i, s in enumerate(all_stores, 1):
         name = s["name"]
@@ -230,6 +236,10 @@ def collect_google():
                 res = prefetched[query]
                 if isinstance(res, Exception):
                     raise res
+                # 防呆：Google 搜尋結果若落到「另一家 UG 門市」，整筆丟掉，避免評論掛錯店
+                gname = _norm(res.get("gname"))
+                if gname and gname != _norm(name) and gname in other_names:
+                    raise RuntimeError(f"搜尋結果是另一家門市「{res.get('gname')}」，略過")
                 rating, count, reviews, pid = res["rating"], res["total"], res["reviews"], res["place_id"]
                 hists[name] = {"hist": res.get("hist") or {}, "cid": res.get("cid"), "topics": res.get("topics") or []}
             else:
@@ -392,6 +402,9 @@ def merge_into_dashboard():
     dash["gReviews"] = _merge_reviews(old_reviews, dash.get("gReviews") or [])
     hists = dash.pop("_hists", None) or {}
     dash["negEvents"] = _detect_neg_events(hists, dash.get("negEvents") or [], dash["gReviews"])
+    active = set(expected)
+    dash["gReviews"] = [r for r in dash["gReviews"] if r["store"] in active]
+    dash["negEvents"] = [e for e in dash["negEvents"] if e["store"] in active]
     got = {s["name"] for s in dash.get("stores") or []}
     now = datetime.datetime.now()
     dash["meta"] = {

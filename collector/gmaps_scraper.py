@@ -215,7 +215,7 @@ def scrape_place_full(query, limit=20):
     星等、總評論數、各星級評論數（用來偵測新 1 星）、看得到的幾則評論。
     ⚠ Google 未登入只給少量評論、不能排序最新，所以「新負評」靠各星級數量的變化偵測。"""
     rating, total, reviews, place_id, hist, cid = None, 0, [], None, {}, None
-    topics, overview_cards = [], []
+    topics, overview_cards, gname = [], [], ""
     page = _browser_ctx().new_page()
     page.set_default_timeout(12000)
     try:
@@ -267,6 +267,10 @@ def scrape_place_full(query, limit=20):
             if mt:
                 total = int(mt.group(1).replace(",", ""))
 
+        try:
+            gname = (page.inner_text("h1", timeout=3000) or "").strip()
+        except Exception:
+            gname = ""
         # 先抓「總覽」頁看得到的評論（跟「評論」分頁的不完全一樣，兩邊合併能多拿幾則）與評論常見主題
         seen = set()
         try:
@@ -330,7 +334,7 @@ def scrape_place_full(query, limit=20):
     if total == 0 and reviews:
         total = len(reviews)
     return {"rating": rating, "total": total, "reviews": reviews,
-            "place_id": place_id or query, "hist": hist, "cid": cid, "topics": topics,
+            "place_id": place_id or query, "hist": hist, "cid": cid, "topics": topics, "gname": gname,
             "logged_in": bool(_PW.get("logged_in"))}
 
 
