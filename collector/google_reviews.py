@@ -370,7 +370,7 @@ def _detect_neg_events(hists, old_events, reviews, keep_days=120):
         if base:
             for star in ("1", "2"):
                 d = cur.get(star, 0) - base.get(star, 0)
-                if 0 < d <= 20:  # 一小時暴增 20 則以上多半是抓取誤差，忽略
+                if 0 < d <= 5:  # 單次暴增超過 5 則多半是抓取誤差（例如新開幕門市），忽略
                     # 嘗試配對看得到的評論內文（同店、同星、最近 7 天）
                     match = next((r for r in reviews if r["store"] == store and str(r["stars"]) == star
                                   and now - (r.get("ts") or 0) < 7 * 86400), None)
