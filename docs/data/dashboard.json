@@ -4420,6 +4420,16 @@
    "firstSeen": 1798688197
   },
   {
+   "store": "UG台中勤美店",
+   "stars": 1,
+   "date": "15 小時前",
+   "author": "trissy",
+   "text": "味道越來越淡了 跟水一樣了\n麻煩改進吧⋯⋯",
+   "ts": 1798634359,
+   "id": null,
+   "firstSeen": 1798688359
+  },
+  {
    "store": "UG高雄楠梓店",
    "stars": 5,
    "date": "昨天",
@@ -4438,6 +4448,36 @@
    },
    "edited": false,
    "firstSeen": 1798643389
+  },
+  {
+   "store": "UG高雄美麗島店",
+   "stars": 1,
+   "date": "20 小時前",
+   "author": "Shu-hui Meng",
+   "text": "真心覺得那位戴眼鏡🤓的先生，如果心情不好不要上班，既然上班就要忠於您的職守，我沒有義務承接您的情緒💢，只是想單純買個飲料🥤不需要看您的臉色🙄",
+   "ts": 1798616359,
+   "id": null,
+   "firstSeen": 1798688359
+  },
+  {
+   "store": "UG台中中科店",
+   "stars": 1,
+   "date": "21 小時前",
+   "author": "Cai yu",
+   "text": "有報會員，當下店員輸入完到現在好幾天了\n點數也沒有進來",
+   "ts": 1798612759,
+   "id": null,
+   "firstSeen": 1798688359
+  },
+  {
+   "store": "UG苗栗頭份店",
+   "stars": 2,
+   "date": "昨天",
+   "author": "Howard Lin",
+   "text": "現場人員應該要了解貴司點餐系統，訂單的查詢！\n用線上點餐，到現場竟然連訂單查詢都不清不楚！\n教育訓練要再多加油～",
+   "ts": 1798580359,
+   "id": null,
+   "firstSeen": 1798688359
   },
   {
    "store": "UG高雄楠梓店",
@@ -34829,8 +34869,8 @@
    "count": 1,
    "detectedAt": 1798643389,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E5%8F%B0%E4%B8%AD%E5%8B%A4%E7%BE%8E%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "味道越來越淡了 跟水一樣了\n麻煩改進吧⋯⋯",
+   "author": "trissy",
    "total": 147
   },
   {
@@ -34839,8 +34879,8 @@
    "count": 1,
    "detectedAt": 1798643389,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E9%AB%98%E9%9B%84%E7%BE%8E%E9%BA%97%E5%B3%B6%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "真心覺得那位戴眼鏡🤓的先生，如果心情不好不要上班，既然上班就要忠於您的職守，我沒有義務承接您的情緒💢，只是想單純買個飲料🥤不需要看您的臉色🙄",
+   "author": "Shu-hui Meng",
    "total": 49
   },
   {
@@ -34849,8 +34889,8 @@
    "count": 1,
    "detectedAt": 1798611919,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E5%8F%B0%E4%B8%AD%E4%B8%AD%E7%A7%91%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "有報會員，當下店員輸入完到現在好幾天了\n點數也沒有進來",
+   "author": "Cai yu",
    "total": 32
   },
   {
@@ -34859,8 +34899,8 @@
    "count": 1,
    "detectedAt": 1798567329,
    "url": "https://www.google.com/maps/search/?api=1&query=UG%E8%8B%97%E6%A0%97%E9%A0%AD%E4%BB%BD%E5%BA%97",
-   "text": "",
-   "author": "",
+   "text": "現場人員應該要了解貴司點餐系統，訂單的查詢！\n用線上點餐，到現場竟然連訂單查詢都不清不楚！\n教育訓練要再多加油～",
+   "author": "Howard Lin",
    "total": 7
   },
   {
